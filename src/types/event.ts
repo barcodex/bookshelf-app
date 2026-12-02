@@ -12,6 +12,7 @@ export interface EventFormData {
   tags: string[];
   rating: number;         // 0 = не задан, 1–10
   date_attended: string;  // ISO YYYY-MM-DD, YYYY или ''
+  poster: string;         // имя файла афиши в <раздел>/images/<slug>/ или ''
   summary: string;
   review: string;
 }
@@ -28,6 +29,7 @@ export const emptyEvent: EventFormData = {
   tags: [],
   rating: 0,
   date_attended: '',
+  poster: '',
   summary: '',
   review: '',
 };

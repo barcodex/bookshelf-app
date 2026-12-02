@@ -6,9 +6,10 @@ import { useLanguage } from '../context/LanguageContext';
 import { t } from '../services/i18n';
 import BookForm from '../components/BookForm';
 import { GitHubErrorScreen } from '../components/GitHubErrorView';
-import { upsertCachedBook, updateCachedCommitSha } from '../services/booksCache';
-import { getFile, saveFile, GitHubError } from '../services/github';
-import { serialize } from '../services/markdown';
+import { booksCollection } from '../services/booksService';
+import { saveCardWithFiles } from '../services/cardsService';
+import { GitHubError } from '../services/github';
+import { commitPending, imageCommitFiles } from '../services/images';
 import { getSettings } from '../services/storage';
 import { BookFormData, emptyBook } from '../types/book';
 
@@ -39,16 +40,9 @@ export default function AddBookScreen() {
 
     setSaving(true);
     try {
-      const path = `books/${data.slug}.md`;
-      let sha: string | undefined;
-      try {
-        const existing = await getFile(settings, path);
-        sha = existing.sha;
-      } catch {}
-
-      const commitSha = await saveFile(settings, path, serialize(data), sha);
-      upsertCachedBook(data);
-      updateCachedCommitSha(commitSha);
+      await saveCardWithFiles(booksCollection, settings, data,
+        await imageCommitFiles(booksCollection.folder, data));
+      await commitPending(booksCollection.folder, data);
       setSuccess(t(language, 'addBook.success'));
       setData(emptyBook);
     } catch (e) {

@@ -366,11 +366,25 @@
     "chooseFile": "Choose file",
     "chooseFiles": "Choose files",
     "remove": "Remove",
-    "noPoster": "No poster",
+    "noPoster": {
+      "poster": "No poster",
+      "cover": "No cover",
+      "playbill": "No poster"
+    },
     "ownImages": "Your images",
-    "notFound": "No poster found on Wikipedia",
+    "notFound": {
+      "poster": "No poster found on Wikipedia",
+      "cover": "No cover found on Wikipedia",
+      "playbill": "No image found on Wikipedia"
+    },
     "failed": "Couldn't load the image",
     "clipboardEmpty": "No image in the clipboard",
-    "foundOnWikipedia": "Poster from Wikipedia"
+    "foundOnWikipedia": {
+      "poster": "Poster from Wikipedia",
+      "cover": "Cover from Wikipedia",
+      "playbill": "Image from Wikipedia"
+    },
+    "coverLabel": "Cover",
+    "playbillLabel": "Poster"
   }
 }

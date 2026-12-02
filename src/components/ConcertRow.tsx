@@ -2,7 +2,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLanguage } from '../context/LanguageContext';
 import { ConcertFormData } from '../types/concert';
 import { concertSubtitle } from '../utils/groupConcerts';
+import { concertsCollection } from '../services/concertsService';
+import { sectionColor } from '../utils/sections';
 import { colors } from '../utils/theme';
+import RowCover from './RowCover';
 
 interface Props {
   concert: ConcertFormData;
@@ -17,6 +20,10 @@ export default function ConcertRow({ concert, date, backgroundColor, onPress }: 
   return (
     <Pressable style={[styles.item, { backgroundColor }]} onPress={onPress}>
       <Text style={[styles.itemDate, !date && styles.itemDateEmpty]}>{date || '—'}</Text>
+      <RowCover
+        folder={concertsCollection.folder} slug={concert.slug} name={concert.poster}
+        title={concert.artist} color={sectionColor('concerts')}
+      />
       <View style={styles.itemMeta}>
         <Text style={styles.itemTitle} numberOfLines={1}>{concert.artist}</Text>
         <Text style={styles.itemSubtitle} numberOfLines={1}>{concertSubtitle(concert, language)}</Text>

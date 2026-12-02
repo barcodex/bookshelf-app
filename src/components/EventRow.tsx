@@ -2,7 +2,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLanguage } from '../context/LanguageContext';
 import { EventFormData } from '../types/event';
 import { EventSection, eventSubtitle } from '../utils/eventSections';
+import { sectionColor } from '../utils/sections';
 import { colors } from '../utils/theme';
+import RowCover from './RowCover';
 
 interface Props {
   section: EventSection;
@@ -18,6 +20,10 @@ export default function EventRow({ section, item, date, backgroundColor, onPress
   return (
     <Pressable style={[styles.item, { backgroundColor }]} onPress={onPress}>
       <Text style={[styles.itemDate, !date && styles.itemDateEmpty]}>{date || '—'}</Text>
+      <RowCover
+        folder={section.collection.folder} slug={item.slug} name={item.poster}
+        title={item.title} color={sectionColor(section.id)}
+      />
       <View style={styles.itemMeta}>
         <Text style={styles.itemTitle} numberOfLines={1}>{item.title}</Text>
         <Text style={styles.itemSubtitle} numberOfLines={1}>{eventSubtitle(section, item, language)}</Text>

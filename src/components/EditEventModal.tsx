@@ -9,7 +9,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
-import { saveCard } from '../services/cardsService';
+import { saveCardWithFiles } from '../services/cardsService';
+import { commitPending, imageCommitFiles } from '../services/images';
 import { t } from '../services/i18n';
 import { normalizeLink } from '../services/eventMarkdown';
 import { getSettings } from '../services/storage';
@@ -42,7 +43,9 @@ export default function EditEventModal({ section, item, onClose, onSaved }: Prop
     setError('');
     try {
       const updated = { ...data, link: normalizeLink(data.link) };
-      await saveCard(section.collection, settings, updated);
+      await saveCardWithFiles(section.collection, settings, updated,
+        await imageCommitFiles(section.collection.folder, updated, item));
+      await commitPending(section.collection.folder, updated);
       onSaved(updated);
     } catch (e) {
       setError(e instanceof Error ? e.message : t(language, 'common.error'));

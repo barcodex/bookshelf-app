@@ -10,6 +10,7 @@ export interface ConcertFormData {
   tags: string[];
   rating: number;         // 0 = не задан, 1–10
   date_attended: string;  // ISO YYYY-MM-DD, YYYY или ''
+  poster: string;         // имя файла афиши в concerts/images/<slug>/ или ''
   summary: string;
   review: string;
 }
@@ -24,6 +25,7 @@ export const emptyConcert: ConcertFormData = {
   tags: [],
   rating: 0,
   date_attended: '',
+  poster: '',
   summary: '',
   review: '',
 };

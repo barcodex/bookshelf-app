@@ -81,3 +81,55 @@ export async function findWikipediaPoster(q: PosterQuery): Promise<FoundPoster |
   }
   return null;
 }
+
+// ── Обложки книг ────────────────────────────────────────────────────────
+// Ищем статью о книге: в русской Википедии по названию и автору, в английской — по названию
+// оригинала. Берём статью, только если её заголовок похож на название книги: иначе поиск
+// легко находит статью об авторе, и в строке оказался бы его портрет.
+
+export interface CoverQuery {
+  title: string;
+  original_title: string;
+  author: string;
+}
+
+const simplify = (s: string) =>
+  s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е')
+    .replace(/\(.*?\)/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+function sameTitle(article: string, title: string): boolean {
+  const a = simplify(article);
+  const t = simplify(title);
+  return !!t && (a === t || a.startsWith(`${t} `) || t.startsWith(`${a} `) && a.length >= 4);
+}
+
+async function bookArticle(wiki: string, title: string, author: string): Promise<string | null> {
+  const lastName = author.trim().split(/\s+/).pop() ?? '';
+  const search = await getJson(api(`${wiki}.wikipedia.org`, {
+    action: 'query', list: 'search', srsearch: `${title} ${lastName}`.trim(), srlimit: '5',
+  }));
+  const hits: { title: string }[] = search?.query?.search ?? [];
+  return hits.find(h => sameTitle(h.title, title))?.title ?? null;
+}
+
+export async function findWikipediaCover(q: CoverQuery): Promise<FoundPoster | null> {
+  const tries: [string, string][] = [];
+  if (q.title.trim()) tries.push(['ru', q.title.trim()]);
+  const original = q.original_title.trim();
+  if (original) tries.push(['en', original]);
+  else if (q.title.trim() && !/[а-яё]/i.test(q.title)) tries.push(['en', q.title.trim()]);
+
+  for (const [wiki, title] of tries) {
+    const article = await bookArticle(wiki, title, q.author);
+    if (!article) continue;
+    const src = await pageImage(wiki, article);
+    if (!src || /\.svg(\.png)?$/i.test(src)) continue;
+    const res = await fetch(src);
+    if (!res.ok) continue;
+    return {
+      blob: await res.blob(),
+      page: `https://${wiki}.wikipedia.org/wiki/${encodeURIComponent(article.replace(/ /g, '_'))}`,
+    };
+  }
+  return null;
+}

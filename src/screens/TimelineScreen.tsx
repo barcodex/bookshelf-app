@@ -24,7 +24,10 @@ import { LoadProgress, loadAllBooks, applyIncrementalUpdate } from '../services/
 import { getSettings } from '../services/storage';
 import { BookFormData } from '../types/book';
 import { YearSection, formatDisplayDate, formatFullDate, buildSections } from '../utils/groupBooks';
+import { sectionColor } from '../utils/sections';
 import { colors } from '../utils/theme';
+import RowCover from '../components/RowCover';
+import { booksCollection } from '../services/booksService';
 
 function getMediaCounts(books: BookFormData[]): { paper: number; digital: number; audio: number } {
   const counts = { paper: 0, digital: 0, audio: 0 };
@@ -249,6 +252,10 @@ export default function TimelineScreen() {
               <Text style={[styles.itemDate, !dateStr && styles.itemDateEmpty]}>
                 {dateStr || '—'}
               </Text>
+              <RowCover
+                folder={booksCollection.folder} slug={item.slug} name={item.cover}
+                title={item.title} color={sectionColor('books')}
+              />
               <View style={styles.itemMeta}>
                 <View style={styles.itemTitleRow}>
                   {item.media && <MediaIcon media={item.media} size="xs" color={colors.textFaint} />}

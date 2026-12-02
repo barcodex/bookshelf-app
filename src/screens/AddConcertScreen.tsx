@@ -5,7 +5,8 @@ import { GitHubErrorScreen } from '../components/GitHubErrorView';
 import ConcertForm from '../components/ConcertForm';
 import { TAB_EDGES } from '../components/SectionHeader';
 import { useLanguage } from '../context/LanguageContext';
-import { saveCard } from '../services/cardsService';
+import { saveCardWithFiles } from '../services/cardsService';
+import { commitPending, imageCommitFiles } from '../services/images';
 import { GitHubError } from '../services/github';
 import { t } from '../services/i18n';
 import { normalizeSpotify } from '../services/concertMarkdown';
@@ -47,7 +48,10 @@ export default function AddConcertScreen() {
 
     setSaving(true);
     try {
-      await saveCard(concertsCollection, settings, { ...data, spotify: normalizeSpotify(data.spotify) });
+      const concert = { ...data, spotify: normalizeSpotify(data.spotify) };
+      await saveCardWithFiles(concertsCollection, settings, concert,
+        await imageCommitFiles(concertsCollection.folder, concert));
+      await commitPending(concertsCollection.folder, concert);
       setSuccess(t(language, 'addBook.success'));
       reset();
     } catch (e) {

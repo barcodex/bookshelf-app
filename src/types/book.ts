@@ -17,6 +17,7 @@ export interface BookFormData {
   date_finished: string; // ISO YYYY-MM-DD или ''
   date_abandoned: string; // ISO YYYY-MM-DD или '' — книга брошена
   abandoned_at: string;   // где бросил, свободный текст (например, «30%») или ''
+  cover: string;          // имя файла обложки в books/images/<slug>/ или ''
 }
 
 export const emptyBook: BookFormData = {
@@ -36,4 +37,5 @@ export const emptyBook: BookFormData = {
   date_finished: '',
   date_abandoned: '',
   abandoned_at: '',
+  cover: '',
 };
