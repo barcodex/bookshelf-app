@@ -1,4 +1,4 @@
-// Разделы культурного дневника. Работают все, кроме сериалов — они «скоро».
+// Разделы культурного дневника. Флаг available оставлен для будущих разделов «скоро».
 export type SectionId = 'books' | 'films' | 'series' | 'theatre' | 'exhibitions' | 'lectures' | 'concerts';
 
 export interface SectionDef {
@@ -10,7 +10,7 @@ export interface SectionDef {
 export const sections: SectionDef[] = [
   { id: 'books',       color: '#8b4513', available: true },
   { id: 'films',       color: '#2a4d80', available: true },
-  { id: 'series',      color: '#6b3fa0', available: false },
+  { id: 'series',      color: '#6b3fa0', available: true },
   { id: 'theatre',     color: '#b07a1a', available: true },
   { id: 'exhibitions', color: '#2f7a55', available: true },
   { id: 'lectures',    color: '#1d7f8c', available: true },

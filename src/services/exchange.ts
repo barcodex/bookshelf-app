@@ -6,6 +6,7 @@ import { concertsCollection } from './concertsService';
 import { GitHubError, commitFiles, getFile, getLatestCommitSha } from './github';
 import { cardBody, parseCard, toSlug } from './markdown';
 import { moviesCollection } from './moviesService';
+import { seriesCollection } from './seriesService';
 import { Settings } from './storage';
 import { exhibitionsSection, lecturesSection, theatreSection } from '../utils/eventSections';
 import { SectionId } from '../utils/sections';
@@ -14,7 +15,7 @@ export const EXPORT_FORMAT = 'culture-diary-export';
 export const EXPORT_VERSION = 1;
 
 export interface ExportedCard {
-  section: string;                 // папка в репозитории: books, movies, concerts, theatre, exhibitions, lectures
+  section: string;                 // папка в репозитории: books, movies, series, concerts, theatre, exhibitions, lectures
   slug: string;                    // имя файла без .md
   fields: Record<string, string>;  // фронтматтер без личных полей, значения как в .md
   summary: string;                 // текст раздела «Резюме» (markdown)
@@ -80,6 +81,21 @@ export const exchangeSections: ExchangeSection[] = [
     ),
     date: fm => fm.date_watched ?? '',
     title: fm => [fm.title, fm.year && `(${fm.year})`].filter(Boolean).join(' '),
+  },
+  {
+    id: 'series',
+    folder: seriesCollection.folder,
+    collection: seriesCollection,
+    // Даты, место просмотра и «не досмотрено» — личное, как у фильмов
+    personal: [...COMMON_PERSONAL, 'abandoned', 'date_started', 'date_finished', 'where_watched'],
+    // IMDb общий у всех сезонов, поэтому ключ всегда вместе с номером сезона
+    matchKeys: fm => keys(
+      key(fm.imdb?.match(/tt\d{5,}/)?.[0], fm.season),
+      key(fm.title, fm.season),
+      key(fm.original_title, fm.season),
+    ),
+    date: fm => fm.date_finished ?? '',
+    title: fm => [fm.title, fm.season && `S${fm.season}`].filter(Boolean).join(' '),
   },
   eventSection('theatre', theatreSection),
   eventSection('exhibitions', exhibitionsSection),
