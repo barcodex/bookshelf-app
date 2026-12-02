@@ -45,6 +45,8 @@ export default function SeriesForm({ value, onChange, showSlug = false }: Props)
       .catch(() => {});
   }, []);
 
+  const imdbId = value.imdb.match(/\btt\d{5,}\b/)?.[0];
+
   const set = (field: keyof SeriesFormData) => (text: string) =>
     onChange({ ...value, [field]: text });
 
@@ -130,14 +132,14 @@ export default function SeriesForm({ value, onChange, showSlug = false }: Props)
 
       {imagesSupported && (
         <Field label={t(language, 'images.posterLabel')}>
-          {/* Постер ищется по IMDb сериала, у всех сезонов он один; свой постер сезона можно вставить */}
+          {/* Сначала ищется постер этого сезона (статья «<сериал> season N»), иначе постер всего сериала */}
           <CardImagesField
             folder={seriesCollection.folder}
             slug={value.slug}
             value={{ poster: value.poster, images: [] }}
             onChange={({ poster }) => onChange({ ...valueRef.current, poster })}
             lookup={() => findWikipediaPoster(valueRef.current)}
-            autoLookupKey={value.imdb.match(/\btt\d{5,}\b/)?.[0]}
+            autoLookupKey={imdbId && `${imdbId}|${value.season}`}
             posterOnly
           />
         </Field>

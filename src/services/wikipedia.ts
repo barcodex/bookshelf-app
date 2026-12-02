@@ -10,6 +10,7 @@ export interface PosterQuery {
   imdb: string;
   title: string;
   year: string;
+  season?: string;  // у сериала: сначала ищем постер этого сезона
 }
 
 export interface FoundPoster {
@@ -61,15 +62,28 @@ async function pageImage(wiki: string, title: string): Promise<string | null> {
   return page?.thumbnail?.source ?? page?.original?.source ?? null;
 }
 
+// Статьи о сезонах в английской Википедии называются «Severance season 2»,
+// у старых сериалов ещё «The Expanse (season 1)»; редиректы API разрешит само
+function seasonArticles(seriesTitle: string, season: string): string[] {
+  const base = seriesTitle.replace(/\s*\((?:[^)]*\s)?(?:TV series|miniseries)[^)]*\)$/i, '').trim();
+  return [`${base} season ${season}`, `${base} (season ${season})`];
+}
+
 export async function findWikipediaPoster(q: PosterQuery): Promise<FoundPoster | null> {
   const imdbId = q.imdb.match(/\btt\d{5,}\b/)?.[0];
   let articles: Record<string, string> = {};
   if (imdbId) articles = await articlesByImdb(imdbId);
   else if (q.title.trim()) articles = await articleByTitle(q.title.trim(), q.year.trim());
 
-  for (const wiki of WIKIS) {
-    const title = articles[wiki];
-    if (!title) continue;
+  // Для сериала: постер сезона, если о нём есть статья, иначе постер всего сериала
+  const season = q.season?.trim();
+  const candidates: [string, string][] = [];
+  if (season && (articles.en || q.title.trim())) {
+    for (const t of seasonArticles(articles.en || q.title.trim(), season)) candidates.push(['en', t]);
+  }
+  for (const wiki of WIKIS) if (articles[wiki]) candidates.push([wiki, articles[wiki]]);
+
+  for (const [wiki, title] of candidates) {
     const src = await pageImage(wiki, title);
     if (!src || /\.svg(\.png)?$/i.test(src)) continue;
     const res = await fetch(src);
