@@ -389,5 +389,34 @@
       "newer_version": "Die Datei stammt von einer neueren App-Version. Aktualisiere die App und versuche es erneut.",
       "empty": "Die Datei enthält keine Karten."
     }
+  },
+  "images": {
+    "label": "Poster und Bilder",
+    "findPoster": "Auf Wikipedia suchen",
+    "paste": "Einfügen",
+    "chooseFile": "Datei wählen",
+    "chooseFiles": "Dateien wählen",
+    "remove": "Entfernen",
+    "noPoster": {
+      "poster": "Kein Plakat",
+      "cover": "Kein Cover",
+      "playbill": "Kein Plakat"
+    },
+    "ownImages": "Eigene Bilder",
+    "notFound": {
+      "poster": "Kein Plakat in Wikipedia gefunden",
+      "cover": "Kein Cover in Wikipedia gefunden",
+      "playbill": "Kein Bild in Wikipedia gefunden"
+    },
+    "failed": "Bild konnte nicht geladen werden",
+    "clipboardEmpty": "Kein Bild in der Zwischenablage",
+    "foundOnWikipedia": {
+      "poster": "Plakat aus Wikipedia",
+      "cover": "Cover aus Wikipedia",
+      "playbill": "Bild aus Wikipedia"
+    },
+    "coverLabel": "Cover",
+    "playbillLabel": "Plakat",
+    "posterLabel": "Plakat"
   }
 }

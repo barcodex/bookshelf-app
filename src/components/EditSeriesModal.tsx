@@ -9,7 +9,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
-import { saveCard } from '../services/cardsService';
+import { saveCardWithFiles } from '../services/cardsService';
+import { commitPending, imageCommitFiles } from '../services/images';
 import { t } from '../services/i18n';
 import { normalizeImdb } from '../services/movieMarkdown';
 import { seriesCollection } from '../services/seriesService';
@@ -43,7 +44,9 @@ export default function EditSeriesModal({ item, onClose, onSaved }: Props) {
     setError('');
     try {
       const updated = { ...data, imdb: normalizeImdb(data.imdb) };
-      await saveCard(seriesCollection, settings, updated);
+      await saveCardWithFiles(seriesCollection, settings, updated,
+        await imageCommitFiles(seriesCollection.folder, updated, item));
+      await commitPending(seriesCollection.folder, updated);
       onSaved(updated);
     } catch (e) {
       setError(e instanceof Error ? e.message : t(language, 'common.error'));

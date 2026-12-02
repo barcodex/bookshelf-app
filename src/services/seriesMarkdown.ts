@@ -25,6 +25,7 @@ export function serializeSeries(data: SeriesFormData): string {
     data.date_started   ? `date_started: ${data.date_started}` : null,
     `date_finished: ${data.date_finished}`,
     data.where_watched.trim() ? `where_watched: ${data.where_watched.trim()}` : null,
+    data.poster ? `poster: ${data.poster}` : null,
     '---',
   ].filter(Boolean).join('\n');
 
@@ -47,6 +48,7 @@ export function parseSeries(raw: string, slug: string): SeriesFormData {
     date_started: fm.date_started ?? '',
     date_finished: fm.date_finished ?? '',
     where_watched: fm.where_watched ?? '',
+    poster: fm.poster ?? '',
     summary,
     review,
   };

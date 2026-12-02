@@ -51,7 +51,8 @@ const eventSection = (id: SectionId, s: typeof theatreSection): ExchangeSection 
   id,
   folder: s.collection.folder,
   collection: s.collection,
-  personal: COMMON_PERSONAL,
+  // Афиша лежит файлом в репозитории и в JSON не попадает
+  personal: [...COMMON_PERSONAL, 'poster'],
   matchKeys: fm => keys(key(fm.title, fm.date_attended), key(fm.original_title, fm.date_attended)),
   date: fm => fm.date_attended ?? '',
   title: fm => fm.title ?? '',
@@ -62,8 +63,8 @@ export const exchangeSections: ExchangeSection[] = [
     id: 'books',
     folder: booksCollection.folder,
     collection: booksCollection,
-    // Даты чтения, носитель и источник у каждого свои
-    personal: [...COMMON_PERSONAL, 'media', 'source', 'date_started', 'date_finished', 'date_abandoned', 'abandoned_at'],
+    // Даты чтения, носитель и источник у каждого свои; обложка лежит файлом и в JSON не попадает
+    personal: [...COMMON_PERSONAL, 'media', 'source', 'date_started', 'date_finished', 'date_abandoned', 'abandoned_at', 'cover'],
     matchKeys: fm => keys(key(fm.author, fm.title), key(fm.author, fm.original_title)),
     date: fm => fm.date_finished || fm.date_abandoned || fm.date_started || '',
     title: fm => [fm.author, fm.title].filter(Boolean).join(' — '),
@@ -72,8 +73,9 @@ export const exchangeSections: ExchangeSection[] = [
     id: 'films',
     folder: moviesCollection.folder,
     collection: moviesCollection,
-    // Когда и где смотрел и «не досмотрено» — личное
-    personal: [...COMMON_PERSONAL, 'abandoned', 'date_watched', 'where_watched'],
+    // Когда и где смотрел и «не досмотрено» — личное. Картинки лежат файлами в репозитории
+    // и в JSON не попадают: постер получатель найдёт сам по ссылке IMDb, свои фото личные
+    personal: [...COMMON_PERSONAL, 'abandoned', 'date_watched', 'where_watched', 'poster', 'images'],
     matchKeys: fm => keys(
       fm.imdb?.match(/tt\d{5,}/)?.[0] ?? '',
       key(fm.title, fm.year),
@@ -87,7 +89,7 @@ export const exchangeSections: ExchangeSection[] = [
     folder: seriesCollection.folder,
     collection: seriesCollection,
     // Даты, место просмотра и «не досмотрено» — личное, как у фильмов
-    personal: [...COMMON_PERSONAL, 'abandoned', 'date_started', 'date_finished', 'where_watched'],
+    personal: [...COMMON_PERSONAL, 'abandoned', 'date_started', 'date_finished', 'where_watched', 'poster'],
     // IMDb общий у всех сезонов, поэтому ключ всегда вместе с номером сезона
     matchKeys: fm => keys(
       key(fm.imdb?.match(/tt\d{5,}/)?.[0], fm.season),
@@ -104,7 +106,7 @@ export const exchangeSections: ExchangeSection[] = [
     id: 'concerts',
     folder: concertsCollection.folder,
     collection: concertsCollection,
-    personal: COMMON_PERSONAL,
+    personal: [...COMMON_PERSONAL, 'poster'],
     matchKeys: fm => keys(key(fm.artist, fm.date_attended)),
     date: fm => fm.date_attended ?? '',
     title: fm => fm.artist ?? '',

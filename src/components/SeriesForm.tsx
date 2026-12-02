@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLanguage } from '../context/LanguageContext';
 import { t } from '../services/i18n';
+import { imagesSupported } from '../services/images';
+import { findWikipediaPoster } from '../services/wikipedia';
 import { moviesCollection } from '../services/moviesService';
 import { seriesSlug } from '../services/seriesMarkdown';
 import { seriesCollection } from '../services/seriesService';
 import { SeriesFormData } from '../types/series';
+import CardImagesField from './CardImagesField';
 import Checkbox from './Checkbox';
 import DateInput from './DateInput';
 import { whereSuggestions } from './MovieForm';
@@ -30,6 +33,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 export default function SeriesForm({ value, onChange, showSlug = false }: Props) {
   const { language } = useLanguage();
   const slugEditedRef = useRef(false);
+  // Постер готовится асинхронно: к его концу форма могла измениться
+  const valueRef = useRef(value);
+  valueRef.current = value;
   const [suggestions, setSuggestions] = useState<string[]>(() => whereSuggestions([]));
 
   // Места просмотра общие с фильмами: сервисы те же, сезоны идут первыми
@@ -121,6 +127,21 @@ export default function SeriesForm({ value, onChange, showSlug = false }: Props)
           keyboardType="url"
         />
       </Field>
+
+      {imagesSupported && (
+        <Field label={t(language, 'images.posterLabel')}>
+          {/* Постер ищется по IMDb сериала, у всех сезонов он один; свой постер сезона можно вставить */}
+          <CardImagesField
+            folder={seriesCollection.folder}
+            slug={value.slug}
+            value={{ poster: value.poster, images: [] }}
+            onChange={({ poster }) => onChange({ ...valueRef.current, poster })}
+            lookup={() => findWikipediaPoster(valueRef.current)}
+            autoLookupKey={value.imdb.match(/\btt\d{5,}\b/)?.[0]}
+            posterOnly
+          />
+        </Field>
+      )}
 
       <Field label={t(language, 'series.dateStarted')}>
         <DateInput value={value.date_started} onChange={set('date_started')} placeholder={t(language, 'series.notSet')} />

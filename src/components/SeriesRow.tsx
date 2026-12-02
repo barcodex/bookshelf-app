@@ -3,7 +3,10 @@ import { useLanguage } from '../context/LanguageContext';
 import { t } from '../services/i18n';
 import { SeriesFormData } from '../types/series';
 import { seriesSubtitle } from '../utils/groupSeries';
+import { seriesCollection } from '../services/seriesService';
+import { sectionColor } from '../utils/sections';
 import { colors } from '../utils/theme';
+import RowCover from './RowCover';
 
 interface Props {
   item: SeriesFormData;
@@ -18,6 +21,10 @@ export default function SeriesRow({ item, date, backgroundColor, onPress }: Prop
   return (
     <Pressable style={[styles.item, { backgroundColor }]} onPress={onPress}>
       <Text style={[styles.itemDate, !date && styles.itemDateEmpty]}>{date || '—'}</Text>
+      <RowCover
+        folder={seriesCollection.folder} slug={item.slug} name={item.poster}
+        title={item.title} color={sectionColor('series')} narrow="thumb"
+      />
       <View style={styles.itemMeta}>
         <Text style={styles.itemTitle} numberOfLines={1}>{item.title}</Text>
         <Text style={styles.itemSubtitle} numberOfLines={1}>{seriesSubtitle(item, language)}</Text>

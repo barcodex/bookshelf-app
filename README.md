@@ -98,6 +98,7 @@ where_watched: Amazon Prime
 | `date_started` | Optional: when you started watching the season |
 | `date_finished` | Required: when you finished the season. The timeline is ordered by this date |
 | `where_watched` | Netflix, Apple TV, … (suggestions shared with films) |
+| `poster` | Poster file in `series/images/<slug>/` (web only: found on Wikipedia by the IMDb link, pasted or picked as a file) |
 
 ## Getting Started
 

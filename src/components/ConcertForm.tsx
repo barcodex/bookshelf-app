@@ -2,8 +2,11 @@ import { useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLanguage } from '../context/LanguageContext';
 import { concertSlug } from '../services/concertMarkdown';
+import { concertsCollection } from '../services/concertsService';
 import { t } from '../services/i18n';
+import { imagesSupported } from '../services/images';
 import { ConcertFormData, ConcertKind } from '../types/concert';
+import CardImagesField from './CardImagesField';
 import DateInput from './DateInput';
 import SegmentedControl from './SegmentedControl';
 import StarRating from './StarRating';
@@ -27,6 +30,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 export default function ConcertForm({ value, onChange, showSlug = false }: Props) {
   const { language } = useLanguage();
   const slugEditedRef = useRef(false);
+  // Афиша готовится асинхронно: к её концу форма могла измениться
+  const valueRef = useRef(value);
+  valueRef.current = value;
 
   const set = (field: keyof ConcertFormData) => (text: string) =>
     onChange({ ...value, [field]: text });
@@ -96,6 +102,19 @@ export default function ConcertForm({ value, onChange, showSlug = false }: Props
           keyboardType="url"
         />
       </Field>
+
+      {imagesSupported && (
+        <Field label={t(language, 'images.playbillLabel')}>
+          <CardImagesField
+            folder={concertsCollection.folder}
+            slug={value.slug}
+            value={{ poster: value.poster ?? '', images: [] }}
+            onChange={({ poster }) => onChange({ ...valueRef.current, poster })}
+            posterOnly
+            noun="playbill"
+          />
+        </Field>
+      )}
 
       <Field label={t(language, 'concert.date')}>
         <DateInput value={value.date_attended} onChange={set('date_attended')} placeholder="Не указано" />

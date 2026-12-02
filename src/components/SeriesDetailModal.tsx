@@ -1,4 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
+import { useState } from 'react';
 import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
@@ -6,7 +7,11 @@ import { Language, t, toIntlLocale } from '../services/i18n';
 import { SeriesFormData } from '../types/series';
 import { seasonLabel } from '../utils/groupSeries';
 import { isYearOnly } from '../utils/groupBooks';
+import { imagesSupported } from '../services/images';
+import { seriesCollection } from '../services/seriesService';
+import ImageViewer from './ImageViewer';
 import MarkdownText from './MarkdownText';
+import RepoImage from './RepoImage';
 import StarRating from './StarRating';
 
 interface Props {
@@ -38,6 +43,8 @@ export default function SeriesDetailModal({ item, onClose, onEdit }: Props) {
   const navigation = useNavigation<any>();
   const { language } = useLanguage();
   const insets = useSafeAreaInsets();
+  const [viewer, setViewer] = useState(false);
+  const folder = seriesCollection.folder;
 
   return (
     <Modal
@@ -68,6 +75,14 @@ export default function SeriesDetailModal({ item, onClose, onEdit }: Props) {
         </View>
 
         <ScrollView contentContainerStyle={styles.content}>
+          <View style={styles.top}>
+            {imagesSupported && !!item.poster && (
+              <RepoImage
+                folder={folder} slug={item.slug} name={item.poster} style={styles.poster}
+                onPress={() => setViewer(true)}
+              />
+            )}
+            <View style={styles.topRows}>
           {!!item.original_title && item.original_title !== item.title && (
             <Row label={t(language, 'series.originalTitle')} value={item.original_title} />
           )}
@@ -88,6 +103,8 @@ export default function SeriesDetailModal({ item, onClose, onEdit }: Props) {
               </View>
             </View>
           )}
+            </View>
+          </View>
           {item.tags.length > 0 && (
             <View style={styles.tagsRow}>
               {item.tags.map(tag => (
@@ -129,6 +146,9 @@ export default function SeriesDetailModal({ item, onClose, onEdit }: Props) {
           ) : null}
         </ScrollView>
       </View>
+      {viewer && (
+        <ImageViewer folder={folder} slug={item.slug} names={[item.poster]} index={0} onClose={() => setViewer(false)} />
+      )}
     </Modal>
   );
 }
@@ -165,6 +185,9 @@ const styles = StyleSheet.create({
   },
   closeBtnText: { fontSize: 14, color: '#555' },
   content: { padding: 20, gap: 12 },
+  top: { flexDirection: 'row', gap: 16, alignItems: 'flex-start' },
+  topRows: { flex: 1, gap: 12 },
+  poster: { width: 120, height: 180, borderRadius: 6 },
   row: { flexDirection: 'row', gap: 12 },
   rowLabel: { width: 140, fontSize: 14, color: '#888' },
   rowValue: { flex: 1, fontSize: 14, color: '#111' },

@@ -3,8 +3,10 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLanguage } from '../context/LanguageContext';
 import { eventSlug } from '../services/eventMarkdown';
 import { t } from '../services/i18n';
+import { imagesSupported } from '../services/images';
 import { EventFormData } from '../types/event';
 import { EventSection, authorLabel, kindLabel } from '../utils/eventSections';
+import CardImagesField from './CardImagesField';
 import DateInput from './DateInput';
 import SegmentedControl from './SegmentedControl';
 import StarRating from './StarRating';
@@ -29,6 +31,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 export default function EventForm({ section, value, onChange, showSlug = false }: Props) {
   const { language } = useLanguage();
   const slugEditedRef = useRef(false);
+  // Афиша готовится асинхронно: к её концу форма могла измениться
+  const valueRef = useRef(value);
+  valueRef.current = value;
   const k = (key: string) => t(language, `${section.i18n}.${key}`);
 
   const set = (field: keyof EventFormData) => (text: string) =>
@@ -118,6 +123,19 @@ export default function EventForm({ section, value, onChange, showSlug = false }
           keyboardType="url"
         />
       </Field>
+
+      {imagesSupported && (
+        <Field label={t(language, 'images.playbillLabel')}>
+          <CardImagesField
+            folder={section.collection.folder}
+            slug={value.slug}
+            value={{ poster: value.poster ?? '', images: [] }}
+            onChange={({ poster }) => onChange({ ...valueRef.current, poster })}
+            posterOnly
+            noun="playbill"
+          />
+        </Field>
+      )}
 
       <Field label={k('date')}>
         <DateInput value={value.date_attended} onChange={set('date_attended')} placeholder="Не указано" />

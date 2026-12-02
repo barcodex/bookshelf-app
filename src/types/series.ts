@@ -13,6 +13,7 @@ export interface SeriesFormData {
   date_started: string;   // когда начали смотреть сезон, необязательно
   date_finished: string;  // когда досмотрели (или бросили) сезон, обязательно
   where_watched: string;  // Netflix, Apple TV…
+  poster: string;         // имя файла постера в series/images/<slug>/ или ''
   summary: string;
   review: string;
 }
@@ -31,6 +32,7 @@ export const emptySeries: SeriesFormData = {
   date_started: '',
   date_finished: '',
   where_watched: '',
+  poster: '',
   summary: '',
   review: '',
 };

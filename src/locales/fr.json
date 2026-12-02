@@ -389,5 +389,34 @@
       "newer_version": "Le fichier vient d'une version plus récente de l'application. Mettez-la à jour et réessayez.",
       "empty": "Le fichier ne contient aucune fiche."
     }
+  },
+  "images": {
+    "label": "Affiche et images",
+    "findPoster": "Chercher sur Wikipédia",
+    "paste": "Coller",
+    "chooseFile": "Choisir un fichier",
+    "chooseFiles": "Choisir des fichiers",
+    "remove": "Retirer",
+    "noPoster": {
+      "poster": "Pas d'affiche",
+      "cover": "Pas de couverture",
+      "playbill": "Pas d'affiche"
+    },
+    "ownImages": "Vos images",
+    "notFound": {
+      "poster": "Aucune affiche trouvée sur Wikipédia",
+      "cover": "Aucune couverture trouvée sur Wikipédia",
+      "playbill": "Aucune image trouvée sur Wikipédia"
+    },
+    "failed": "Impossible de charger l'image",
+    "clipboardEmpty": "Aucune image dans le presse-papiers",
+    "foundOnWikipedia": {
+      "poster": "Affiche de Wikipédia",
+      "cover": "Couverture de Wikipédia",
+      "playbill": "Image de Wikipédia"
+    },
+    "coverLabel": "Couverture",
+    "playbillLabel": "Affiche",
+    "posterLabel": "Affiche"
   }
 }

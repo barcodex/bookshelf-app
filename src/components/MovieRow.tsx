@@ -1,9 +1,12 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLanguage } from '../context/LanguageContext';
 import { t } from '../services/i18n';
+import { moviesCollection } from '../services/moviesService';
 import { MovieFormData } from '../types/movie';
 import { movieSubtitle } from '../utils/groupMovies';
+import { sectionColor } from '../utils/sections';
 import { colors } from '../utils/theme';
+import RowCover from './RowCover';
 
 interface Props {
   movie: MovieFormData;
@@ -18,6 +21,10 @@ export default function MovieRow({ movie, date, backgroundColor, onPress }: Prop
   return (
     <Pressable style={[styles.item, { backgroundColor }]} onPress={onPress}>
       <Text style={[styles.itemDate, !date && styles.itemDateEmpty]}>{date || '—'}</Text>
+      <RowCover
+        folder={moviesCollection.folder} slug={movie.slug} name={movie.poster}
+        title={movie.title} color={sectionColor('films')} narrow="thumb"
+      />
       <View style={styles.itemMeta}>
         <Text style={styles.itemTitle} numberOfLines={1}>{movie.title}</Text>
         <Text style={styles.itemSubtitle} numberOfLines={1}>{movieSubtitle(movie)}</Text>

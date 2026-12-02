@@ -47,6 +47,7 @@ export function serialize(data: BookFormData): string {
     data.date_abandoned && !data.date_finished ? null : `date_finished: ${data.date_finished}`,
     data.date_abandoned   ? `date_abandoned: ${data.date_abandoned}`  : null,
     data.date_abandoned && data.abandoned_at ? `abandoned_at: ${data.abandoned_at}` : null,
+    data.cover            ? `cover: ${data.cover}`                    : null,
     '---',
   ].filter(Boolean).join('\n');
 
@@ -132,6 +133,7 @@ export function parse(raw: string, slug: string): BookFormData {
     date_finished: fm.date_finished ?? '',
     date_abandoned: fm.date_abandoned ?? '',
     abandoned_at: fm.abandoned_at ?? '',
+    cover: fm.cover ?? '',
     summary,
     review,
   };
