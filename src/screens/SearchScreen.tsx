@@ -26,7 +26,10 @@ import { getSettings } from '../services/storage';
 import { GitHubErrorScreen, GitHubOfflineBanner } from '../components/GitHubErrorView';
 import { BookFormData, BookMedia } from '../types/book';
 import { YearSection, formatDisplayDate, groupByYear } from '../utils/groupBooks';
+import { sectionColor } from '../utils/sections';
 import { colors } from '../utils/theme';
+import RowCover from '../components/RowCover';
+import { booksCollection } from '../services/booksService';
 
 function getMediaCounts(books: BookFormData[]): { paper: number; digital: number; audio: number } {
   const counts = { paper: 0, digital: 0, audio: 0 };
@@ -369,6 +372,10 @@ export default function SearchScreen() {
                 <Text style={[styles.itemDate, !dateStr && styles.itemDateEmpty]}>
                   {dateStr || '—'}
                 </Text>
+                <RowCover
+                  folder={booksCollection.folder} slug={item.slug} name={item.cover}
+                  title={item.title} color={sectionColor('books')}
+                />
                 <View style={styles.itemMeta}>
                   <Text style={styles.itemTitle} numberOfLines={1}>{item.title}</Text>
                   <Text style={styles.itemAuthor} numberOfLines={1}>{item.author}</Text>

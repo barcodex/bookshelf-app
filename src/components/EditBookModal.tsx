@@ -11,8 +11,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
 import { t } from '../services/i18n';
 import BookForm from './BookForm';
-import { getFile, saveFile } from '../services/github';
-import { serialize } from '../services/markdown';
+import { booksCollection } from '../services/booksService';
+import { saveCardWithFiles } from '../services/cardsService';
+import { commitPending, imageCommitFiles } from '../services/images';
 import { getSettings } from '../services/storage';
 import { BookFormData } from '../types/book';
 
@@ -39,9 +40,10 @@ export default function EditBookModal({ book, onClose, onSaved }: Props) {
     setSaving(true);
     setError('');
     try {
-      const path = `books/${data.slug}.md`;
-      const { sha } = await getFile(settings, path);
-      const commitSha = await saveFile(settings, path, serialize(data), sha);
+      // saveCardWithFiles сохраняет и поля frontmatter, которых форма не знает
+      const commitSha = await saveCardWithFiles(booksCollection, settings, data,
+        await imageCommitFiles(booksCollection.folder, data, book));
+      await commitPending(booksCollection.folder, data);
       onSaved(data, commitSha);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Ошибка сохранения');

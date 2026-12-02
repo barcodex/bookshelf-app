@@ -366,11 +366,25 @@
     "chooseFile": "Choisir un fichier",
     "chooseFiles": "Choisir des fichiers",
     "remove": "Retirer",
-    "noPoster": "Pas d'affiche",
+    "noPoster": {
+      "poster": "Pas d'affiche",
+      "cover": "Pas de couverture",
+      "playbill": "Pas d'affiche"
+    },
     "ownImages": "Vos images",
-    "notFound": "Aucune affiche trouvée sur Wikipédia",
+    "notFound": {
+      "poster": "Aucune affiche trouvée sur Wikipédia",
+      "cover": "Aucune couverture trouvée sur Wikipédia",
+      "playbill": "Aucune image trouvée sur Wikipédia"
+    },
     "failed": "Impossible de charger l'image",
     "clipboardEmpty": "Aucune image dans le presse-papiers",
-    "foundOnWikipedia": "Affiche de Wikipédia"
+    "foundOnWikipedia": {
+      "poster": "Affiche de Wikipédia",
+      "cover": "Couverture de Wikipédia",
+      "playbill": "Image de Wikipédia"
+    },
+    "coverLabel": "Couverture",
+    "playbillLabel": "Affiche"
   }
 }

@@ -5,7 +5,8 @@ import { GitHubErrorScreen } from '../components/GitHubErrorView';
 import EventForm from '../components/EventForm';
 import { TAB_EDGES } from '../components/SectionHeader';
 import { useLanguage } from '../context/LanguageContext';
-import { saveCard } from '../services/cardsService';
+import { saveCardWithFiles } from '../services/cardsService';
+import { commitPending, imageCommitFiles } from '../services/images';
 import { GitHubError } from '../services/github';
 import { t } from '../services/i18n';
 import { normalizeLink } from '../services/eventMarkdown';
@@ -47,7 +48,10 @@ export default function AddEventScreen({ section }: { section: EventSection }) {
 
     setSaving(true);
     try {
-      await saveCard(section.collection, settings, { ...data, link: normalizeLink(data.link) });
+      const item = { ...data, link: normalizeLink(data.link) };
+      await saveCardWithFiles(section.collection, settings, item,
+        await imageCommitFiles(section.collection.folder, item));
+      await commitPending(section.collection.folder, item);
       setSuccess(t(language, 'addBook.success'));
       reset();
     } catch (e) {

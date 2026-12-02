@@ -147,10 +147,11 @@ export function pickImageFiles(multiple: boolean): Promise<File[]> {
 
 // ── Запись в репозиторий ────────────────────────────────────────────────
 
-type WithImages = { slug: string; poster: string; images: string[] };
+// Фильмы: poster и images; книги: cover; концерты, театр, выставки, лекции: poster
+type WithImages = { slug: string; poster?: string; cover?: string; images?: string[] };
 
-const allNames = (card: WithImages | undefined) =>
-  card ? [card.poster, ...card.images].filter(Boolean) : [];
+const allNames = (card: WithImages | undefined): string[] =>
+  card ? [card.poster, card.cover, ...(card.images ?? [])].filter((n): n is string => !!n) : [];
 
 // Файлы для коммита: новые картинки и удаление тех, что убрали из карточки
 export async function imageCommitFiles(

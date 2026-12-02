@@ -25,10 +25,16 @@ interface Props {
   lookup?: () => Promise<FoundPoster | null>;
   // Когда ключ меняется (например, ввели ссылку IMDb), а постера нет, поиск запускается сам
   autoLookupKey?: string;
+  // Только одна картинка (обложка книги, афиша), без своих картинок
+  posterOnly?: boolean;
+  // Как называть главную картинку в подписях: постер, обложка или афиша
+  noun?: 'poster' | 'cover' | 'playbill';
 }
 
 // Раздел формы: постер (найти, вставить, выбрать файл, убрать) и свои картинки
-export default function CardImagesField({ folder, slug, value, onChange, lookup, autoLookupKey }: Props) {
+export default function CardImagesField({
+  folder, slug, value, onChange, lookup, autoLookupKey, posterOnly = false, noun = 'poster',
+}: Props) {
   const { language } = useLanguage();
   const [busy, setBusy] = useState<'poster' | 'images' | null>(null);
   const [status, setStatus] = useState<{ text: string; link?: string } | null>(null);
@@ -69,13 +75,13 @@ export default function CardImagesField({ folder, slug, value, onChange, lookup,
   const findPoster = (auto = false) => lookup && run('poster', async () => {
     const found = await lookup();
     if (!found) {
-      if (!auto) setStatus({ text: t(language, 'images.notFound') });
+      if (!auto) setStatus({ text: t(language, `images.notFound.${noun}`) });
       return;
     }
     // Пока искали, постер могли вставить руками — его не трогаем
     if (auto && valueRef.current.poster) return;
     await setPoster(found.blob);
-    setStatus({ text: t(language, 'images.foundOnWikipedia'), link: found.page });
+    setStatus({ text: t(language, `images.foundOnWikipedia.${noun}`), link: found.page });
   });
 
   useEffect(() => {
@@ -119,7 +125,7 @@ export default function CardImagesField({ folder, slug, value, onChange, lookup,
           />
         ) : (
           <View style={[styles.poster, styles.posterEmpty]}>
-            <Text style={styles.posterEmptyText}>{t(language, 'images.noPoster')}</Text>
+            <Text style={styles.posterEmptyText}>{t(language, `images.noPoster.${noun}`)}</Text>
           </View>
         )}
         <View style={styles.actions}>
@@ -147,6 +153,7 @@ export default function CardImagesField({ folder, slug, value, onChange, lookup,
         </Text>
       )}
 
+      {!posterOnly && <>
       <Text style={styles.subLabel}>{t(language, 'images.ownImages')}</Text>
       <View style={styles.thumbs}>
         {value.images.map((name, i) => (
@@ -170,6 +177,7 @@ export default function CardImagesField({ folder, slug, value, onChange, lookup,
         <Button label={t(language, 'images.chooseFiles')} onPress={() => pick('images')} disabled={!!busy} />
         {busy === 'images' && <ActivityIndicator size="small" color={colors.textMuted} />}
       </View>
+      </>}
 
       {viewer !== null && (
         <ImageViewer folder={folder} slug={slug} names={all} index={viewer} onClose={() => setViewer(null)} />

@@ -366,11 +366,25 @@
     "chooseFile": "Scegli file",
     "chooseFiles": "Scegli file",
     "remove": "Rimuovi",
-    "noPoster": "Nessuna locandina",
+    "noPoster": {
+      "poster": "Nessun poster",
+      "cover": "Nessuna copertina",
+      "playbill": "Nessuna locandina"
+    },
     "ownImages": "Le tue immagini",
-    "notFound": "Nessuna locandina trovata su Wikipedia",
+    "notFound": {
+      "poster": "Nessun poster trovato su Wikipedia",
+      "cover": "Nessuna copertina trovata su Wikipedia",
+      "playbill": "Nessuna immagine trovata su Wikipedia"
+    },
     "failed": "Impossibile caricare l'immagine",
     "clipboardEmpty": "Nessuna immagine negli appunti",
-    "foundOnWikipedia": "Locandina da Wikipedia"
+    "foundOnWikipedia": {
+      "poster": "Poster da Wikipedia",
+      "cover": "Copertina da Wikipedia",
+      "playbill": "Immagine da Wikipedia"
+    },
+    "coverLabel": "Copertina",
+    "playbillLabel": "Locandina"
   }
 }

@@ -34,6 +34,7 @@ export function serializeEvent(schema: EventSchema, data: EventFormData): string
     data.tags.length                      ? `tags: ${data.tags.join(', ')}`    : null,
     data.rating                           ? `rating: ${data.rating}`           : null,
     `date_attended: ${data.date_attended}`,
+    data.poster                           ? `poster: ${data.poster}`           : null,
     '---',
   ].filter(Boolean).join('\n');
 
@@ -54,6 +55,7 @@ export function parseEvent(schema: EventSchema, raw: string, slug: string): Even
     tags: parseTags(fm.tags),
     rating: fm.rating ? parseFloat(fm.rating) || 0 : 0,
     date_attended: fm.date_attended ?? '',
+    poster: fm.poster ?? '',
     summary,
     review,
   };

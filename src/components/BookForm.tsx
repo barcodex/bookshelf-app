@@ -1,6 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useLanguage } from '../context/LanguageContext';
+import { booksCollection } from '../services/booksService';
+import { t } from '../services/i18n';
+import { imagesSupported } from '../services/images';
 import { autoSlug } from '../services/markdown';
+import { findWikipediaCover } from '../services/wikipedia';
+import CardImagesField from './CardImagesField';
 import { BookFormData, BookMedia } from '../types/book';
 import DateInput from './DateInput';
 import SegmentedControl from './SegmentedControl';
@@ -29,7 +35,11 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 export default function BookForm({ value, onChange, showSlug = false }: Props) {
+  const { language } = useLanguage();
   const slugEditedRef = useRef(false);
+  // Обложка готовится асинхронно: к её концу форма могла измениться
+  const valueRef = useRef(value);
+  valueRef.current = value;
 
   const set = (field: keyof BookFormData) => (text: string) =>
     onChange({ ...value, [field]: text });
@@ -128,6 +138,20 @@ export default function BookForm({ value, onChange, showSlug = false }: Props) {
           placeholderTextColor="#aaa"
         />
       </Field>
+
+      {imagesSupported && (
+        <Field label={t(language, 'images.coverLabel')}>
+          <CardImagesField
+            folder={booksCollection.folder}
+            slug={value.slug}
+            value={{ poster: value.cover ?? '', images: [] }}
+            onChange={({ poster }) => onChange({ ...valueRef.current, cover: poster })}
+            lookup={() => findWikipediaCover(valueRef.current)}
+            posterOnly
+            noun="cover"
+          />
+        </Field>
+      )}
 
       <Field label="Начало чтения">
         <DateInput value={value.date_started} onChange={set('date_started')} placeholder="Не указано" />

@@ -9,7 +9,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
-import { saveCard } from '../services/cardsService';
+import { saveCardWithFiles } from '../services/cardsService';
+import { commitPending, imageCommitFiles } from '../services/images';
 import { t } from '../services/i18n';
 import { normalizeSpotify } from '../services/concertMarkdown';
 import { concertsCollection } from '../services/concertsService';
@@ -41,7 +42,9 @@ export default function EditConcertModal({ concert, onClose, onSaved }: Props) {
     setError('');
     try {
       const updated = { ...data, spotify: normalizeSpotify(data.spotify) };
-      await saveCard(concertsCollection, settings, updated);
+      await saveCardWithFiles(concertsCollection, settings, updated,
+        await imageCommitFiles(concertsCollection.folder, updated, concert));
+      await commitPending(concertsCollection.folder, updated);
       onSaved(updated);
     } catch (e) {
       setError(e instanceof Error ? e.message : t(language, 'common.error'));
