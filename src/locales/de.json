@@ -418,5 +418,158 @@
     "coverLabel": "Cover",
     "playbillLabel": "Plakat",
     "posterLabel": "Plakat"
+  },
+  "summary": {
+    "menu": "Jahresrückblick",
+    "and": "und",
+    "units": {
+      "entries": {
+        "one": "Eintrag",
+        "other": "Einträge"
+      },
+      "books": {
+        "one": "Buch",
+        "other": "Bücher"
+      },
+      "films": {
+        "one": "Film",
+        "other": "Filme"
+      },
+      "series": {
+        "one": "Staffel",
+        "other": "Staffeln"
+      },
+      "theatre": {
+        "one": "Vorstellung",
+        "other": "Vorstellungen"
+      },
+      "exhibitions": {
+        "one": "Ausstellung",
+        "other": "Ausstellungen"
+      },
+      "lectures": {
+        "one": "Vortrag",
+        "other": "Vorträge"
+      },
+      "concerts": {
+        "one": "Konzert",
+        "other": "Konzerte"
+      },
+      "standup": {
+        "one": "Stand-up",
+        "other": "Stand-ups"
+      },
+      "days": {
+        "one": "Tag",
+        "other": "Tage"
+      },
+      "years": {
+        "one": "Jahr",
+        "other": "Jahre"
+      },
+      "times": {
+        "one": "Mal",
+        "other": "Mal"
+      },
+      "cities": {
+        "one": "Stadt",
+        "other": "Städte"
+      },
+      "languagesIn": {
+        "one": "Sprache",
+        "other": "Sprachen"
+      }
+    },
+    "cover": {
+      "text": "Ein Jahr im Kulturtagebuch"
+    },
+    "total": {
+      "kicker": "In diesem Jahr"
+    },
+    "compare": {
+      "prev": "{year}: {n}.",
+      "double": "Genau doppelt so viele wie {year}.",
+      "same": "Genauso viele wie {year}."
+    },
+    "media": {
+      "audio": "{n} als Hörbuch",
+      "paper": "{n} auf Papier",
+      "ebook": "{n} am Bildschirm",
+      "legend": "● Hörbuch   □ Papier oder Bildschirm"
+    },
+    "top": {
+      "kicker": "Das Beste des Jahres",
+      "textSweep": "{creator}, {rating}. Die ersten drei Plätze gehen an eine Person.",
+      "bottom": "Ganz unten: {title}, {rating}"
+    },
+    "creator": {
+      "kicker": "Am häufigsten",
+      "kickerSeries": "Serie des Jahres",
+      "binge": "Alle {n} am Stück in {days}."
+    },
+    "where": {
+      "kicker": "Wo geschaut"
+    },
+    "span": {
+      "kicker": "Zeitmaschine",
+      "text": {
+        "books": "zwischen dem ältesten und dem neuesten Buch des Jahres",
+        "films": "zwischen dem ältesten und dem neuesten Film des Jahres",
+        "series": "zwischen der ältesten und der neuesten Serie des Jahres"
+      },
+      "langs": "Originale in {count}: {list}."
+    },
+    "speed": {
+      "fast": "Am schnellsten",
+      "slow": "Am längsten"
+    },
+    "venue": {
+      "kicker": "Ort des Jahres"
+    },
+    "cities": {
+      "kicker": "Städte des Jahres"
+    },
+    "others": {
+      "kicker": "Außerdem",
+      "kickerOnly": "In diesem Jahr"
+    },
+    "months": {
+      "kicker": "Vollster Monat"
+    },
+    "flower": {
+      "kicker": "{year} in einer Blume"
+    },
+    "ui": {
+      "title": "Jahresrückblick",
+      "play": "Ansehen",
+      "edit": "Anordnen",
+      "webOnly": "Der Jahresrückblick funktioniert vorerst nur in der Web-Version.",
+      "loading": "Stelle das Jahr zusammen…",
+      "error": "Der Jahresrückblick konnte nicht erstellt werden.",
+      "saving": "Speichere…",
+      "saveError": "Speichern fehlgeschlagen, bitte erneut versuchen.",
+      "changed": "Es gibt ungespeicherte Änderungen.",
+      "draft": "Entwurf, noch nicht im Repository gespeichert.",
+      "savedAt": "Gespeichert in {path}",
+      "empty": "Keine Folien eingeschaltet.",
+      "rendering": "Bild wird vorbereitet…",
+      "downloaded": "Bild heruntergeladen",
+      "exportError": "Datei konnte nicht gespeichert werden",
+      "zipping": "Folien ins Archiv: {done} von {total}",
+      "encoding": "Video wird erstellt: {pct}%",
+      "videoUnsupported": "Dieser Browser kann keine Videos erstellen. Versuche Chrome oder Safari.",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "zip": "Alle Folien (ZIP)",
+      "secs": "{n} s",
+      "video": "Video",
+      "share": "Teilen",
+      "rebuild": "Neu aus Daten",
+      "save": "Speichern",
+      "saveAgain": "Speichern",
+      "editHint": "{n} von {total} eingeschaltet. Mit ⠿ ziehen; der Schalter blendet eine Folie aus.",
+      "drag": "Ziehen",
+      "include": "Folie zeigen"
+    }
   }
 }

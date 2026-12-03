@@ -7,6 +7,7 @@ import { t } from '../services/i18n';
 import { SectionId, sections } from '../utils/sections';
 import { colors } from '../utils/theme';
 import SectionIcon, { FlowerLogo } from './SectionIcon';
+import SummaryScreen from './summary/SummaryScreen';
 
 // Верхний отступ безопасной зоны берёт на себя шапка, экраны вкладок его не добавляют
 export const TAB_EDGES: Edge[] = ['right', 'bottom', 'left'];
@@ -21,6 +22,7 @@ export default function SectionHeader({ current, onSelect }: Props) {
   const { language } = useLanguage();
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
 
   return (
@@ -78,8 +80,17 @@ export default function SectionHeader({ current, onSelect }: Props) {
               </Pressable>
             );
           })}
+          <Pressable
+            style={[styles.item, styles.summaryItem]}
+            onPress={() => { setOpen(false); setSummaryOpen(true); }}
+            accessibilityRole="menuitem"
+          >
+            <FlowerLogo size={32} />
+            <Text style={styles.itemLabel}>{t(language, 'summary.menu')}</Text>
+          </Pressable>
         </View>
       </Modal>
+      {summaryOpen && <SummaryScreen visible onClose={() => setSummaryOpen(false)} />}
     </View>
   );
 }
@@ -120,6 +131,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 12,
     minHeight: 52, paddingHorizontal: 10, borderRadius: 10,
   },
+  summaryItem: { borderTopWidth: 1, borderTopColor: '#eee6d8', marginTop: 4, borderRadius: 0 },
   itemActive: { backgroundColor: '#fbf1dc' },
   iconSoon: { opacity: 0.55 },
   itemLabel: { flex: 1, fontSize: 16, fontWeight: '600', color: '#1f1a14' },

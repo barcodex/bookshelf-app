@@ -418,5 +418,158 @@
     "coverLabel": "Copertina",
     "playbillLabel": "Locandina",
     "posterLabel": "Locandina"
+  },
+  "summary": {
+    "menu": "L'anno in sintesi",
+    "and": "e",
+    "units": {
+      "entries": {
+        "one": "voce",
+        "other": "voci"
+      },
+      "books": {
+        "one": "libro",
+        "other": "libri"
+      },
+      "films": {
+        "one": "film",
+        "other": "film"
+      },
+      "series": {
+        "one": "stagione",
+        "other": "stagioni"
+      },
+      "theatre": {
+        "one": "spettacolo",
+        "other": "spettacoli"
+      },
+      "exhibitions": {
+        "one": "mostra",
+        "other": "mostre"
+      },
+      "lectures": {
+        "one": "conferenza",
+        "other": "conferenze"
+      },
+      "concerts": {
+        "one": "concerto",
+        "other": "concerti"
+      },
+      "standup": {
+        "one": "stand-up",
+        "other": "stand-up"
+      },
+      "days": {
+        "one": "giorno",
+        "other": "giorni"
+      },
+      "years": {
+        "one": "anno",
+        "other": "anni"
+      },
+      "times": {
+        "one": "volta",
+        "other": "volte"
+      },
+      "cities": {
+        "one": "città",
+        "other": "città"
+      },
+      "languagesIn": {
+        "one": "lingua",
+        "other": "lingue"
+      }
+    },
+    "cover": {
+      "text": "Un anno nel diario culturale"
+    },
+    "total": {
+      "kicker": "Quest'anno"
+    },
+    "compare": {
+      "prev": "Nel {year}: {n}.",
+      "double": "Esattamente il doppio del {year}.",
+      "same": "Quanti nel {year}."
+    },
+    "media": {
+      "audio": "{n} in audio",
+      "paper": "{n} su carta",
+      "ebook": "{n} su schermo",
+      "legend": "● audio   □ carta o schermo"
+    },
+    "top": {
+      "kicker": "Il meglio dell'anno",
+      "textSweep": "{creator}, {rating}. I primi tre posti allo stesso autore.",
+      "bottom": "In fondo alla scala: {title}, {rating}"
+    },
+    "creator": {
+      "kicker": "Più spesso",
+      "kickerSeries": "Serie dell'anno",
+      "binge": "Tutti e {n} di fila in {days}."
+    },
+    "where": {
+      "kicker": "Dove visti"
+    },
+    "span": {
+      "kicker": "Macchina del tempo",
+      "text": {
+        "books": "tra il libro più vecchio e il più recente dell'anno",
+        "films": "tra il film più vecchio e il più recente dell'anno",
+        "series": "tra la serie più vecchia e la più recente dell'anno"
+      },
+      "langs": "Originali in {count}: {list}."
+    },
+    "speed": {
+      "fast": "Il più veloce",
+      "slow": "Il più lungo"
+    },
+    "venue": {
+      "kicker": "Luogo dell'anno"
+    },
+    "cities": {
+      "kicker": "Città dell'anno"
+    },
+    "others": {
+      "kicker": "E inoltre",
+      "kickerOnly": "Quest'anno"
+    },
+    "months": {
+      "kicker": "Il mese più pieno"
+    },
+    "flower": {
+      "kicker": "Il {year} in un fiore"
+    },
+    "ui": {
+      "title": "L'anno in sintesi",
+      "play": "Guarda",
+      "edit": "Ordina",
+      "webOnly": "Per ora la sintesi funziona solo nella versione web.",
+      "loading": "Preparo la sintesi…",
+      "error": "Impossibile preparare la sintesi.",
+      "saving": "Salvataggio…",
+      "saveError": "Salvataggio non riuscito, riprova.",
+      "changed": "Ci sono modifiche non salvate.",
+      "draft": "Bozza, non ancora salvata nel repository.",
+      "savedAt": "Salvato in {path}",
+      "empty": "Nessuna slide attiva.",
+      "rendering": "Preparo l'immagine…",
+      "downloaded": "Immagine scaricata",
+      "exportError": "Impossibile salvare il file",
+      "zipping": "Archivio: {done} di {total}",
+      "encoding": "Creo il video: {pct}%",
+      "videoUnsupported": "Questo browser non sa creare video. Prova Chrome o Safari.",
+      "prev": "Indietro",
+      "next": "Avanti",
+      "zip": "Tutte le slide (ZIP)",
+      "secs": "{n} s",
+      "video": "Video",
+      "share": "Condividi",
+      "rebuild": "Ricalcola",
+      "save": "Salva",
+      "saveAgain": "Salva",
+      "editHint": "{n} di {total} attive. Trascina da ⠿; l'interruttore nasconde una slide.",
+      "drag": "Trascina",
+      "include": "Mostra slide"
+    }
   }
 }
