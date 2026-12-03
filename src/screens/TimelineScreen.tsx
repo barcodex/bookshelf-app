@@ -256,11 +256,13 @@ export default function TimelineScreen() {
                 folder={booksCollection.folder} slug={item.slug} name={item.cover}
                 title={item.title} color={sectionColor('books')}
               />
+              {/* Тип книги — крупный значок высотой в название и автора вместе;
+                  без типа место всё равно занято, чтобы названия стояли ровно */}
+              <View style={styles.itemMedia}>
+                {item.media && <MediaIcon media={item.media} size={MEDIA_ICON} color={colors.textFaint} />}
+              </View>
               <View style={styles.itemMeta}>
-                <View style={styles.itemTitleRow}>
-                  {item.media && <MediaIcon media={item.media} size="xs" color={colors.textFaint} />}
-                  <Text style={styles.itemTitle} numberOfLines={1}>{item.title}</Text>
-                </View>
+                <Text style={styles.itemTitle} numberOfLines={1}>{item.title}</Text>
                 <Text style={styles.itemAuthor} numberOfLines={1}>{authorLine}</Text>
               </View>
             </Pressable>
@@ -296,6 +298,9 @@ export default function TimelineScreen() {
   );
 }
 
+// Высота строк «название + автор»: 15px и 13px шрифта с отступом между ними
+const MEDIA_ICON = 38;
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, backgroundColor: colors.bg },
@@ -324,7 +329,7 @@ const styles = StyleSheet.create({
   itemDate: { fontSize: 13, color: colors.textFaint, width: 72 },
   itemDateEmpty: { color: colors.textEmpty },
   itemMeta: { flex: 1 },
-  itemTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 },
-  itemTitle: { fontSize: 15, fontWeight: '600', color: colors.text, flexShrink: 1 },
+  itemMedia: { width: MEDIA_ICON, height: MEDIA_ICON, marginRight: -4 },
+  itemTitle: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 2 },
   itemAuthor: { fontSize: 13, color: colors.textMuted },
 });

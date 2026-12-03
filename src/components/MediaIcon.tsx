@@ -6,7 +6,7 @@ type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 interface Props {
   media: MediaType;
-  size?: Size;
+  size?: Size | number;
   color?: string;
 }
 
@@ -33,7 +33,7 @@ const iconMap: Record<MediaType, string> = {
 };
 
 export default function MediaIcon({ media, size = 'md', color = '#111' }: Props) {
-  const dimension = sizeMap[size];
+  const dimension = typeof size === 'number' ? size : sizeMap[size];
   const svg = iconMap[media].replace('currentColor', color);
 
   return <SvgXml xml={svg} width={dimension} height={dimension} />;
