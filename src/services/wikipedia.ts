@@ -52,11 +52,14 @@ async function articleByTitle(title: string, year: string): Promise<Record<strin
   return found ? { en: found } : {};
 }
 
-async function pageImage(wiki: string, title: string): Promise<string | null> {
+// strict: статья о сезоне. Редирект на раздел другой статьи («The Expanse (season 1)» ведёт
+// в список серий) — это не статья о сезоне, картинки оттуда не берём
+async function pageImage(wiki: string, title: string, strict = false): Promise<string | null> {
   const data = await getJson(api(`${wiki}.wikipedia.org`, {
     action: 'query', prop: 'pageimages', titles: title, redirects: '1',
     piprop: 'original|thumbnail', pithumbsize: '600', pilicense: 'any',
   }));
+  if (strict && (data?.query?.redirects ?? []).some((r: any) => r.tofragment || /^List of /.test(r.to))) return null;
   const pages = Object.values(data?.query?.pages ?? {}) as any[];
   const page = pages[0];
   return page?.thumbnail?.source ?? page?.original?.source ?? null;
@@ -77,14 +80,14 @@ export async function findWikipediaPoster(q: PosterQuery): Promise<FoundPoster |
 
   // Для сериала: постер сезона, если о нём есть статья, иначе постер всего сериала
   const season = q.season?.trim();
-  const candidates: [string, string][] = [];
+  const candidates: [string, string, boolean][] = [];
   if (season && (articles.en || q.title.trim())) {
-    for (const t of seasonArticles(articles.en || q.title.trim(), season)) candidates.push(['en', t]);
+    for (const t of seasonArticles(articles.en || q.title.trim(), season)) candidates.push(['en', t, true]);
   }
-  for (const wiki of WIKIS) if (articles[wiki]) candidates.push([wiki, articles[wiki]]);
+  for (const wiki of WIKIS) if (articles[wiki]) candidates.push([wiki, articles[wiki], false]);
 
-  for (const [wiki, title] of candidates) {
-    const src = await pageImage(wiki, title);
+  for (const [wiki, title, strict] of candidates) {
+    const src = await pageImage(wiki, title, strict);
     if (!src || /\.svg(\.png)?$/i.test(src)) continue;
     const res = await fetch(src);
     if (!res.ok) continue;
