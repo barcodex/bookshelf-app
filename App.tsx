@@ -12,6 +12,7 @@ import { booksCollection } from './src/services/booksService';
 import { syncCollection } from './src/services/cardsService';
 import { moviesCollection } from './src/services/moviesService';
 import { concertsCollection } from './src/services/concertsService';
+import { seriesCollection } from './src/services/seriesService';
 import { exhibitionsSection, lecturesSection, theatreSection } from './src/utils/eventSections';
 import { Settings, getSettings, saveSettings } from './src/services/storage';
 import SetupScreen from './src/screens/SetupScreen';
@@ -21,7 +22,10 @@ import SearchScreen from './src/screens/SearchScreen';
 import MoviesTimelineScreen from './src/screens/MoviesTimelineScreen';
 import AddMovieScreen from './src/screens/AddMovieScreen';
 import MoviesSearchScreen from './src/screens/MoviesSearchScreen';
-import { BooksRatingScreen, ConcertsRatingScreen, MoviesRatingScreen } from './src/screens/ratingScreens';
+import { BooksRatingScreen, ConcertsRatingScreen, MoviesRatingScreen, SeriesRatingScreen } from './src/screens/ratingScreens';
+import SeriesTimelineScreen from './src/screens/SeriesTimelineScreen';
+import AddSeriesScreen from './src/screens/AddSeriesScreen';
+import SeriesSearchScreen from './src/screens/SeriesSearchScreen';
 import ConcertsTimelineScreen from './src/screens/ConcertsTimelineScreen';
 import AddConcertScreen from './src/screens/AddConcertScreen';
 import ConcertsSearchScreen from './src/screens/ConcertsSearchScreen';
@@ -47,6 +51,7 @@ type Screens = {
 const sectionScreens: Record<string, Screens> = {
   books: { Timeline: TimelineScreen, Add: AddBookScreen, Search: SearchScreen, Ranking: BooksRatingScreen },
   films: { Timeline: MoviesTimelineScreen, Add: AddMovieScreen, Search: MoviesSearchScreen, Ranking: MoviesRatingScreen },
+  series: { Timeline: SeriesTimelineScreen, Add: AddSeriesScreen, Search: SeriesSearchScreen, Ranking: SeriesRatingScreen },
   theatre: theatreScreens,
   exhibitions: exhibitionsScreens,
   lectures: lecturesScreens,
@@ -76,6 +81,7 @@ function AppContent() {
         const updated = await Promise.all([
           syncCollection(booksCollection, settings, remoteSha),
           syncCollection(moviesCollection, settings, remoteSha),
+          syncCollection(seriesCollection, settings, remoteSha),
           syncCollection(concertsCollection, settings, remoteSha),
           syncCollection(theatreSection.collection, settings, remoteSha),
           syncCollection(exhibitionsSection.collection, settings, remoteSha),

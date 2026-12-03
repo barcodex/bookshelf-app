@@ -124,6 +124,37 @@
     "empty": "Noch keine Filme. Füge den ersten hinzu!",
     "searchHint": "Titel, Regie, Jahr, Rezensionstext…"
   },
+  "series": {
+    "title": "Titel",
+    "originalTitle": "Originaltitel",
+    "originalTitleHint": "Falls abweichend vom Titel",
+    "season": "Staffel",
+    "seasonN": "Staffel {n}",
+    "creator": "Schöpfer",
+    "creatorPlaceholder": "Autor oder Showrunner, optional",
+    "year": "Erscheinungsjahr der Staffel",
+    "imdbPlaceholder": "Link oder tt…",
+    "dateStarted": "Angefangen",
+    "dateFinished": "Staffel beendet",
+    "notSet": "Nicht angegeben",
+    "whereWatched": "Wo gesehen",
+    "whereWatchedPlaceholder": "Netflix, Apple TV, Amazon Prime…",
+    "rating": "Bewertung",
+    "abandoned": "Nicht zu Ende gesehen",
+    "abandonedShort": "nicht zu Ende",
+    "tags": "Tags",
+    "summary": "Zusammenfassung",
+    "review": "Rezension",
+    "fileName": "Dateiname",
+    "openImdb": "Auf IMDb öffnen",
+    "validationError": "Titel und Staffelnummer eingeben",
+    "validationDate": "Angeben, wann die Staffel beendet wurde",
+    "editTitle": "Bearbeiten",
+    "count": "Staffeln: {count}",
+    "undated": "Ohne Datum",
+    "empty": "Noch keine Staffeln. Füge die erste hinzu!",
+    "searchHint": "Titel, Schöpfer, Jahr, Rezensionstext…"
+  },
   "concert": {
     "artist": "Künstler",
     "support": "Vorbands",
@@ -385,6 +416,7 @@
       "playbill": "Bild aus Wikipedia"
     },
     "coverLabel": "Cover",
-    "playbillLabel": "Plakat"
+    "playbillLabel": "Plakat",
+    "posterLabel": "Plakat"
   }
 }

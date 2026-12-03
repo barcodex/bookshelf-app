@@ -4,6 +4,8 @@ import { t } from '../services/i18n';
 import { moviesCollection } from '../services/moviesService';
 import { formatFullDate } from '../utils/groupBooks';
 import { movieSubtitle } from '../utils/groupMovies';
+import { seriesCollection } from '../services/seriesService';
+import { seriesSubtitle } from '../utils/groupSeries';
 import { makeRatingScreen } from './RatingScreen';
 
 // Вкладки «Рейтинг» (лестница рейтинга) для разделов, где она есть
@@ -16,6 +18,18 @@ export const MoviesRatingScreen = makeRatingScreen({
     title: m.title,
     subtitle: movieSubtitle(m),
     note: m.abandoned ? t(language, 'movie.abandonedShort') : undefined,
+  }),
+});
+
+// Каждый сезон на лестнице отдельно: второй сезон может быть лучше или хуже первого
+export const SeriesRatingScreen = makeRatingScreen({
+  collection: seriesCollection,
+  noun: ['season', 'seasons'],
+  recency: s => s.date_finished,
+  toCard: (s, language) => ({
+    title: s.title,
+    subtitle: seriesSubtitle(s, language),
+    note: s.abandoned ? t(language, 'series.abandonedShort') : undefined,
   }),
 });
 

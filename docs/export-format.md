@@ -29,7 +29,7 @@
 | `format` | всегда `culture-diary-export` |
 | `version` | версия формата; приложение отказывается читать файл новее себя |
 | `exported_at` | когда сделан экспорт, ISO 8601 |
-| `cards[].section` | папка в репозитории: `books`, `movies`, `concerts`, `theatre`, `exhibitions`, `lectures` |
+| `cards[].section` | папка в репозитории: `books`, `movies`, `series`, `concerts`, `theatre`, `exhibitions`, `lectures` |
 | `cards[].slug` | имя файла без `.md` |
 | `cards[].fields` | фронтматтер карточки в том же виде, что в `.md` (строки; списки через запятую) |
 | `cards[].summary` | текст раздела `## Резюме` в markdown, может быть пустым |
@@ -42,6 +42,7 @@
 |---|---|
 | книги | `media`, `source`, `date_started`, `date_finished`, `date_abandoned`, `abandoned_at`, `cover` |
 | фильмы | `date_watched`, `where_watched`, `abandoned`, `poster`, `images` |
+| сериалы | `date_started`, `date_finished`, `where_watched`, `abandoned`, `poster` |
 | концерты, театр, выставки, лекции | `poster` (дата и площадка общие для всех, кто был на мероприятии) |
 
 Импорт отбрасывает эти поля, даже если их дописали в файл вручную.
@@ -54,6 +55,7 @@
 |---|---|
 | книги | автор + название (или оригинальное название) |
 | фильмы | идентификатор IMDb, либо название (или оригинальное) + год |
+| сериалы | идентификатор IMDb + сезон, либо название (или оригинальное) + сезон |
 | концерты | артист + дата |
 | театр, выставки, лекции | название (или оригинальное) + дата |
 

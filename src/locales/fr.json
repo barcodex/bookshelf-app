@@ -124,6 +124,37 @@
     "empty": "Aucun film pour l'instant. Ajoutez le premier !",
     "searchHint": "Titre, réalisateur, année, texte de l'avis…"
   },
+  "series": {
+    "title": "Titre",
+    "originalTitle": "Titre original",
+    "originalTitleHint": "S’il diffère du titre",
+    "season": "Saison",
+    "seasonN": "Saison {n}",
+    "creator": "Créateur",
+    "creatorPlaceholder": "Auteur ou showrunner, facultatif",
+    "year": "Année de sortie de la saison",
+    "imdbPlaceholder": "Lien ou tt…",
+    "dateStarted": "Commencée le",
+    "dateFinished": "Saison terminée le",
+    "notSet": "Non indiqué",
+    "whereWatched": "Où regardée",
+    "whereWatchedPlaceholder": "Netflix, Apple TV, Amazon Prime…",
+    "rating": "Note",
+    "abandoned": "Pas terminée",
+    "abandonedShort": "pas terminée",
+    "tags": "Tags",
+    "summary": "Résumé",
+    "review": "Avis",
+    "fileName": "Nom du fichier",
+    "openImdb": "Ouvrir sur IMDb",
+    "validationError": "Saisissez le titre et le numéro de saison",
+    "validationDate": "Indiquez quand vous avez terminé la saison",
+    "editTitle": "Modifier",
+    "count": "Saisons : {count}",
+    "undated": "Sans date",
+    "empty": "Pas encore de saisons. Ajoutez la première !",
+    "searchHint": "Titre, créateur, année, texte de l’avis…"
+  },
   "concert": {
     "artist": "Artiste",
     "support": "Premières parties",
@@ -385,6 +416,7 @@
       "playbill": "Image de Wikipédia"
     },
     "coverLabel": "Couverture",
-    "playbillLabel": "Affiche"
+    "playbillLabel": "Affiche",
+    "posterLabel": "Affiche"
   }
 }

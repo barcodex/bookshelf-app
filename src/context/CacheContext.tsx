@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useState } from 'react';
 import { clearBooksCache } from '../services/booksCache';
 import { concertsCache } from '../services/concertsCache';
 import { moviesCache } from '../services/moviesCache';
+import { seriesCollection } from '../services/seriesService';
 import { eventSections } from '../utils/eventSections';
 
 interface CacheContextType {
@@ -27,6 +28,7 @@ export function useCacheProvider(): CacheContextType {
   const forceReload = useCallback(() => {
     clearBooksCache();
     moviesCache.clear();
+    seriesCollection.cache.clear();
     concertsCache.clear();
     eventSections.forEach(s => s.collection.cache.clear());
     setCacheVersion(v => v + 1);
