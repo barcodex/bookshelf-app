@@ -6,6 +6,8 @@ import { formatFullDate } from '../utils/groupBooks';
 import { movieSubtitle } from '../utils/groupMovies';
 import { seriesCollection } from '../services/seriesService';
 import { seriesSubtitle } from '../utils/groupSeries';
+import { EventSection, eventSubtitle, exhibitionsSection, kindLabel, lecturesSection, theatreSection } from '../utils/eventSections';
+import { EventFormData } from '../types/event';
 import { makeRatingScreen } from './RatingScreen';
 
 // Вкладки «Рейтинг» (лестница рейтинга) для разделов, где она есть
@@ -63,3 +65,25 @@ export const ConcertsRatingScreen = makeRatingScreen({
     { id: 'standup', label: l => t(l, 'concert.kindStandup'), test: c => c.kind === 'standup' },
   ],
 });
+
+// Театр, выставки, лекции; у театра каждый вид (мюзикл, спектакль…) на своей лестнице
+function makeEventRatingScreen(section: EventSection) {
+  const kinds = section.schema.kinds;
+  return makeRatingScreen<EventFormData>({
+    collection: section.collection,
+    noun: section.id === 'theatre' ? ['show', 'shows'] : section.id === 'exhibitions' ? ['exhibition', 'exhibitions'] : ['lecture', 'lectures'],
+    recency: e => e.date_attended,
+    toCard: (e, language) => ({
+      title: e.title,
+      subtitle: [eventSubtitle(section, e, language), e.date_attended && formatFullDate(e.date_attended, language)]
+        .filter(Boolean).join(' · '),
+    }),
+    groups: kinds.length > 1
+      ? kinds.map(kind => ({ id: kind, label: l => kindLabel(section, kind, l), test: e => e.kind === kind }))
+      : undefined,
+  });
+}
+
+export const TheatreRatingScreen = makeEventRatingScreen(theatreSection);
+export const ExhibitionsRatingScreen = makeEventRatingScreen(exhibitionsSection);
+export const LecturesRatingScreen = makeEventRatingScreen(lecturesSection);

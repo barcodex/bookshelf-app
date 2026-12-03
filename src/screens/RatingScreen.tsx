@@ -33,7 +33,10 @@ export function makeRatingScreen<T extends Rateable>(config: RatingConfig<T>) {
     const { items, loading, githubError, forceReload } = useEventCards(config.collection);
     const { bumpVersion } = useCacheContext();
     const groups = config.groups;
-    const [groupId, setGroupId] = useState(groups?.[0].id ?? '');
+    // Переключатель показывает только виды, которые уже есть (у театра пока одни мюзиклы)
+    const presentGroups = useMemo(() => groups?.filter(g => items.some(g.test)) ?? [], [items]);
+    const [chosenId, setGroupId] = useState(groups?.[0].id ?? '');
+    const groupId = presentGroups.some(g => g.id === chosenId) ? chosenId : presentGroups[0]?.id ?? chosenId;
 
     const cards = useMemo<LadderCard[]>(() => {
       const group = groups?.find(g => g.id === groupId);
@@ -69,10 +72,10 @@ export function makeRatingScreen<T extends Rateable>(config: RatingConfig<T>) {
     }
     return (
       <SafeAreaView style={styles.container} edges={TAB_EDGES}>
-        {groups && (
+        {presentGroups.length > 1 && (
           <View style={styles.switcher}>
             <SegmentedControl
-              options={groups.map(g => ({ value: g.id, label: g.label(language) }))}
+              options={presentGroups.map(g => ({ value: g.id, label: g.label(language) }))}
               value={groupId}
               onChange={setGroupId}
             />
