@@ -418,5 +418,158 @@
     "coverLabel": "Couverture",
     "playbillLabel": "Affiche",
     "posterLabel": "Affiche"
+  },
+  "summary": {
+    "menu": "Bilan de l'année",
+    "and": "et",
+    "units": {
+      "entries": {
+        "one": "entrée",
+        "other": "entrées"
+      },
+      "books": {
+        "one": "livre",
+        "other": "livres"
+      },
+      "films": {
+        "one": "film",
+        "other": "films"
+      },
+      "series": {
+        "one": "saison",
+        "other": "saisons"
+      },
+      "theatre": {
+        "one": "spectacle",
+        "other": "spectacles"
+      },
+      "exhibitions": {
+        "one": "exposition",
+        "other": "expositions"
+      },
+      "lectures": {
+        "one": "conférence",
+        "other": "conférences"
+      },
+      "concerts": {
+        "one": "concert",
+        "other": "concerts"
+      },
+      "standup": {
+        "one": "stand-up",
+        "other": "stand-ups"
+      },
+      "days": {
+        "one": "jour",
+        "other": "jours"
+      },
+      "years": {
+        "one": "an",
+        "other": "ans"
+      },
+      "times": {
+        "one": "fois",
+        "other": "fois"
+      },
+      "cities": {
+        "one": "ville",
+        "other": "villes"
+      },
+      "languagesIn": {
+        "one": "langue",
+        "other": "langues"
+      }
+    },
+    "cover": {
+      "text": "Une année dans le journal culturel"
+    },
+    "total": {
+      "kicker": "Cette année"
+    },
+    "compare": {
+      "prev": "En {year} : {n}.",
+      "double": "Exactement deux fois plus qu'en {year}.",
+      "same": "Autant qu'en {year}."
+    },
+    "media": {
+      "audio": "{n} en audio",
+      "paper": "{n} sur papier",
+      "ebook": "{n} sur écran",
+      "legend": "● audio   □ papier ou écran"
+    },
+    "top": {
+      "kicker": "Le meilleur de l'année",
+      "textSweep": "{creator}, {rating}. Les trois premières places pour un même auteur.",
+      "bottom": "En bas de l'échelle : {title}, {rating}"
+    },
+    "creator": {
+      "kicker": "Le plus souvent",
+      "kickerSeries": "Série de l'année",
+      "binge": "Les {n} d'affilée en {days}."
+    },
+    "where": {
+      "kicker": "Où regardé"
+    },
+    "span": {
+      "kicker": "Machine à remonter le temps",
+      "text": {
+        "books": "entre le plus ancien et le plus récent livre de l'année",
+        "films": "entre le plus ancien et le plus récent film de l'année",
+        "series": "entre la plus ancienne et la plus récente série de l'année"
+      },
+      "langs": "Originaux en {count} : {list}."
+    },
+    "speed": {
+      "fast": "Le plus rapide",
+      "slow": "Le plus long"
+    },
+    "venue": {
+      "kicker": "Lieu de l'année"
+    },
+    "cities": {
+      "kicker": "Villes de l'année"
+    },
+    "others": {
+      "kicker": "Et aussi",
+      "kickerOnly": "Cette année"
+    },
+    "months": {
+      "kicker": "Le mois le plus chargé"
+    },
+    "flower": {
+      "kicker": "{year} en une fleur"
+    },
+    "ui": {
+      "title": "Bilan de l'année",
+      "play": "Voir",
+      "edit": "Organiser",
+      "webOnly": "Le bilan ne fonctionne pour l'instant que dans la version web.",
+      "loading": "Préparation du bilan…",
+      "error": "Impossible de préparer le bilan.",
+      "saving": "Enregistrement…",
+      "saveError": "Échec de l'enregistrement, réessayez.",
+      "changed": "Modifications non enregistrées.",
+      "draft": "Brouillon, pas encore enregistré dans le dépôt.",
+      "savedAt": "Enregistré dans {path}",
+      "empty": "Aucune diapositive activée.",
+      "rendering": "Préparation de l'image…",
+      "downloaded": "Image téléchargée",
+      "exportError": "Impossible d'enregistrer le fichier",
+      "zipping": "Archive : {done} sur {total}",
+      "encoding": "Création de la vidéo : {pct} %",
+      "videoUnsupported": "Ce navigateur ne sait pas créer de vidéo. Essayez Chrome ou Safari.",
+      "prev": "Retour",
+      "next": "Suivant",
+      "zip": "Toutes les diapos (ZIP)",
+      "secs": "{n} s",
+      "video": "Vidéo",
+      "share": "Partager",
+      "rebuild": "Recalculer",
+      "save": "Enregistrer",
+      "saveAgain": "Enregistrer",
+      "editHint": "{n} sur {total} activées. Glissez par ⠿ ; l'interrupteur masque une diapositive.",
+      "drag": "Glisser",
+      "include": "Afficher la diapositive"
+    }
   }
 }

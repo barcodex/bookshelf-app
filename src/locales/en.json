@@ -418,5 +418,158 @@
     "coverLabel": "Cover",
     "playbillLabel": "Poster",
     "posterLabel": "Poster"
+  },
+  "summary": {
+    "menu": "Year in review",
+    "and": "and",
+    "units": {
+      "entries": {
+        "one": "entry",
+        "other": "entries"
+      },
+      "books": {
+        "one": "book",
+        "other": "books"
+      },
+      "films": {
+        "one": "film",
+        "other": "films"
+      },
+      "series": {
+        "one": "season",
+        "other": "seasons"
+      },
+      "theatre": {
+        "one": "show",
+        "other": "shows"
+      },
+      "exhibitions": {
+        "one": "exhibition",
+        "other": "exhibitions"
+      },
+      "lectures": {
+        "one": "lecture",
+        "other": "lectures"
+      },
+      "concerts": {
+        "one": "concert",
+        "other": "concerts"
+      },
+      "standup": {
+        "one": "stand-up show",
+        "other": "stand-up shows"
+      },
+      "days": {
+        "one": "day",
+        "other": "days"
+      },
+      "years": {
+        "one": "year",
+        "other": "years"
+      },
+      "times": {
+        "one": "time",
+        "other": "times"
+      },
+      "cities": {
+        "one": "city",
+        "other": "cities"
+      },
+      "languagesIn": {
+        "one": "language",
+        "other": "languages"
+      }
+    },
+    "cover": {
+      "text": "A year in the culture diary"
+    },
+    "total": {
+      "kicker": "This year"
+    },
+    "compare": {
+      "prev": "In {year}: {n}.",
+      "double": "Exactly twice as many as in {year}.",
+      "same": "Same as in {year}."
+    },
+    "media": {
+      "audio": "{n} as audiobooks",
+      "paper": "{n} on paper",
+      "ebook": "{n} on screen",
+      "legend": "● audio   □ paper or screen"
+    },
+    "top": {
+      "kicker": "Best of the year",
+      "textSweep": "{creator}, {rating}. One author takes the top three.",
+      "bottom": "Bottom of the ladder: {title}, {rating}"
+    },
+    "creator": {
+      "kicker": "Most often",
+      "kickerSeries": "Series of the year",
+      "binge": "All {n} back to back in {days}."
+    },
+    "where": {
+      "kicker": "Where you watched"
+    },
+    "span": {
+      "kicker": "Time machine",
+      "text": {
+        "books": "between the oldest and the newest book of the year",
+        "films": "between the oldest and the newest film of the year",
+        "series": "between the oldest and the newest series of the year"
+      },
+      "langs": "Originals in {count}: {list}."
+    },
+    "speed": {
+      "fast": "Fastest",
+      "slow": "Longest"
+    },
+    "venue": {
+      "kicker": "Venue of the year"
+    },
+    "cities": {
+      "kicker": "Cities of the year"
+    },
+    "others": {
+      "kicker": "Also",
+      "kickerOnly": "This year"
+    },
+    "months": {
+      "kicker": "Busiest month"
+    },
+    "flower": {
+      "kicker": "{year} in one flower"
+    },
+    "ui": {
+      "title": "Year in review",
+      "play": "Watch",
+      "edit": "Arrange",
+      "webOnly": "The year in review works in the web version only for now.",
+      "loading": "Putting the year together…",
+      "error": "Could not build the year in review.",
+      "saving": "Saving…",
+      "saveError": "Could not save, please try again.",
+      "changed": "You have unsaved changes.",
+      "draft": "Draft, not saved to the repository yet.",
+      "savedAt": "Saved to {path}",
+      "empty": "No slides switched on.",
+      "rendering": "Preparing the image…",
+      "downloaded": "Image downloaded",
+      "exportError": "Could not save the file",
+      "zipping": "Zipping slides: {done} of {total}",
+      "encoding": "Making the video: {pct}%",
+      "videoUnsupported": "This browser can't make videos. Try Chrome or Safari.",
+      "prev": "Back",
+      "next": "Next",
+      "zip": "All slides (ZIP)",
+      "secs": "{n} s",
+      "video": "Video",
+      "share": "Share",
+      "rebuild": "Rebuild from data",
+      "save": "Save",
+      "saveAgain": "Save",
+      "editHint": "{n} of {total} on. Drag by ⠿; the switch hides a slide.",
+      "drag": "Drag",
+      "include": "Show slide"
+    }
   }
 }

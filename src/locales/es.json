@@ -418,5 +418,158 @@
     "coverLabel": "Portada",
     "playbillLabel": "Cartel",
     "posterLabel": "Póster"
+  },
+  "summary": {
+    "menu": "Resumen del año",
+    "and": "y",
+    "units": {
+      "entries": {
+        "one": "entrada",
+        "other": "entradas"
+      },
+      "books": {
+        "one": "libro",
+        "other": "libros"
+      },
+      "films": {
+        "one": "película",
+        "other": "películas"
+      },
+      "series": {
+        "one": "temporada",
+        "other": "temporadas"
+      },
+      "theatre": {
+        "one": "función",
+        "other": "funciones"
+      },
+      "exhibitions": {
+        "one": "exposición",
+        "other": "exposiciones"
+      },
+      "lectures": {
+        "one": "conferencia",
+        "other": "conferencias"
+      },
+      "concerts": {
+        "one": "concierto",
+        "other": "conciertos"
+      },
+      "standup": {
+        "one": "monólogo",
+        "other": "monólogos"
+      },
+      "days": {
+        "one": "día",
+        "other": "días"
+      },
+      "years": {
+        "one": "año",
+        "other": "años"
+      },
+      "times": {
+        "one": "vez",
+        "other": "veces"
+      },
+      "cities": {
+        "one": "ciudad",
+        "other": "ciudades"
+      },
+      "languagesIn": {
+        "one": "idioma",
+        "other": "idiomas"
+      }
+    },
+    "cover": {
+      "text": "Un año en el diario cultural"
+    },
+    "total": {
+      "kicker": "Este año"
+    },
+    "compare": {
+      "prev": "En {year}: {n}.",
+      "double": "Exactamente el doble que en {year}.",
+      "same": "Igual que en {year}."
+    },
+    "media": {
+      "audio": "{n} en audio",
+      "paper": "{n} en papel",
+      "ebook": "{n} en pantalla",
+      "legend": "● audio   □ papel o pantalla"
+    },
+    "top": {
+      "kicker": "Lo mejor del año",
+      "textSweep": "{creator}, {rating}. Los tres primeros puestos, del mismo autor.",
+      "bottom": "Al final de la escalera: {title}, {rating}"
+    },
+    "creator": {
+      "kicker": "Con más frecuencia",
+      "kickerSeries": "Serie del año",
+      "binge": "Los {n} seguidos en {days}."
+    },
+    "where": {
+      "kicker": "Dónde se vio"
+    },
+    "span": {
+      "kicker": "Máquina del tiempo",
+      "text": {
+        "books": "entre el libro más antiguo y el más nuevo del año",
+        "films": "entre la película más antigua y la más nueva del año",
+        "series": "entre la serie más antigua y la más nueva del año"
+      },
+      "langs": "Originales en {count}: {list}."
+    },
+    "speed": {
+      "fast": "Lo más rápido",
+      "slow": "Lo más largo"
+    },
+    "venue": {
+      "kicker": "Lugar del año"
+    },
+    "cities": {
+      "kicker": "Ciudades del año"
+    },
+    "others": {
+      "kicker": "Además",
+      "kickerOnly": "Este año"
+    },
+    "months": {
+      "kicker": "El mes más intenso"
+    },
+    "flower": {
+      "kicker": "{year} en una flor"
+    },
+    "ui": {
+      "title": "Resumen del año",
+      "play": "Ver",
+      "edit": "Ordenar",
+      "webOnly": "Por ahora el resumen solo funciona en la versión web.",
+      "loading": "Preparando el resumen…",
+      "error": "No se pudo preparar el resumen.",
+      "saving": "Guardando…",
+      "saveError": "No se pudo guardar, inténtalo de nuevo.",
+      "changed": "Hay cambios sin guardar.",
+      "draft": "Borrador, aún no guardado en el repositorio.",
+      "savedAt": "Guardado en {path}",
+      "empty": "No hay diapositivas activadas.",
+      "rendering": "Preparando la imagen…",
+      "downloaded": "Imagen descargada",
+      "exportError": "No se pudo guardar el archivo",
+      "zipping": "Archivo: {done} de {total}",
+      "encoding": "Creando el vídeo: {pct} %",
+      "videoUnsupported": "Este navegador no puede crear vídeos. Prueba Chrome o Safari.",
+      "prev": "Atrás",
+      "next": "Siguiente",
+      "zip": "Todas (ZIP)",
+      "secs": "{n} s",
+      "video": "Vídeo",
+      "share": "Compartir",
+      "rebuild": "Recalcular",
+      "save": "Guardar",
+      "saveAgain": "Guardar",
+      "editHint": "{n} de {total} activadas. Arrastra por ⠿; el interruptor oculta una diapositiva.",
+      "drag": "Arrastrar",
+      "include": "Mostrar diapositiva"
+    }
   }
 }
