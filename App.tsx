@@ -36,12 +36,13 @@ import OnboardingRepositoryScreen from './src/screens/OnboardingRepositoryScreen
 import OnboardingSetupScreen from './src/screens/OnboardingSetupScreen';
 import { colors } from './src/utils/theme';
 import SectionHeader from './src/components/SectionHeader';
+import RankingIcon from './src/components/RankingIcon';
 import { SectionId } from './src/utils/sections';
 
 const Tab = createBottomTabNavigator();
 
 // Экраны вкладок для каждого работающего раздела; имена маршрутов общие, чтобы теги вели в «Поиск» раздела.
-// Ranking — лестница рейтинга (книги, фильмы, концерты)
+// Ranking — лестница рейтинга (во всех разделах)
 type Screens = {
   Timeline: React.ComponentType;
   Add: React.ComponentType;
@@ -214,7 +215,8 @@ function AppContent() {
                 component={screens.Ranking}
                 options={{
                   title: t(language, 'tabs.ranking'),
-                  tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>🪜</Text>,
+                  // ВРЕМЕННО, пока выбираем иконку: ?icon=trophy или ?icon=starSort в адресе превью
+                  tabBarIcon: ({ color }) => <RankingIcon color={color} variant={(globalThis as any).location?.search?.match(/icon=(\w+)/)?.[1]} />,
                 }}
               />
             )}
