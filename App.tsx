@@ -215,8 +215,7 @@ function AppContent() {
                 component={screens.Ranking}
                 options={{
                   title: t(language, 'tabs.ranking'),
-                  // ВРЕМЕННО, пока выбираем иконку: ?icon=trophy или ?icon=starSort в адресе превью
-                  tabBarIcon: ({ color }) => <RankingIcon color={color} variant={(globalThis as any).location?.search?.match(/icon=(\w+)/)?.[1]} />,
+                  tabBarIcon: ({ color }) => <RankingIcon color={color} />,
                 }}
               />
             )}
