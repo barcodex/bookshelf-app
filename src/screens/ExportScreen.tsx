@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import {
   ExchangeSection, ExportEntry, buildExportArchive, buildExportFile, exchangeSections, exportCard, exportFileName, loadSection,
 } from '../services/exchange';
-import { t } from '../services/i18n';
+import { t, pluralCount } from '../services/i18n';
 import { parseCard } from '../services/markdown';
 import { getSettings } from '../services/storage';
 import { SectionId } from '../utils/sections';
@@ -176,7 +176,7 @@ export default function ExportScreen() {
       </ScrollView>
 
       <View style={styles.footer}>
-        {missing > 0 && <Text style={styles.muted}>{t(language, 'exchange.imagesMissing').replace('{count}', String(missing))}</Text>}
+        {missing > 0 && <Text style={styles.muted}>{pluralCount(language, 'exchange.imagesMissing', missing)}</Text>}
         {error && <Text style={styles.footerError}>{error}</Text>}
         <Pressable style={[styles.button, (count === 0 || busy) && styles.buttonDisabled]} disabled={count === 0 || busy} onPress={doExport}>
           {busy

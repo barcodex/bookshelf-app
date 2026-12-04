@@ -7,7 +7,7 @@ import {
   ImportFileError, ImportItem, ImportedCard, Resolution, exchangeSections, loadSection, parseExportFile, planImport,
   readImportFile, resolveItem, runImport,
 } from '../services/exchange';
-import { t } from '../services/i18n';
+import { t, pluralCount } from '../services/i18n';
 import { getSettings } from '../services/storage';
 import { colors } from '../utils/theme';
 
@@ -98,7 +98,7 @@ export default function ImportScreen() {
       <View style={[styles.container, styles.content]}>
         <Text style={styles.title}>{t(language, 'exchange.import')}</Text>
         <Text style={styles.text}>
-          {done.count > 0 ? t(language, 'exchange.done').replace('{count}', String(done.count)) : t(language, 'exchange.nothingToDo')}
+          {done.count > 0 ? pluralCount(language, 'exchange.done', done.count) : t(language, 'exchange.nothingToDo')}
         </Text>
         {done.sha && (
           <Pressable onPress={() => Linking.openURL(`https://github.com/${done.repo}/commit/${done.sha}`)}>

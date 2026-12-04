@@ -92,7 +92,10 @@
     "empty": "Nada encontrado",
     "loading": "Cargando...",
     "noFilter": "Ingresa una consulta o selecciona un filtro",
-    "results": "{count} libros",
+    "results": {
+      "one": "{n} libro",
+      "other": "{n} libros"
+    },
     "reset": "Restablecer",
     "loadingBooks": "Cargando libros…"
   },
@@ -141,7 +144,10 @@
     "openImdb": "Abrir en IMDb",
     "validationError": "Indica el título y el director",
     "editTitle": "Editar",
-    "count": "{count} películas",
+    "count": {
+      "one": "{n} película",
+      "other": "{n} películas"
+    },
     "undated": "Sin fecha",
     "empty": "Aún no hay películas. ¡Añade la primera!",
     "searchHint": "Título, director, año, texto de la reseña…"
@@ -193,7 +199,10 @@
     "openSpotify": "Abrir en Spotify",
     "validationError": "Indica el artista y el recinto",
     "editTitle": "Editar",
-    "count": "{count} conciertos",
+    "count": {
+      "one": "{n} concierto",
+      "other": "{n} conciertos"
+    },
     "undated": "Sin fecha",
     "empty": "Aún no hay conciertos. ¡Añade el primero!",
     "searchHint": "Artista, teloneros, recinto, reseña…",
@@ -402,7 +411,10 @@
     "replace": "Reemplazar",
     "resolutionHint": "«Completar» solo rellena campos vacíos, añade etiquetas y pone la portada o el cartel si no tienes. «Reemplazar» toma los datos, el Resumen y la imagen del archivo. Tu valoración, reseña y fechas nunca cambian.",
     "importButton": "Importar ({count})",
-    "done": "Listo: {count} fichas escritas.",
+    "done": {
+      "one": "Listo: {n} ficha escrita.",
+      "other": "Listo: {n} fichas escritas."
+    },
     "nothingToDo": "Nada que cambiar: todo ya está en tu diario.",
     "another": "Importar otro archivo",
     "error": {
@@ -411,7 +423,10 @@
       "newer_version": "El archivo es de una versión más nueva de la app. Actualízala e inténtalo de nuevo.",
       "empty": "El archivo no tiene fichas."
     },
-    "imagesMissing": "No se pudieron descargar {count} imágenes. Las fichas se exportaron sin ellas.",
+    "imagesMissing": {
+      "one": "No se pudo descargar {n} imagen. Las fichas se exportaron sin ella.",
+      "other": "No se pudieron descargar {n} imágenes. Las fichas se exportaron sin ellas."
+    },
     "withCover": "con portada",
     "withPoster": "con cartel"
   },

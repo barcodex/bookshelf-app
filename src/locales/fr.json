@@ -92,7 +92,10 @@
     "empty": "Rien trouvé",
     "loading": "Chargement...",
     "noFilter": "Entrez une requête ou sélectionnez un filtre",
-    "results": "{count} livres",
+    "results": {
+      "one": "{n} livre",
+      "other": "{n} livres"
+    },
     "reset": "Réinitialiser",
     "loadingBooks": "Chargement des livres…"
   },
@@ -141,7 +144,10 @@
     "openImdb": "Ouvrir sur IMDb",
     "validationError": "Indiquez le titre et le réalisateur",
     "editTitle": "Modifier",
-    "count": "{count} films",
+    "count": {
+      "one": "{n} film",
+      "other": "{n} films"
+    },
     "undated": "Sans date",
     "empty": "Aucun film pour l'instant. Ajoutez le premier !",
     "searchHint": "Titre, réalisateur, année, texte de l'avis…"
@@ -193,7 +199,10 @@
     "openSpotify": "Ouvrir dans Spotify",
     "validationError": "Indiquez l'artiste et la salle",
     "editTitle": "Modifier",
-    "count": "{count} concerts",
+    "count": {
+      "one": "{n} concert",
+      "other": "{n} concerts"
+    },
     "undated": "Sans date",
     "empty": "Aucun concert pour l'instant. Ajoutez le premier !",
     "searchHint": "Artiste, première partie, salle, critique…",
@@ -402,7 +411,10 @@
     "replace": "Remplacer",
     "resolutionHint": "« Compléter » remplit seulement les champs vides, ajoute les tags et met la couverture ou l'affiche si vous n'en avez pas. « Remplacer » reprend les informations, le Résumé et l'image du fichier. Votre note, votre avis et vos dates ne changent jamais.",
     "importButton": "Importer ({count})",
-    "done": "Terminé : {count} fiches écrites.",
+    "done": {
+      "one": "Terminé : {n} fiche écrite.",
+      "other": "Terminé : {n} fiches écrites."
+    },
     "nothingToDo": "Rien à changer : tout est déjà dans votre journal.",
     "another": "Importer un autre fichier",
     "error": {
@@ -411,7 +423,10 @@
       "newer_version": "Le fichier vient d'une version plus récente de l'application. Mettez-la à jour et réessayez.",
       "empty": "Le fichier ne contient aucune fiche."
     },
-    "imagesMissing": "Impossible de télécharger {count} images. Les fiches ont été exportées sans elles.",
+    "imagesMissing": {
+      "one": "Impossible de télécharger {n} image. Les fiches ont été exportées sans elle.",
+      "other": "Impossible de télécharger {n} images. Les fiches ont été exportées sans elles."
+    },
     "withCover": "avec couverture",
     "withPoster": "avec affiche"
   },

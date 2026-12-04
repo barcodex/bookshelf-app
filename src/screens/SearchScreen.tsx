@@ -13,7 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TAB_EDGES } from '../components/SectionHeader';
 import { useLanguage } from '../context/LanguageContext';
-import { t } from '../services/i18n';
+import { t, pluralCount } from '../services/i18n';
 import BookDetailModal from '../components/BookDetailModal';
 import EditBookModal from '../components/EditBookModal';
 import MediaIcon from '../components/MediaIcon';
@@ -291,7 +291,7 @@ export default function SearchScreen() {
             ? t(language, 'common.loading')
             : filtered === null
             ? t(language, 'search.noFilter')
-            : t(language, 'search.results').replace('{count}', filtered.length.toString())}
+            : pluralCount(language, 'search.results', filtered.length)}
         </Text>
         {hasFilters && (
           <Pressable onPress={resetFilters}>

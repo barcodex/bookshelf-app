@@ -8,7 +8,7 @@ import MovieRow from '../components/MovieRow';
 import { TAB_EDGES } from '../components/SectionHeader';
 import { useLanguage } from '../context/LanguageContext';
 import { useMovies } from '../hooks/useMovies';
-import { t } from '../services/i18n';
+import { t, pluralCount } from '../services/i18n';
 import { MovieFormData } from '../types/movie';
 import { formatDisplayDate } from '../utils/groupBooks';
 import { MovieSection, buildMovieSections } from '../utils/groupMovies';
@@ -63,7 +63,7 @@ export default function MoviesTimelineScreen() {
             collapsed={isCollapsed(section.year)}
             onToggle={() => toggle(section.year)}
             backgroundColor={section.backgroundColor}
-            count={t(language, 'movie.count').replace('{count}', section.data.length.toString())}
+            count={pluralCount(language, 'movie.count', section.data.length)}
           />
         )}
         renderSectionFooter={({ section }) => (

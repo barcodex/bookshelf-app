@@ -10,7 +10,7 @@ import { TAB_EDGES } from '../components/SectionHeader';
 import StarRating from '../components/StarRating';
 import { useLanguage } from '../context/LanguageContext';
 import { useMovies } from '../hooks/useMovies';
-import { t } from '../services/i18n';
+import { t, pluralCount } from '../services/i18n';
 import { MovieFormData } from '../types/movie';
 import { formatDisplayDate } from '../utils/groupBooks';
 import { MovieSection, buildMovieSections } from '../utils/groupMovies';
@@ -107,7 +107,7 @@ export default function MoviesSearchScreen() {
             ? t(language, 'common.loading')
             : filtered === null
             ? t(language, 'search.noFilter')
-            : t(language, 'movie.count').replace('{count}', filtered.length.toString())}
+            : pluralCount(language, 'movie.count', filtered.length)}
         </Text>
         {hasFilters && (
           <Pressable onPress={resetFilters}>
