@@ -25,7 +25,7 @@ export type ShelfItem = {
   onPress: () => void;
 };
 
-const HEIGHTS: Record<ShelfPrefs['size'], number> = { s: 132, m: 168, l: 210 };
+const HEIGHTS: Record<ShelfPrefs['size'], number> = { s: 110, m: 170, l: 260 };
 const LEDGE = 12;
 const LIFT = 8;
 const SPINE_LINE = 15;
