@@ -53,7 +53,11 @@
     "connecting": "Connexion...",
     "fillBoth": "Veuillez remplir les deux champs",
     "connectionError": "Impossible de se connecter. Vérifiez l'adresse du référentiel et le jeton.",
-    "error": "Échec de la connexion. Vérifiez votre jeton et réessayez."
+    "error": "Échec de la connexion. Vérifiez votre jeton et réessayez.",
+    "errorToken": "GitHub n'a pas accepté le jeton. Vérifiez qu'il a été copié en entier et qu'il n'a pas expiré.",
+    "errorRepo": "Référentiel introuvable. Vérifiez l'adresse. Si le référentiel est privé, le jeton doit y donner accès.",
+    "errorWrite": "Le jeton permet seulement de lire le référentiel. Pour un jeton classic, cochez la portée repo ; pour un jeton fine-grained, accordez Contents: Read and write.",
+    "errorNetwork": "Impossible de joindre GitHub. Vérifiez la connexion internet."
   },
   "timeline": {
     "title": "Chronologie",

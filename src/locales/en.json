@@ -53,7 +53,11 @@
     "connecting": "Connecting...",
     "fillBoth": "Please fill in both fields",
     "connectionError": "Could not connect. Check repository address and token.",
-    "error": "Connection failed. Check your token and try again."
+    "error": "Connection failed. Check your token and try again.",
+    "errorToken": "GitHub did not accept the token. Check that it was copied in full and has not expired.",
+    "errorRepo": "Repository not found. Check the address. If the repository is private, the token must give access to it.",
+    "errorWrite": "The token can only read the repository. For a classic token, tick the repo scope; for a fine-grained token, grant Contents: Read and write.",
+    "errorNetwork": "Cannot reach GitHub. Check the internet connection."
   },
   "book": {
     "title": "Title",

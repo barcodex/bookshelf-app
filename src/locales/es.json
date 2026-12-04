@@ -53,7 +53,11 @@
     "connecting": "Conectando...",
     "fillBoth": "Por favor, rellena ambos campos",
     "connectionError": "No se pudo conectar. Verifica la dirección del repositorio y el token.",
-    "error": "Falló la conexión. Verifica tu token e intenta de nuevo."
+    "error": "Falló la conexión. Verifica tu token e intenta de nuevo.",
+    "errorToken": "GitHub no aceptó el token. Comprueba que se copió completo y que no ha caducado.",
+    "errorRepo": "No se encontró el repositorio. Comprueba la dirección. Si el repositorio es privado, el token debe dar acceso a él.",
+    "errorWrite": "El token solo permite leer el repositorio. En un token classic marca el ámbito repo; en uno fine-grained concede Contents: Read and write.",
+    "errorNetwork": "No hay conexión con GitHub. Comprueba la conexión a internet."
   },
   "timeline": {
     "title": "Línea de tiempo",

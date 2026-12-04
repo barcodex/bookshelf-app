@@ -53,7 +53,11 @@
     "connecting": "Verbinde...",
     "fillBoth": "Bitte füllen Sie beide Felder aus",
     "connectionError": "Verbindung konnte nicht hergestellt werden. Überprüfen Sie Repository-Adresse und Token.",
-    "error": "Verbindung fehlgeschlagen. Überprüfen Sie Ihr Token und versuchen Sie es erneut."
+    "error": "Verbindung fehlgeschlagen. Überprüfen Sie Ihr Token und versuchen Sie es erneut.",
+    "errorToken": "GitHub hat den Token nicht akzeptiert. Prüfen Sie, ob er vollständig kopiert und nicht abgelaufen ist.",
+    "errorRepo": "Repository nicht gefunden. Prüfen Sie die Adresse. Bei einem privaten Repository muss der Token Zugriff darauf gewähren.",
+    "errorWrite": "Der Token erlaubt nur Lesezugriff. Für einen Classic-Token den Bereich „repo“ aktivieren, für einen Fine-grained-Token Contents: Read and write vergeben.",
+    "errorNetwork": "GitHub ist nicht erreichbar. Prüfen Sie die Internetverbindung."
   },
   "timeline": {
     "title": "Zeitstrahl",

@@ -2,6 +2,9 @@ import { Settings } from './storage';
 
 const BASE = 'https://api.github.com';
 
+// Ветка, в которой лежат карточки: ветка по умолчанию, запомненная при подключении
+const branchOf = (settings: Settings) => settings.branch ?? 'main';
+
 export type GitHubErrorType = 'auth' | 'not_found' | 'rate_limit' | 'server' | 'network';
 
 export class GitHubError extends Error {
@@ -115,7 +118,7 @@ export type CommitFile =
   | { path: string; base64: string }
   | { path: string; remove: true };
 
-// Записывает несколько файлов одним коммитом в main (Git Data API); возвращает SHA коммита.
+// Записывает несколько файлов одним коммитом в рабочую ветку (Git Data API); возвращает SHA коммита.
 // Если ветка ушла вперёд после parentSha, GitHub отклонит обновление ссылки (422).
 export async function commitFiles(
   settings: Settings,
@@ -146,7 +149,7 @@ export async function commitFiles(
     tree: tree.sha,
     parents: [parentSha],
   });
-  await request(settings, 'PATCH', `${repo}/git/refs/heads/main`, { sha: commit.sha });
+  await request(settings, 'PATCH', `${repo}/git/refs/heads/${branchOf(settings)}`, { sha: commit.sha });
   return commit.sha;
 }
 
@@ -176,7 +179,7 @@ export async function listDirectory(settings: Settings, path: string) {
 
 export async function getLatestCommitSha(settings: Settings): Promise<string> {
   const data = await request<{ object: { sha: string } }>(
-    settings, 'GET', `/repos/${settings.repo}/git/refs/heads/main`
+    settings, 'GET', `/repos/${settings.repo}/git/refs/heads/${branchOf(settings)}`
   );
   return data.object.sha;
 }
@@ -198,8 +201,14 @@ export async function getChangedFiles(
   return data.files ?? [];
 }
 
-export async function validateAccess(settings: Settings): Promise<void> {
-  await request(settings, 'GET', `/repos/${settings.repo}`);
+export interface RepoInfo {
+  default_branch: string;
+  // Права того, кто подключается; у fine-grained токена GitHub их может и не прислать
+  permissions?: { push?: boolean };
+}
+
+export async function validateAccess(settings: Settings): Promise<RepoInfo> {
+  return request<RepoInfo>(settings, 'GET', `/repos/${settings.repo}`);
 }
 
 export async function ensureBooksFolder(settings: Settings): Promise<void> {
