@@ -11,12 +11,16 @@ import { useEventCards } from '../hooks/useEventCards';
 import { t } from '../services/i18n';
 import { EventFormData } from '../types/event';
 import { formatDisplayDate } from '../utils/groupBooks';
-import { EventSection, eventCountLabel } from '../utils/eventSections';
+import { EventSection, eventCountLabel, eventSubtitle } from '../utils/eventSections';
 import { EventGroup, buildEventGroups } from '../utils/groupEvents';
 import { colors } from '../utils/theme';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import { sectionColor } from '../utils/sections';
 
 export default function EventsTimelineScreen({ section }: { section: EventSection }) {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
   const { items, loading, refreshing, progress, githubError, refresh, forceReload, replaceItem } = useEventCards(section.collection);
   const [selected, setSelected] = useState<EventFormData | null>(null);
   const [editing, setEditing] = useState<EventFormData | null>(null);
@@ -58,8 +62,25 @@ export default function EventsTimelineScreen({ section }: { section: EventSectio
             </Text>
           </View>
         )}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
-        renderItem={({ item, section: group }) => (
+        renderSectionFooter={({ section: group }) => (
+          <>
+            {shelves && (
+              <YearShelf
+                color={sectionColor(section.id)}
+                backgroundColor={group.backgroundColor}
+                chronological={group.kind === 'year'}
+                items={group.data.map(e => ({
+                  key: e.slug, folder: section.collection.folder, slug: e.slug, image: e.poster,
+                  title: e.title, subtitle: eventSubtitle(section, e, language),
+                  date: e.date_attended, dateLabel: formatDisplayDate(e.date_attended, language),
+                  onPress: () => setSelected(e),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
+        renderItem={({ item, section: group }) => shelves ? null : (
           <EventRow
             section={section}
             item={item}
@@ -69,6 +90,7 @@ export default function EventsTimelineScreen({ section }: { section: EventSectio
           />
         )}
         ListEmptyComponent={<Text style={styles.empty}>{t(language, `${section.i18n}.empty`)}</Text>}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 

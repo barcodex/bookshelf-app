@@ -571,5 +571,20 @@
       "drag": "Ziehen",
       "include": "Folie zeigen"
     }
+  },
+  "shelf": {
+    "shelves": "Regale",
+    "list": "Liste",
+    "newest": "Neueste links",
+    "oldest": "Januar links",
+    "onHover": "Titel beim Überfahren",
+    "underCover": "Titel unter dem Cover",
+    "settingsTitle": "Regale auf großen Bildschirmen",
+    "ratio": "Cover-Proportionen",
+    "ratioNatural": "Original",
+    "ratioEven": "Alle 2:3",
+    "ledge": "Regalbrett",
+    "ledgeWood": "Holz",
+    "ledgeLine": "Linie"
   }
 }

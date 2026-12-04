@@ -12,7 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TAB_EDGES } from '../components/SectionHeader';
 import { useLanguage } from '../context/LanguageContext';
-import { t } from '../services/i18n';
+import { Language, t } from '../services/i18n';
 import BookDetailModal from '../components/BookDetailModal';
 import EditBookModal from '../components/EditBookModal';
 import MediaIcon from '../components/MediaIcon';
@@ -23,11 +23,13 @@ import { GitHubError, getLatestCommitSha } from '../services/github';
 import { LoadProgress, loadAllBooks, applyIncrementalUpdate } from '../services/booksService';
 import { getSettings } from '../services/storage';
 import { BookFormData } from '../types/book';
-import { YearSection, formatDisplayDate, formatFullDate, buildSections } from '../utils/groupBooks';
+import { SectionKind, YearSection, formatDisplayDate, formatFullDate, buildSections } from '../utils/groupBooks';
 import { sectionColor } from '../utils/sections';
 import { colors } from '../utils/theme';
 import RowCover from '../components/RowCover';
 import { booksCollection } from '../services/booksService';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
 
 function getMediaCounts(books: BookFormData[]): { paper: number; digital: number; audio: number } {
   const counts = { paper: 0, digital: 0, audio: 0 };
@@ -41,6 +43,7 @@ function getMediaCounts(books: BookFormData[]): { paper: number; digital: number
 
 export default function TimelineScreen() {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
   const [books, setBooks] = useState<BookFormData[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -231,19 +234,29 @@ export default function TimelineScreen() {
             </View>
           );
         }}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
+        renderSectionFooter={({ section }) => (
+          <>
+            {shelves && (
+              <YearShelf
+                color={sectionColor('books')}
+                backgroundColor={section.backgroundColor}
+                chronological={section.kind === 'year'}
+                items={section.data.map(book => ({
+                  key: book.slug, folder: booksCollection.folder, slug: book.slug, image: book.cover,
+                  title: book.title, subtitle: bookAuthorLine(book, section.kind),
+                  date: section.kind === 'year' ? book.date_finished : '',
+                  dateLabel: bookDate(book, section.kind, language),
+                  onPress: () => setSelected(book),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
         renderItem={({ item, section }) => {
-          let dateStr = '';
-          if (section.kind === 'year') {
-            dateStr = formatDisplayDate(item.date_finished, language);
-          } else if (section.kind === 'reading' && item.date_started) {
-            dateStr = formatDisplayDate(item.date_started, language);
-          } else if (section.kind === 'abandoned') {
-            dateStr = formatFullDate(item.date_abandoned, language);
-          }
-          const authorLine = section.kind === 'abandoned' && item.abandoned_at
-            ? `${item.author} · ${item.abandoned_at}`
-            : item.author;
+          if (shelves) return null;
+          const dateStr = bookDate(item, section.kind, language);
+          const authorLine = bookAuthorLine(item, section.kind);
           return (
             <Pressable
               style={[styles.item, section.kind === 'abandoned' && styles.itemCompact, { backgroundColor: section.backgroundColor }]}
@@ -268,6 +281,7 @@ export default function TimelineScreen() {
             </Pressable>
           );
         }}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 
@@ -296,6 +310,18 @@ export default function TimelineScreen() {
       )}
     </SafeAreaView>
   );
+}
+
+// Дата в строке и на полке: окончания, начала (читаю сейчас) или когда брошена
+function bookDate(book: BookFormData, kind: SectionKind, language: Language): string {
+  if (kind === 'year') return formatDisplayDate(book.date_finished, language);
+  if (kind === 'reading' && book.date_started) return formatDisplayDate(book.date_started, language);
+  if (kind === 'abandoned') return formatFullDate(book.date_abandoned, language);
+  return '';
+}
+
+function bookAuthorLine(book: BookFormData, kind: SectionKind): string {
+  return kind === 'abandoned' && book.abandoned_at ? `${book.author} · ${book.abandoned_at}` : book.author;
 }
 
 // Высота строк «название + автор»: 15px и 13px шрифта с отступом между ними

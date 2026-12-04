@@ -12,11 +12,15 @@ import { t } from '../services/i18n';
 import { seriesCollection } from '../services/seriesService';
 import { SeriesFormData } from '../types/series';
 import { formatDisplayDate } from '../utils/groupBooks';
-import { SeriesSection, buildSeriesSections } from '../utils/groupSeries';
+import { SeriesSection, buildSeriesSections, seriesSubtitle } from '../utils/groupSeries';
 import { colors } from '../utils/theme';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import { sectionColor } from '../utils/sections';
 
 export default function SeriesTimelineScreen() {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
   const { items, loading, refreshing, progress, githubError, refresh, forceReload, replaceItem } = useEventCards(seriesCollection);
   const [selected, setSelected] = useState<SeriesFormData | null>(null);
   const [editing, setEditing] = useState<SeriesFormData | null>(null);
@@ -58,8 +62,25 @@ export default function SeriesTimelineScreen() {
             </Text>
           </View>
         )}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
-        renderItem={({ item, section }) => (
+        renderSectionFooter={({ section }) => (
+          <>
+            {shelves && (
+              <YearShelf
+                color={sectionColor('series')}
+                backgroundColor={section.backgroundColor}
+                chronological={section.kind === 'year'}
+                items={section.data.map(s => ({
+                  key: s.slug, folder: seriesCollection.folder, slug: s.slug, image: s.poster,
+                  title: s.title, subtitle: seriesSubtitle(s, language),
+                  date: s.date_finished, dateLabel: formatDisplayDate(s.date_finished, language),
+                  onPress: () => setSelected(s),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
+        renderItem={({ item, section }) => shelves ? null : (
           <SeriesRow
             item={item}
             date={formatDisplayDate(item.date_finished, language)}
@@ -68,6 +89,7 @@ export default function SeriesTimelineScreen() {
           />
         )}
         ListEmptyComponent={<Text style={styles.empty}>{t(language, 'series.empty')}</Text>}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 

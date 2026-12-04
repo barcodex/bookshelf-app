@@ -11,11 +11,16 @@ import { useConcerts } from '../hooks/useConcerts';
 import { t } from '../services/i18n';
 import { ConcertFormData } from '../types/concert';
 import { formatDisplayDate } from '../utils/groupBooks';
-import { ConcertSection, buildConcertSections, concertCountLabel } from '../utils/groupConcerts';
+import { ConcertSection, buildConcertSections, concertCountLabel, concertSubtitle } from '../utils/groupConcerts';
 import { colors } from '../utils/theme';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import { sectionColor } from '../utils/sections';
+import { concertsCollection } from '../services/concertsService';
 
 export default function ConcertsTimelineScreen() {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
   const { concerts, loading, refreshing, progress, githubError, refresh, forceReload, replaceConcert } = useConcerts();
   const [selected, setSelected] = useState<ConcertFormData | null>(null);
   const [editing, setEditing] = useState<ConcertFormData | null>(null);
@@ -57,8 +62,25 @@ export default function ConcertsTimelineScreen() {
             </Text>
           </View>
         )}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
-        renderItem={({ item, section }) => (
+        renderSectionFooter={({ section }) => (
+          <>
+            {shelves && (
+              <YearShelf
+                color={sectionColor('concerts')}
+                backgroundColor={section.backgroundColor}
+                chronological={section.kind === 'year'}
+                items={section.data.map(c => ({
+                  key: c.slug, folder: concertsCollection.folder, slug: c.slug, image: c.poster,
+                  title: c.artist, subtitle: concertSubtitle(c, language),
+                  date: c.date_attended, dateLabel: formatDisplayDate(c.date_attended, language),
+                  onPress: () => setSelected(c),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
+        renderItem={({ item, section }) => shelves ? null : (
           <ConcertRow
             concert={item}
             date={formatDisplayDate(item.date_attended, language)}
@@ -67,6 +89,7 @@ export default function ConcertsTimelineScreen() {
           />
         )}
         ListEmptyComponent={<Text style={styles.empty}>{t(language, 'concert.empty')}</Text>}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 

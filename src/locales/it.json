@@ -571,5 +571,20 @@
       "drag": "Trascina",
       "include": "Mostra slide"
     }
+  },
+  "shelf": {
+    "shelves": "Scaffali",
+    "list": "Elenco",
+    "newest": "Recenti a sinistra",
+    "oldest": "Gennaio a sinistra",
+    "onHover": "Titoli al passaggio del mouse",
+    "underCover": "Titoli sotto la copertina",
+    "settingsTitle": "Scaffali su schermo grande",
+    "ratio": "Proporzioni copertine",
+    "ratioNatural": "Originali",
+    "ratioEven": "Tutte 2:3",
+    "ledge": "Scaffale",
+    "ledgeWood": "In legno",
+    "ledgeLine": "Linea"
   }
 }

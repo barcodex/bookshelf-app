@@ -571,5 +571,20 @@
       "drag": "Drag",
       "include": "Show slide"
     }
+  },
+  "shelf": {
+    "shelves": "Shelves",
+    "list": "List",
+    "newest": "Newest left",
+    "oldest": "January left",
+    "onHover": "Captions on hover",
+    "underCover": "Captions below",
+    "settingsTitle": "Shelves on wide screens",
+    "ratio": "Cover proportions",
+    "ratioNatural": "As is",
+    "ratioEven": "All 2:3",
+    "ledge": "Shelf",
+    "ledgeWood": "Wooden",
+    "ledgeLine": "Line"
   }
 }

@@ -571,5 +571,20 @@
       "drag": "Arrastrar",
       "include": "Mostrar diapositiva"
     }
+  },
+  "shelf": {
+    "shelves": "Estantes",
+    "list": "Lista",
+    "newest": "Recientes a la izquierda",
+    "oldest": "Enero a la izquierda",
+    "onHover": "Títulos al pasar el ratón",
+    "underCover": "Títulos bajo la portada",
+    "settingsTitle": "Estantes en pantalla grande",
+    "ratio": "Proporciones de portadas",
+    "ratioNatural": "Originales",
+    "ratioEven": "Todas 2:3",
+    "ledge": "Estante",
+    "ledgeWood": "De madera",
+    "ledgeLine": "Línea"
   }
 }

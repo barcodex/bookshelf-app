@@ -13,9 +13,15 @@ import { MovieFormData } from '../types/movie';
 import { formatDisplayDate } from '../utils/groupBooks';
 import { MovieSection, buildMovieSections } from '../utils/groupMovies';
 import { colors } from '../utils/theme';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import { sectionColor } from '../utils/sections';
+import { moviesCollection } from '../services/moviesService';
+import { movieSubtitle } from '../utils/groupMovies';
 
 export default function MoviesTimelineScreen() {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
   const { movies, loading, refreshing, progress, githubError, refresh, forceReload, replaceMovie } = useMovies();
   const [selected, setSelected] = useState<MovieFormData | null>(null);
   const [editing, setEditing] = useState<MovieFormData | null>(null);
@@ -57,8 +63,25 @@ export default function MoviesTimelineScreen() {
             </Text>
           </View>
         )}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
-        renderItem={({ item, section }) => (
+        renderSectionFooter={({ section }) => (
+          <>
+            {shelves && (
+              <YearShelf
+                color={sectionColor('films')}
+                backgroundColor={section.backgroundColor}
+                chronological={section.kind === 'year'}
+                items={section.data.map(m => ({
+                  key: m.slug, folder: moviesCollection.folder, slug: m.slug, image: m.poster,
+                  title: m.title, subtitle: movieSubtitle(m),
+                  date: m.date_watched, dateLabel: formatDisplayDate(m.date_watched, language),
+                  onPress: () => setSelected(m),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
+        renderItem={({ item, section }) => shelves ? null : (
           <MovieRow
             movie={item}
             date={formatDisplayDate(item.date_watched, language)}
@@ -67,6 +90,7 @@ export default function MoviesTimelineScreen() {
           />
         )}
         ListEmptyComponent={<Text style={styles.empty}>{t(language, 'movie.empty')}</Text>}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 
