@@ -354,7 +354,7 @@
     "title": "Scambio di schede",
     "export": "Esporta schede",
     "import": "Importa schede",
-    "exportHint": "Il file contiene i dati delle schede e il Riassunto. Voti, recensioni e date personali (quando hai letto o visto, dove, in quale formato) restano a te.",
+    "exportHint": "L'archivio contiene i dati delle schede, il Riassunto e copertine o locandine. Voti, recensioni, le tue foto e date personali (quando hai letto o visto, dove, in quale formato) restano a te.",
     "allSections": "Tutte le sezioni",
     "allYears": "Tutti gli anni",
     "undated": "Senza data",
@@ -364,7 +364,7 @@
     "download": "Scarica file ({count})",
     "share": "Condividi ({count})",
     "empty": "Nessuna scheda",
-    "importHint": "Scegli il file che ti hanno mandato. Prima di scrivere nel repository vedrai cosa viene aggiunto e cosa coincide con le tue schede.",
+    "importHint": "Scegli l'archivio (.zip) o il vecchio file (.json) che ti hanno mandato. Prima di scrivere nel repository vedrai cosa viene aggiunto e cosa coincide con le tue schede.",
     "chooseFile": "Scegli file",
     "pastePlaceholder": "…oppure incolla qui il contenuto del file",
     "read": "Leggi",
@@ -378,17 +378,20 @@
     "add": "Aggiungi",
     "fill": "Completa",
     "replace": "Sostituisci",
-    "resolutionHint": "«Completa» riempie solo i campi vuoti e aggiunge i tag, «Sostituisci» prende i dati e il Riassunto dal file. Voto, recensione e date restano sempre tuoi.",
+    "resolutionHint": "«Completa» riempie solo i campi vuoti, aggiunge i tag e mette copertina o locandina se non ne hai. «Sostituisci» prende i dati, il Riassunto e l'immagine dal file. Voto, recensione e date restano sempre tuoi.",
     "importButton": "Importa ({count})",
     "done": "Fatto: {count} schede scritte.",
     "nothingToDo": "Niente da cambiare: è già tutto nel diario.",
     "another": "Importa un altro file",
     "error": {
-      "invalid_json": "Non è un file JSON.",
+      "invalid_json": "Impossibile leggere il file: non è né ZIP né JSON.",
       "wrong_format": "Non è un file di esportazione del diario culturale.",
       "newer_version": "Il file proviene da una versione più recente dell'app. Aggiornala e riprova.",
       "empty": "Il file non contiene schede."
-    }
+    },
+    "imagesMissing": "Impossibile scaricare {count} immagini. Le schede sono state esportate senza.",
+    "withCover": "con copertina",
+    "withPoster": "con locandina"
   },
   "images": {
     "label": "Locandina e immagini",
