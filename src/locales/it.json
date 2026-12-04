@@ -87,7 +87,10 @@
     "empty": "Nulla trovato",
     "loading": "Caricamento...",
     "noFilter": "Inserisci una query o seleziona un filtro",
-    "results": "{count} libri",
+    "results": {
+      "one": "{n} libro",
+      "other": "{n} libri"
+    },
     "reset": "Reimposta",
     "loadingBooks": "Caricamento dei libri…"
   },
@@ -136,7 +139,10 @@
     "openImdb": "Apri su IMDb",
     "validationError": "Inserisci titolo e regista",
     "editTitle": "Modifica",
-    "count": "{count} film",
+    "count": {
+      "one": "{n} film",
+      "other": "{n} film"
+    },
     "undated": "Senza data",
     "empty": "Ancora nessun film. Aggiungi il primo!",
     "searchHint": "Titolo, regista, anno, testo della recensione…"
@@ -188,7 +194,10 @@
     "openSpotify": "Apri su Spotify",
     "validationError": "Inserisci artista e location",
     "editTitle": "Modifica",
-    "count": "{count} concerti",
+    "count": {
+      "one": "{n} concerto",
+      "other": "{n} concerti"
+    },
     "undated": "Senza data",
     "empty": "Ancora nessun concerto. Aggiungi il primo!",
     "searchHint": "Artista, gruppo spalla, location, recensione…",
@@ -397,7 +406,10 @@
     "replace": "Sostituisci",
     "resolutionHint": "«Completa» riempie solo i campi vuoti, aggiunge i tag e mette copertina o locandina se non ne hai. «Sostituisci» prende i dati, il Riassunto e l'immagine dal file. Voto, recensione e date restano sempre tuoi.",
     "importButton": "Importa ({count})",
-    "done": "Fatto: {count} schede scritte.",
+    "done": {
+      "one": "Fatto: {n} scheda scritta.",
+      "other": "Fatto: {n} schede scritte."
+    },
     "nothingToDo": "Niente da cambiare: è già tutto nel diario.",
     "another": "Importa un altro file",
     "error": {
@@ -406,7 +418,10 @@
       "newer_version": "Il file proviene da una versione più recente dell'app. Aggiornala e riprova.",
       "empty": "Il file non contiene schede."
     },
-    "imagesMissing": "Impossibile scaricare {count} immagini. Le schede sono state esportate senza.",
+    "imagesMissing": {
+      "one": "Impossibile scaricare {n} immagine. Le schede sono state esportate senza.",
+      "other": "Impossibile scaricare {n} immagini. Le schede sono state esportate senza."
+    },
     "withCover": "con copertina",
     "withPoster": "con locandina"
   },

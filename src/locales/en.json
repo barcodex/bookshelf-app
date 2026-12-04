@@ -100,7 +100,10 @@
     "openImdb": "Open on IMDb",
     "validationError": "Enter the title and director",
     "editTitle": "Edit",
-    "count": "{count} films",
+    "count": {
+      "one": "{n} film",
+      "other": "{n} films"
+    },
     "undated": "Undated",
     "empty": "No films yet. Add the first one!",
     "searchHint": "Title, director, year, review text…"
@@ -152,7 +155,10 @@
     "openSpotify": "Open on Spotify",
     "validationError": "Enter the artist and venue",
     "editTitle": "Edit",
-    "count": "{count} concerts",
+    "count": {
+      "one": "{n} concert",
+      "other": "{n} concerts"
+    },
     "undated": "Undated",
     "empty": "No concerts yet. Add the first one!",
     "searchHint": "Artist, support, venue, review text…",
@@ -300,7 +306,10 @@
     "empty": "Nothing found",
     "loading": "Loading...",
     "noFilter": "Enter a query or select a filter",
-    "results": "{count} books",
+    "results": {
+      "one": "{n} book",
+      "other": "{n} books"
+    },
     "reset": "Reset",
     "loadingBooks": "Loading books…"
   },
@@ -396,7 +405,10 @@
     "replace": "Replace",
     "resolutionHint": "“Fill in” only fills empty fields, adds tags and sets the cover or poster if you have none. “Replace” takes the details, Summary and image from the file. Your rating, review and dates are never changed.",
     "importButton": "Import ({count})",
-    "done": "Done: {count} cards written.",
+    "done": {
+      "one": "Done: {n} card written.",
+      "other": "Done: {n} cards written."
+    },
     "nothingToDo": "Nothing to change: everything is already in your diary.",
     "another": "Import another file",
     "error": {
@@ -405,7 +417,10 @@
       "newer_version": "The file was made by a newer app version. Update the app and try again.",
       "empty": "The file has no cards."
     },
-    "imagesMissing": "Couldn't download {count} images. The cards were exported without them.",
+    "imagesMissing": {
+      "one": "Couldn't download {n} image. The cards were exported without it.",
+      "other": "Couldn't download {n} images. The cards were exported without them."
+    },
     "withCover": "with cover",
     "withPoster": "with poster"
   },

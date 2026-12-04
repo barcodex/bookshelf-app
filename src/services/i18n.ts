@@ -49,12 +49,14 @@ export function toIntlLocale(language: Language): string {
 export const languageList: Language[] = ['en', 'ru', 'de', 'fr', 'es', 'it'];
 
 // «48 аудио», «2 бумажные», «1 книга»: форма слова по правилам языка (Intl.PluralRules).
-// В переводах ключ — объект с формами one/few/many/other; нет нужной формы — берётся other
+// В переводах ключ — объект с формами one/few/many/other (нет нужной формы — берётся other)
+// или просто строка, если склонять не нужно («Концертов: {count}»). Число подставляется в {n} или {count}
 export function pluralCount(language: Language, key: string, n: number): string {
   let form = 'other';
   try { form = new Intl.PluralRules(toIntlLocale(language)).select(n); } catch {}
-  const translation = translations[language];
-  const v = getNestedValue(translation, `${key}.${form}`);
-  const text = v.startsWith(key) ? getNestedValue(translation, `${key}.other`) : v;
-  return text.replace('{n}', String(n));
+  const value = key.split('.').reduce((cur: any, k) => cur?.[k], translations[language]);
+  const text = typeof value === 'string' ? value
+    : typeof value === 'object' && value ? (value[form] ?? value.other ?? key)
+    : key;
+  return text.replace('{n}', String(n)).replace('{count}', String(n));
 }

@@ -87,7 +87,10 @@
     "empty": "Nichts gefunden",
     "loading": "Wird geladen...",
     "noFilter": "Geben Sie eine Suchanfrage ein oder wählen Sie einen Filter",
-    "results": "{count} Bücher",
+    "results": {
+      "one": "{n} Buch",
+      "other": "{n} Bücher"
+    },
     "reset": "Zurücksetzen",
     "loadingBooks": "Bücher werden geladen…"
   },
@@ -136,7 +139,10 @@
     "openImdb": "Auf IMDb öffnen",
     "validationError": "Titel und Regie angeben",
     "editTitle": "Bearbeiten",
-    "count": "{count} Filme",
+    "count": {
+      "one": "{n} Film",
+      "other": "{n} Filme"
+    },
     "undated": "Ohne Datum",
     "empty": "Noch keine Filme. Füge den ersten hinzu!",
     "searchHint": "Titel, Regie, Jahr, Rezensionstext…"
@@ -188,7 +194,10 @@
     "openSpotify": "Bei Spotify öffnen",
     "validationError": "Künstler und Location angeben",
     "editTitle": "Bearbeiten",
-    "count": "{count} Konzerte",
+    "count": {
+      "one": "{n} Konzert",
+      "other": "{n} Konzerte"
+    },
     "undated": "Ohne Datum",
     "empty": "Noch keine Konzerte. Füge das erste hinzu!",
     "searchHint": "Künstler, Vorband, Location, Rezension…",
@@ -397,7 +406,10 @@
     "replace": "Ersetzen",
     "resolutionHint": "„Ergänzen“ füllt nur leere Felder, fügt Tags hinzu und setzt Cover oder Plakat, wenn du keins hast. „Ersetzen“ übernimmt Angaben, Zusammenfassung und Bild aus der Datei. Bewertung, Rezension und Daten bleiben immer deine.",
     "importButton": "Importieren ({count})",
-    "done": "Fertig: {count} Karten geschrieben.",
+    "done": {
+      "one": "Fertig: {n} Karte geschrieben.",
+      "other": "Fertig: {n} Karten geschrieben."
+    },
     "nothingToDo": "Nichts zu ändern: alles ist schon im Tagebuch.",
     "another": "Andere Datei importieren",
     "error": {
@@ -406,7 +418,10 @@
       "newer_version": "Die Datei stammt von einer neueren App-Version. Aktualisiere die App und versuche es erneut.",
       "empty": "Die Datei enthält keine Karten."
     },
-    "imagesMissing": "{count} Bilder konnten nicht geladen werden. Die Karten wurden ohne sie exportiert.",
+    "imagesMissing": {
+      "one": "{n} Bild konnte nicht geladen werden. Die Karten wurden ohne es exportiert.",
+      "other": "{n} Bilder konnten nicht geladen werden. Die Karten wurden ohne sie exportiert."
+    },
     "withCover": "mit Cover",
     "withPoster": "mit Plakat"
   },
