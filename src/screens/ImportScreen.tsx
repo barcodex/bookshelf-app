@@ -4,7 +4,8 @@ import SegmentedControl from '../components/SegmentedControl';
 import { useCacheContext } from '../context/CacheContext';
 import { useLanguage } from '../context/LanguageContext';
 import {
-  ImportFileError, ImportItem, Resolution, exchangeSections, loadSection, parseExportFile, planImport, resolveItem, runImport,
+  ImportFileError, ImportItem, ImportedCard, Resolution, exchangeSections, loadSection, parseExportFile, planImport,
+  readImportFile, resolveItem, runImport,
 } from '../services/exchange';
 import { t } from '../services/i18n';
 import { getSettings } from '../services/storage';
@@ -19,15 +20,15 @@ function statusOf(item: ImportItem): Status {
   return resolveItem(item, 'fill') === null && resolveItem(item, 'replace') === null ? 'unchanged' : 'match';
 }
 
-// Выбор файла в браузере; на телефоне файл вставляется текстом
-function pickFile(): Promise<string | null> {
+// Выбор файла в браузере (ZIP или старый JSON); на телефоне файл вставляется текстом
+function pickFile(): Promise<Uint8Array | null> {
   return new Promise(resolve => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = '.json,application/json';
+    input.accept = '.zip,application/zip,.json,application/json';
     input.onchange = async () => {
       const file = input.files?.[0];
-      resolve(file ? await file.text() : null);
+      resolve(file ? new Uint8Array(await file.arrayBuffer()) : null);
     };
     input.click();
   });
@@ -43,11 +44,11 @@ export default function ImportScreen() {
   const [resolutions, setResolutions] = useState<Record<string, Resolution>>({});
   const [done, setDone] = useState<{ count: number; sha: string | null; repo: string } | null>(null);
 
-  const analyze = async (text: string) => {
+  const analyze = async (read: () => ImportedCard[]) => {
     setError(null);
     setBusy(true);
     try {
-      const cards = parseExportFile(text);
+      const cards = read();
       const settings = await getSettings();
       if (!settings) return;
       const folders = new Set(cards.map(c => c.section));
@@ -118,7 +119,7 @@ export default function ImportScreen() {
           <Pressable
             style={[styles.button, busy && styles.buttonDisabled]}
             disabled={busy}
-            onPress={async () => { const text = await pickFile(); if (text !== null) analyze(text); }}
+            onPress={async () => { const bytes = await pickFile(); if (bytes) analyze(() => readImportFile(bytes)); }}
           >
             <Text style={styles.buttonText}>{t(language, 'exchange.chooseFile')}</Text>
           </Pressable>
@@ -132,7 +133,7 @@ export default function ImportScreen() {
           multiline
         />
         {pasted.trim().length > 0 && (
-          <Pressable style={[styles.buttonSecondary, busy && styles.buttonDisabled]} disabled={busy} onPress={() => analyze(pasted)}>
+          <Pressable style={[styles.buttonSecondary, busy && styles.buttonDisabled]} disabled={busy} onPress={() => analyze(() => parseExportFile(pasted))}>
             <Text style={styles.buttonSecondaryText}>{t(language, 'exchange.read')}</Text>
           </Pressable>
         )}
@@ -169,7 +170,12 @@ export default function ImportScreen() {
               <View key={item.id} style={styles.row}>
                 <Text style={styles.rowTitle}>{item.title}</Text>
                 <Text style={styles.rowMeta}>
-                  {[item.section ? t(language, `sections.${item.section.id}`) : item.card.section, item.date, note[status]]
+                  {[
+                    item.section ? t(language, `sections.${item.section.id}`) : item.card.section,
+                    item.date,
+                    item.card.imageData && t(language, item.section?.imageField === 'cover' ? 'exchange.withCover' : 'exchange.withPoster'),
+                    note[status],
+                  ]
                     .filter(Boolean).join(' · ')}
                 </Text>
                 {status === 'new' && (

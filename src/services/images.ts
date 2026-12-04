@@ -59,6 +59,25 @@ function objectUrl(key: string, blob: Blob): string {
   return url;
 }
 
+// Сама картинка: из кэша, а если её там нет — с GitHub (и сразу в кэш)
+export async function loadImageBlob(path: string, settings?: Settings | null): Promise<Blob> {
+  try {
+    const db = await dbPromise;
+    const cached: Blob | undefined = await db?.get('images', path);
+    if (cached) return cached;
+  } catch {}
+  const s = settings ?? await getSettings();
+  if (!s) throw new Error('no settings');
+  const blob = await getRawFile(s, path);
+  await cacheBlob(path, blob);
+  return blob;
+}
+
+// Картинка, записанная в репозиторий в обход формы (например, импортом): сразу в кэш
+export async function cacheImage(path: string, blob: Blob) {
+  await cacheBlob(path, blob);
+}
+
 // Адрес картинки для <Image>: из ещё не сохранённых, из кэша или с GitHub
 export async function imageUrl(path: string, name: string, settings?: Settings | null): Promise<string> {
   const draft = pending.get(name);
@@ -68,18 +87,7 @@ export async function imageUrl(path: string, name: string, settings?: Settings |
   const inFlight = loading.get(path);
   if (inFlight) return inFlight;
 
-  const promise = (async () => {
-    try {
-      const db = await dbPromise;
-      const cached: Blob | undefined = await db?.get('images', path);
-      if (cached) return objectUrl(path, cached);
-    } catch {}
-    const s = settings ?? await getSettings();
-    if (!s) throw new Error('no settings');
-    const blob = await getRawFile(s, path);
-    await cacheBlob(path, blob);
-    return objectUrl(path, blob);
-  })();
+  const promise = (async () => objectUrl(path, await loadImageBlob(path, settings)))();
   loading.set(path, promise);
   try {
     return await promise;
@@ -113,7 +121,7 @@ export async function prepareImage(blob: Blob, maxSide: number): Promise<Blob> {
     canvas.toBlob(b => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/jpeg', 0.85));
 }
 
-async function blobToBase64(blob: Blob): Promise<string> {
+export async function blobToBase64(blob: Blob): Promise<string> {
   const bytes = new Uint8Array(await blob.arrayBuffer());
   let binary = '';
   for (let i = 0; i < bytes.length; i += 0x8000) {
