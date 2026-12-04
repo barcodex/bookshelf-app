@@ -62,7 +62,7 @@ export default function ConcertsTimelineScreen() {
             collapsed={isCollapsed(section.year)}
             onToggle={() => toggle(section.year)}
             backgroundColor={section.backgroundColor}
-            stats={<Text style={styles.yearCount}>{concertCountLabel(section.data, language)}</Text>}
+            count={concertCountLabel(section.data, language)}
           />
         )}
         renderSectionFooter={({ section }) => (

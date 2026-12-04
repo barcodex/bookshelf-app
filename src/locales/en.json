@@ -275,7 +275,23 @@
     "booksCount": "{count} books",
     "reading": "Currently Reading",
     "undated": "Read Earlier",
-    "abandoned": "Abandoned"
+    "abandoned": "Abandoned",
+    "books": {
+      "one": "{n} book",
+      "other": "{n} books"
+    },
+    "media": {
+      "audio": {
+        "other": "{n} audio"
+      },
+      "paper": {
+        "other": "{n} paper"
+      },
+      "digital": {
+        "one": "{n} e-book",
+        "other": "{n} e-books"
+      }
+    }
   },
   "search": {
     "title": "Search",

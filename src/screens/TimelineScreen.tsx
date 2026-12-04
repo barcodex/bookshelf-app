@@ -12,7 +12,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TAB_EDGES } from '../components/SectionHeader';
 import { useLanguage } from '../context/LanguageContext';
-import { Language, t } from '../services/i18n';
+import { Language, pluralCount, t } from '../services/i18n';
+import { useWideScreen } from '../hooks/useWideScreen';
 import BookDetailModal from '../components/BookDetailModal';
 import EditBookModal from '../components/EditBookModal';
 import MediaIcon from '../components/MediaIcon';
@@ -157,8 +158,6 @@ export default function TimelineScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
         }
         renderSectionHeader={({ section }) => {
-          const counts = getMediaCounts(section.data);
-          const countLabel = t(language, 'timeline.booksCount').replace('{count}', section.data.length.toString());
           const title = section.kind === 'reading' ? t(language, 'timeline.reading')
             : section.kind === 'abandoned' ? t(language, 'timeline.abandoned')
             : section.kind === 'undated' ? t(language, 'timeline.undated')
@@ -171,33 +170,8 @@ export default function TimelineScreen() {
               collapsed={isCollapsed(section.year)}
               onToggle={() => toggle(section.year)}
               backgroundColor={section.backgroundColor}
-              stats={
-                <View style={styles.yearStats}>
-                  <Text style={styles.yearCount}>{countLabel}</Text>
-                  {section.kind === 'year' && (
-                    <View style={styles.mediaCounts}>
-                      {counts.audio > 0 && (
-                        <View style={styles.mediaCount}>
-                          <MediaIcon media="аудио" size="sm" color="#555" />
-                          <Text style={styles.mediaCountText}>{counts.audio}</Text>
-                        </View>
-                      )}
-                      {counts.paper > 0 && (
-                        <View style={styles.mediaCount}>
-                          <MediaIcon media="бумажная" size="sm" color="#555" />
-                          <Text style={styles.mediaCountText}>{counts.paper}</Text>
-                        </View>
-                      )}
-                      {counts.digital > 0 && (
-                        <View style={styles.mediaCount}>
-                          <MediaIcon media="электронная" size="sm" color="#555" />
-                          <Text style={styles.mediaCountText}>{counts.digital}</Text>
-                        </View>
-                      )}
-                    </View>
-                  )}
-                </View>
-              }
+              count={pluralCount(language, 'timeline.books', section.data.length)}
+              extra={section.kind === 'year' ? <MediaCounts books={section.data} /> : undefined}
             />
           );
         }}
@@ -281,6 +255,31 @@ export default function TimelineScreen() {
 
 const COLLAPSED_BY_DEFAULT = ['abandoned'];
 
+// Сколько книг года в каждом виде. На большом экране значки как в строках списка
+// и подпись словами («48 аудио»), чтобы новому человеку было понятно, что значит значок
+function MediaCounts({ books }: { books: BookFormData[] }) {
+  const { language } = useLanguage();
+  const wide = useWideScreen();
+  const counts = getMediaCounts(books);
+  const items: { media: 'аудио' | 'бумажная' | 'электронная'; key: string; n: number }[] = [
+    { media: 'аудио', key: 'audio', n: counts.audio },
+    { media: 'бумажная', key: 'paper', n: counts.paper },
+    { media: 'электронная', key: 'digital', n: counts.digital },
+  ];
+  return (
+    <View style={[styles.mediaCounts, wide && styles.mediaCountsWide]}>
+      {items.filter(i => i.n > 0).map(i => (
+        <View key={i.key} style={[styles.mediaCount, wide && styles.mediaCountWide]}>
+          <MediaIcon media={i.media} size={wide ? MEDIA_ICON : 'sm'} color={wide ? colors.textFaint : '#555'} />
+          <Text style={[styles.mediaCountText, wide && styles.mediaCountTextWide]}>
+            {wide ? pluralCount(language, `timeline.media.${i.key}`, i.n) : i.n}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 // Дата в строке и на полке: окончания, начала (читаю сейчас) или когда брошена
 function bookDate(book: BookFormData, kind: SectionKind, language: Language): string {
   if (kind === 'year') return formatDisplayDate(book.date_finished, language);
@@ -314,6 +313,9 @@ const styles = StyleSheet.create({
   mediaCounts: { flexDirection: 'row', gap: 12, alignItems: 'center' },
   mediaCount: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   mediaCountText: { fontSize: 13, color: colors.textMuted, fontWeight: '500' },
+  mediaCountsWide: { gap: 20 },
+  mediaCountWide: { gap: 8 },
+  mediaCountTextWide: { fontSize: 17 },
   sectionGap: { height: 20, backgroundColor: colors.bg },
   item: {
     flexDirection: 'row', alignItems: 'center',

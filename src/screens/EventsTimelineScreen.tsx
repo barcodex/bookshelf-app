@@ -62,7 +62,7 @@ export default function EventsTimelineScreen({ section }: { section: EventSectio
             collapsed={isCollapsed(group.year)}
             onToggle={() => toggle(group.year)}
             backgroundColor={group.backgroundColor}
-            stats={<Text style={styles.yearCount}>{eventCountLabel(section, group.data, language)}</Text>}
+            count={eventCountLabel(section, group.data, language)}
           />
         )}
         renderSectionFooter={({ section: group }) => (

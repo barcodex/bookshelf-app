@@ -61,7 +61,25 @@
     "booksCount": "{count} libros",
     "reading": "Leyendo ahora",
     "undated": "Leído antes",
-    "abandoned": "Abandonados"
+    "abandoned": "Abandonados",
+    "books": {
+      "one": "{n} libro",
+      "other": "{n} libros"
+    },
+    "media": {
+      "audio": {
+        "one": "{n} audiolibro",
+        "other": "{n} audiolibros"
+      },
+      "paper": {
+        "one": "{n} en papel",
+        "other": "{n} en papel"
+      },
+      "digital": {
+        "one": "{n} digital",
+        "other": "{n} digitales"
+      }
+    }
   },
   "search": {
     "title": "Buscar",

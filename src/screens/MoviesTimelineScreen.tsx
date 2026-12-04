@@ -63,7 +63,7 @@ export default function MoviesTimelineScreen() {
             collapsed={isCollapsed(section.year)}
             onToggle={() => toggle(section.year)}
             backgroundColor={section.backgroundColor}
-            stats={<Text style={styles.yearCount}>{t(language, 'movie.count').replace('{count}', section.data.length.toString())}</Text>}
+            count={t(language, 'movie.count').replace('{count}', section.data.length.toString())}
           />
         )}
         renderSectionFooter={({ section }) => (

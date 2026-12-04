@@ -62,7 +62,7 @@ export default function SeriesTimelineScreen() {
             collapsed={isCollapsed(section.year)}
             onToggle={() => toggle(section.year)}
             backgroundColor={section.backgroundColor}
-            stats={<Text style={styles.yearCount}>{t(language, 'series.count').replace('{count}', section.data.length.toString())}</Text>}
+            count={t(language, 'series.count').replace('{count}', section.data.length.toString())}
           />
         )}
         renderSectionFooter={({ section }) => (

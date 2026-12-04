@@ -61,7 +61,24 @@
     "booksCount": "{count} Bücher",
     "reading": "Gerade lese ich",
     "undated": "Früher gelesen",
-    "abandoned": "Abgebrochen"
+    "abandoned": "Abgebrochen",
+    "books": {
+      "one": "{n} Buch",
+      "other": "{n} Bücher"
+    },
+    "media": {
+      "audio": {
+        "one": "{n} Hörbuch",
+        "other": "{n} Hörbücher"
+      },
+      "paper": {
+        "other": "{n} gedruckt"
+      },
+      "digital": {
+        "one": "{n} E-Book",
+        "other": "{n} E-Books"
+      }
+    }
   },
   "search": {
     "title": "Suche",
