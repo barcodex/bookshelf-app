@@ -11,11 +11,19 @@ import { useConcerts } from '../hooks/useConcerts';
 import { t } from '../services/i18n';
 import { ConcertFormData } from '../types/concert';
 import { formatDisplayDate } from '../utils/groupBooks';
-import { ConcertSection, buildConcertSections, concertCountLabel } from '../utils/groupConcerts';
+import { ConcertSection, buildConcertSections, concertCountLabel, concertSubtitle } from '../utils/groupConcerts';
 import { colors } from '../utils/theme';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import YearHeader from '../components/YearHeader';
+import { useCollapsedYears } from '../hooks/useCollapsedYears';
+import { sectionColor } from '../utils/sections';
+import { concertsCollection } from '../services/concertsService';
 
 export default function ConcertsTimelineScreen() {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
+  const { isCollapsed, toggle } = useCollapsedYears('concerts');
   const { concerts, loading, refreshing, progress, githubError, refresh, forceReload, replaceConcert } = useConcerts();
   const [selected, setSelected] = useState<ConcertFormData | null>(null);
   const [editing, setEditing] = useState<ConcertFormData | null>(null);
@@ -47,18 +55,35 @@ export default function ConcertsTimelineScreen() {
         keyExtractor={item => item.slug}
         stickySectionHeadersEnabled
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
-        renderSectionHeader={({ section }) => (
-          <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-            <Text style={[styles.yearText, section.kind === 'undated' && styles.undatedText]}>
-              {section.kind === 'undated' ? t(language, 'concert.undated') : section.year}
-            </Text>
-            <Text style={styles.yearCount}>
-              {concertCountLabel(section.data, language)}
-            </Text>
-          </View>
+        renderSectionHeader={({ section: section }) => (
+          <YearHeader
+            title={section.kind === 'undated' ? t(language, 'concert.undated') : section.year}
+            titleStyle={section.kind === 'undated' ? styles.undatedText : undefined}
+            collapsed={isCollapsed(section.year)}
+            onToggle={() => toggle(section.year)}
+            backgroundColor={section.backgroundColor}
+            count={concertCountLabel(section.data, language)}
+          />
         )}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
-        renderItem={({ item, section }) => (
+        renderSectionFooter={({ section }) => (
+          <>
+            {shelves && !isCollapsed(section.year) && (
+              <YearShelf
+                color={sectionColor('concerts')}
+                backgroundColor={section.backgroundColor}
+                chronological={section.kind === 'year'}
+                items={section.data.map(c => ({
+                  key: c.slug, folder: concertsCollection.folder, slug: c.slug, image: c.poster,
+                  title: c.artist, subtitle: concertSubtitle(c, language),
+                  date: c.date_attended, dateLabel: formatDisplayDate(c.date_attended, language),
+                  onPress: () => setSelected(c),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
+        renderItem={({ item, section }) => shelves || isCollapsed(section.year) ? null : (
           <ConcertRow
             concert={item}
             date={formatDisplayDate(item.date_attended, language)}
@@ -67,6 +92,7 @@ export default function ConcertsTimelineScreen() {
           />
         )}
         ListEmptyComponent={<Text style={styles.empty}>{t(language, 'concert.empty')}</Text>}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 

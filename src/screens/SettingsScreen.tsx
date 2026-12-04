@@ -8,12 +8,16 @@ import LegalScreen from './LegalScreen';
 import LanguageSelectScreen from './LanguageSelectScreen';
 import ExportScreen from './ExportScreen';
 import ImportScreen from './ImportScreen';
+import SegmentedControl from '../components/SegmentedControl';
+import { setShelfPref, useShelfPrefs } from '../hooks/useShelfPrefs';
+import { imagesSupported } from '../services/images';
 
 export default function SettingsScreen() {
   const { language } = useLanguage();
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showLanguage, setShowLanguage] = useState(false);
   const [exchange, setExchange] = useState<'export' | 'import' | null>(null);
+  const shelf = useShelfPrefs();
 
   if (exchange) {
     return (
@@ -69,6 +73,30 @@ export default function SettingsScreen() {
           </Pressable>
         </View>
 
+        {imagesSupported && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{t(language, 'shelf.settingsTitle')}</Text>
+            <Text style={styles.optionLabel}>{t(language, 'shelf.ratio')}</Text>
+            <SegmentedControl
+              options={[
+                { value: 'natural', label: t(language, 'shelf.ratioNatural') },
+                { value: 'even', label: t(language, 'shelf.ratioEven') },
+              ]}
+              value={shelf.ratio}
+              onChange={v => setShelfPref('ratio', v)}
+            />
+            <Text style={styles.optionLabel}>{t(language, 'shelf.ledge')}</Text>
+            <SegmentedControl
+              options={[
+                { value: 'wood', label: t(language, 'shelf.ledgeWood') },
+                { value: 'line', label: t(language, 'shelf.ledgeLine') },
+              ]}
+              value={shelf.ledge}
+              onChange={v => setShelfPref('ledge', v)}
+            />
+          </View>
+        )}
+
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t(language, 'settings.legal')}</Text>
           <Pressable style={styles.row} onPress={() => setShowLanguage(true)}>
@@ -111,6 +139,7 @@ const styles = StyleSheet.create({
   section: { marginBottom: 24 },
   sectionTitle: { fontSize: 13, fontWeight: '600', color: '#999', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.5 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#eee' },
+  optionLabel: { fontSize: 14, color: '#666', marginTop: 12, marginBottom: 8 },
   rowText: { fontSize: 16, color: '#111', fontWeight: '500' },
   rowValue: { fontSize: 14, color: '#666' },
   rowArrow: { fontSize: 18, color: '#ccc' },

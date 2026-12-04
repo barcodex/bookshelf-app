@@ -12,11 +12,18 @@ import { t } from '../services/i18n';
 import { seriesCollection } from '../services/seriesService';
 import { SeriesFormData } from '../types/series';
 import { formatDisplayDate } from '../utils/groupBooks';
-import { SeriesSection, buildSeriesSections } from '../utils/groupSeries';
+import { SeriesSection, buildSeriesSections, seriesSubtitle } from '../utils/groupSeries';
 import { colors } from '../utils/theme';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import YearHeader from '../components/YearHeader';
+import { useCollapsedYears } from '../hooks/useCollapsedYears';
+import { sectionColor } from '../utils/sections';
 
 export default function SeriesTimelineScreen() {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
+  const { isCollapsed, toggle } = useCollapsedYears('series');
   const { items, loading, refreshing, progress, githubError, refresh, forceReload, replaceItem } = useEventCards(seriesCollection);
   const [selected, setSelected] = useState<SeriesFormData | null>(null);
   const [editing, setEditing] = useState<SeriesFormData | null>(null);
@@ -48,18 +55,35 @@ export default function SeriesTimelineScreen() {
         keyExtractor={item => item.slug}
         stickySectionHeadersEnabled
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
-        renderSectionHeader={({ section }) => (
-          <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-            <Text style={[styles.yearText, section.kind === 'undated' && styles.undatedText]}>
-              {section.kind === 'undated' ? t(language, 'series.undated') : section.year}
-            </Text>
-            <Text style={styles.yearCount}>
-              {t(language, 'series.count').replace('{count}', section.data.length.toString())}
-            </Text>
-          </View>
+        renderSectionHeader={({ section: section }) => (
+          <YearHeader
+            title={section.kind === 'undated' ? t(language, 'series.undated') : section.year}
+            titleStyle={section.kind === 'undated' ? styles.undatedText : undefined}
+            collapsed={isCollapsed(section.year)}
+            onToggle={() => toggle(section.year)}
+            backgroundColor={section.backgroundColor}
+            count={t(language, 'series.count').replace('{count}', section.data.length.toString())}
+          />
         )}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
-        renderItem={({ item, section }) => (
+        renderSectionFooter={({ section }) => (
+          <>
+            {shelves && !isCollapsed(section.year) && (
+              <YearShelf
+                color={sectionColor('series')}
+                backgroundColor={section.backgroundColor}
+                chronological={section.kind === 'year'}
+                items={section.data.map(s => ({
+                  key: s.slug, folder: seriesCollection.folder, slug: s.slug, image: s.poster,
+                  title: s.title, subtitle: seriesSubtitle(s, language),
+                  date: s.date_finished, dateLabel: formatDisplayDate(s.date_finished, language),
+                  onPress: () => setSelected(s),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
+        renderItem={({ item, section }) => shelves || isCollapsed(section.year) ? null : (
           <SeriesRow
             item={item}
             date={formatDisplayDate(item.date_finished, language)}
@@ -68,6 +92,7 @@ export default function SeriesTimelineScreen() {
           />
         )}
         ListEmptyComponent={<Text style={styles.empty}>{t(language, 'series.empty')}</Text>}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 

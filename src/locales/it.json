@@ -61,7 +61,24 @@
     "booksCount": "{count} libri",
     "reading": "Sto leggendo",
     "undated": "Letto prima",
-    "abandoned": "Abbandonati"
+    "abandoned": "Abbandonati",
+    "books": {
+      "one": "{n} libro",
+      "other": "{n} libri"
+    },
+    "media": {
+      "audio": {
+        "one": "{n} audiolibro",
+        "other": "{n} audiolibri"
+      },
+      "paper": {
+        "other": "{n} cartacei"
+      },
+      "digital": {
+        "one": "{n} e-book",
+        "other": "{n} e-book"
+      }
+    }
   },
   "search": {
     "title": "Ricerca",
@@ -574,5 +591,20 @@
       "drag": "Trascina",
       "include": "Mostra slide"
     }
+  },
+  "shelf": {
+    "shelves": "Scaffali",
+    "list": "Elenco",
+    "newest": "Recenti a sinistra",
+    "oldest": "Gennaio a sinistra",
+    "onHover": "Titoli al passaggio del mouse",
+    "underCover": "Titoli sotto la copertina",
+    "settingsTitle": "Scaffali su schermo grande",
+    "ratio": "Proporzioni copertine",
+    "ratioNatural": "Originali",
+    "ratioEven": "Tutte 2:3",
+    "ledge": "Scaffale",
+    "ledgeWood": "In legno",
+    "ledgeLine": "Linea"
   }
 }

@@ -12,7 +12,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TAB_EDGES } from '../components/SectionHeader';
 import { useLanguage } from '../context/LanguageContext';
-import { t } from '../services/i18n';
+import { Language, pluralCount, t } from '../services/i18n';
+import { useWideScreen } from '../hooks/useWideScreen';
 import BookDetailModal from '../components/BookDetailModal';
 import EditBookModal from '../components/EditBookModal';
 import MediaIcon from '../components/MediaIcon';
@@ -23,11 +24,15 @@ import { GitHubError, getLatestCommitSha } from '../services/github';
 import { LoadProgress, loadAllBooks, applyIncrementalUpdate } from '../services/booksService';
 import { getSettings } from '../services/storage';
 import { BookFormData } from '../types/book';
-import { YearSection, formatDisplayDate, formatFullDate, buildSections } from '../utils/groupBooks';
+import { SectionKind, YearSection, formatDisplayDate, formatFullDate, buildSections } from '../utils/groupBooks';
 import { sectionColor } from '../utils/sections';
 import { colors } from '../utils/theme';
 import RowCover from '../components/RowCover';
 import { booksCollection } from '../services/booksService';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import YearHeader from '../components/YearHeader';
+import { useCollapsedYears } from '../hooks/useCollapsedYears';
 
 function getMediaCounts(books: BookFormData[]): { paper: number; digital: number; audio: number } {
   const counts = { paper: 0, digital: 0, audio: 0 };
@@ -41,6 +46,7 @@ function getMediaCounts(books: BookFormData[]): { paper: number; digital: number
 
 export default function TimelineScreen() {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
   const [books, setBooks] = useState<BookFormData[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -48,7 +54,6 @@ export default function TimelineScreen() {
   const [githubError, setGithubError] = useState<GitHubError | null>(null);
   const [selected, setSelected] = useState<BookFormData | null>(null);
   const [editing, setEditing] = useState<BookFormData | null>(null);
-  const [abandonedOpen, setAbandonedOpen] = useState(false);
   const { cacheVersion, forceReload } = useCacheContext();
   const isFocused = useRef(false);
 
@@ -119,12 +124,9 @@ export default function TimelineScreen() {
   }, [cacheVersion]);
 
   const allSections = useMemo(() => buildSections(books), [books]);
-  const abandonedCount = allSections.find(s => s.kind === 'abandoned')?.data.length ?? 0;
-  // Секция «Брошенные» свёрнута по умолчанию: заголовок виден, книги — нет
-  const sections = useMemo(
-    () => allSections.map(s => (s.kind === 'abandoned' && !abandonedOpen ? { ...s, data: [] } : s)),
-    [allSections, abandonedOpen],
-  );
+  const sections = allSections;
+  // Год сворачивается в полоску нажатием на заголовок; «Брошенные» свёрнуты, пока их не откроют
+  const { isCollapsed, toggle } = useCollapsedYears('books', COLLAPSED_BY_DEFAULT);
 
   if (loading) {
     return (
@@ -156,94 +158,46 @@ export default function TimelineScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
         }
         renderSectionHeader={({ section }) => {
-          const counts = getMediaCounts(section.data);
-          const countLabel = t(language, 'timeline.booksCount').replace('{count}', section.data.length.toString());
-
-          if (section.kind === 'reading') {
-            return (
-              <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-                <View style={styles.yearLeft}>
-                  <Text style={[styles.yearText, styles.readingText]}>{t(language, 'timeline.reading')}</Text>
-                  <Text style={styles.yearCount}>{countLabel}</Text>
-                </View>
-              </View>
-            );
-          }
-
-          if (section.kind === 'abandoned') {
-            const abandonedLabel = t(language, 'timeline.booksCount').replace('{count}', abandonedCount.toString());
-            return (
-              <Pressable
-                style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}
-                onPress={() => setAbandonedOpen(open => !open)}
-                accessibilityRole="button"
-                accessibilityState={{ expanded: abandonedOpen }}
-              >
-                <View style={styles.yearLeft}>
-                  <Text style={[styles.yearText, styles.undatedText]}>
-                    {abandonedOpen ? '▾' : '▸'} {t(language, 'timeline.abandoned')}
-                  </Text>
-                  <Text style={styles.yearCount}>{abandonedLabel}</Text>
-                </View>
-              </Pressable>
-            );
-          }
-
-          if (section.kind === 'undated') {
-            return (
-              <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-                <View style={styles.yearLeft}>
-                  <Text style={[styles.yearText, styles.undatedText]}>{t(language, 'timeline.undated')}</Text>
-                  <Text style={styles.yearCount}>{countLabel}</Text>
-                </View>
-              </View>
-            );
-          }
-
+          const title = section.kind === 'reading' ? t(language, 'timeline.reading')
+            : section.kind === 'abandoned' ? t(language, 'timeline.abandoned')
+            : section.kind === 'undated' ? t(language, 'timeline.undated')
+            : section.year;
           return (
-            <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-              <View style={styles.yearLeft}>
-                <Text style={styles.yearText}>{section.year}</Text>
-                <View style={styles.yearStats}>
-                  <Text style={styles.yearCount}>{countLabel}</Text>
-                  <View style={styles.mediaCounts}>
-                    {counts.audio > 0 && (
-                      <View style={styles.mediaCount}>
-                        <MediaIcon media="аудио" size="sm" color="#555" />
-                        <Text style={styles.mediaCountText}>{counts.audio}</Text>
-                      </View>
-                    )}
-                    {counts.paper > 0 && (
-                      <View style={styles.mediaCount}>
-                        <MediaIcon media="бумажная" size="sm" color="#555" />
-                        <Text style={styles.mediaCountText}>{counts.paper}</Text>
-                      </View>
-                    )}
-                    {counts.digital > 0 && (
-                      <View style={styles.mediaCount}>
-                        <MediaIcon media="электронная" size="sm" color="#555" />
-                        <Text style={styles.mediaCountText}>{counts.digital}</Text>
-                      </View>
-                    )}
-                  </View>
-                </View>
-              </View>
-            </View>
+            <YearHeader
+              title={title}
+              titleStyle={section.kind === 'reading' ? styles.readingText
+                : section.kind === 'year' ? undefined : styles.undatedText}
+              collapsed={isCollapsed(section.year)}
+              onToggle={() => toggle(section.year)}
+              backgroundColor={section.backgroundColor}
+              count={pluralCount(language, 'timeline.books', section.data.length)}
+              extra={section.kind === 'year' ? <MediaCounts books={section.data} /> : undefined}
+            />
           );
         }}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
+        renderSectionFooter={({ section }) => (
+          <>
+            {shelves && !isCollapsed(section.year) && (
+              <YearShelf
+                color={sectionColor('books')}
+                backgroundColor={section.backgroundColor}
+                chronological={section.kind === 'year'}
+                items={section.data.map(book => ({
+                  key: book.slug, folder: booksCollection.folder, slug: book.slug, image: book.cover,
+                  title: book.title, subtitle: bookAuthorLine(book, section.kind),
+                  date: section.kind === 'year' ? book.date_finished : '',
+                  dateLabel: bookDate(book, section.kind, language),
+                  onPress: () => setSelected(book),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
         renderItem={({ item, section }) => {
-          let dateStr = '';
-          if (section.kind === 'year') {
-            dateStr = formatDisplayDate(item.date_finished, language);
-          } else if (section.kind === 'reading' && item.date_started) {
-            dateStr = formatDisplayDate(item.date_started, language);
-          } else if (section.kind === 'abandoned') {
-            dateStr = formatFullDate(item.date_abandoned, language);
-          }
-          const authorLine = section.kind === 'abandoned' && item.abandoned_at
-            ? `${item.author} · ${item.abandoned_at}`
-            : item.author;
+          if (shelves || isCollapsed(section.year)) return null;
+          const dateStr = bookDate(item, section.kind, language);
+          const authorLine = bookAuthorLine(item, section.kind);
           return (
             <Pressable
               style={[styles.item, section.kind === 'abandoned' && styles.itemCompact, { backgroundColor: section.backgroundColor }]}
@@ -268,6 +222,7 @@ export default function TimelineScreen() {
             </Pressable>
           );
         }}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 
@@ -298,6 +253,45 @@ export default function TimelineScreen() {
   );
 }
 
+const COLLAPSED_BY_DEFAULT = ['abandoned'];
+
+// Сколько книг года в каждом виде. На большом экране значки как в строках списка
+// и подпись словами («48 аудио»), чтобы новому человеку было понятно, что значит значок
+function MediaCounts({ books }: { books: BookFormData[] }) {
+  const { language } = useLanguage();
+  const wide = useWideScreen();
+  const counts = getMediaCounts(books);
+  const items: { media: 'аудио' | 'бумажная' | 'электронная'; key: string; n: number }[] = [
+    { media: 'аудио', key: 'audio', n: counts.audio },
+    { media: 'бумажная', key: 'paper', n: counts.paper },
+    { media: 'электронная', key: 'digital', n: counts.digital },
+  ];
+  return (
+    <View style={[styles.mediaCounts, wide && styles.mediaCountsWide]}>
+      {items.filter(i => i.n > 0).map(i => (
+        <View key={i.key} style={[styles.mediaCount, wide && styles.mediaCountWide]}>
+          <MediaIcon media={i.media} size={wide ? MEDIA_ICON : 'sm'} color={wide ? colors.textFaint : '#555'} />
+          <Text style={[styles.mediaCountText, wide && styles.mediaCountTextWide]}>
+            {wide ? pluralCount(language, `timeline.media.${i.key}`, i.n) : i.n}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// Дата в строке и на полке: окончания, начала (читаю сейчас) или когда брошена
+function bookDate(book: BookFormData, kind: SectionKind, language: Language): string {
+  if (kind === 'year') return formatDisplayDate(book.date_finished, language);
+  if (kind === 'reading' && book.date_started) return formatDisplayDate(book.date_started, language);
+  if (kind === 'abandoned') return formatFullDate(book.date_abandoned, language);
+  return '';
+}
+
+function bookAuthorLine(book: BookFormData, kind: SectionKind): string {
+  return kind === 'abandoned' && book.abandoned_at ? `${book.author} · ${book.abandoned_at}` : book.author;
+}
+
 // Высота строк «название + автор»: 15px и 13px шрифта с отступом между ними
 const MEDIA_ICON = 38;
 
@@ -319,6 +313,9 @@ const styles = StyleSheet.create({
   mediaCounts: { flexDirection: 'row', gap: 12, alignItems: 'center' },
   mediaCount: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   mediaCountText: { fontSize: 13, color: colors.textMuted, fontWeight: '500' },
+  mediaCountsWide: { gap: 20 },
+  mediaCountWide: { gap: 8 },
+  mediaCountTextWide: { fontSize: 17 },
   sectionGap: { height: 20, backgroundColor: colors.bg },
   item: {
     flexDirection: 'row', alignItems: 'center',

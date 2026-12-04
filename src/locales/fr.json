@@ -61,7 +61,25 @@
     "booksCount": "{count} livres",
     "reading": "En cours de lecture",
     "undated": "Lu avant",
-    "abandoned": "Abandonnés"
+    "abandoned": "Abandonnés",
+    "books": {
+      "one": "{n} livre",
+      "other": "{n} livres"
+    },
+    "media": {
+      "audio": {
+        "one": "{n} livre audio",
+        "other": "{n} livres audio"
+      },
+      "paper": {
+        "one": "{n} papier",
+        "other": "{n} papier"
+      },
+      "digital": {
+        "one": "{n} numérique",
+        "other": "{n} numériques"
+      }
+    }
   },
   "search": {
     "title": "Rechercher",
@@ -574,5 +592,20 @@
       "drag": "Glisser",
       "include": "Afficher la diapositive"
     }
+  },
+  "shelf": {
+    "shelves": "Étagères",
+    "list": "Liste",
+    "newest": "Récents à gauche",
+    "oldest": "Janvier à gauche",
+    "onHover": "Titres au survol",
+    "underCover": "Titres sous la couverture",
+    "settingsTitle": "Étagères sur grand écran",
+    "ratio": "Proportions des couvertures",
+    "ratioNatural": "Telles quelles",
+    "ratioEven": "Toutes en 2:3",
+    "ledge": "Étagère",
+    "ledgeWood": "En bois",
+    "ledgeLine": "Ligne"
   }
 }

@@ -11,12 +11,19 @@ import { useEventCards } from '../hooks/useEventCards';
 import { t } from '../services/i18n';
 import { EventFormData } from '../types/event';
 import { formatDisplayDate } from '../utils/groupBooks';
-import { EventSection, eventCountLabel } from '../utils/eventSections';
+import { EventSection, eventCountLabel, eventSubtitle } from '../utils/eventSections';
 import { EventGroup, buildEventGroups } from '../utils/groupEvents';
 import { colors } from '../utils/theme';
+import ShelfToolbar from '../components/ShelfToolbar';
+import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import YearHeader from '../components/YearHeader';
+import { useCollapsedYears } from '../hooks/useCollapsedYears';
+import { sectionColor } from '../utils/sections';
 
 export default function EventsTimelineScreen({ section }: { section: EventSection }) {
   const { language } = useLanguage();
+  const shelves = useShelvesOn();
+  const { isCollapsed, toggle } = useCollapsedYears(section.id);
   const { items, loading, refreshing, progress, githubError, refresh, forceReload, replaceItem } = useEventCards(section.collection);
   const [selected, setSelected] = useState<EventFormData | null>(null);
   const [editing, setEditing] = useState<EventFormData | null>(null);
@@ -49,17 +56,34 @@ export default function EventsTimelineScreen({ section }: { section: EventSectio
         stickySectionHeadersEnabled
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
         renderSectionHeader={({ section: group }) => (
-          <View style={[styles.yearHeader, { backgroundColor: group.backgroundColor }]}>
-            <Text style={[styles.yearText, group.kind === 'undated' && styles.undatedText]}>
-              {group.kind === 'undated' ? t(language, `${section.i18n}.undated`) : group.year}
-            </Text>
-            <Text style={styles.yearCount}>
-              {eventCountLabel(section, group.data, language)}
-            </Text>
-          </View>
+          <YearHeader
+            title={group.kind === 'undated' ? t(language, `${section.i18n}.undated`) : group.year}
+            titleStyle={group.kind === 'undated' ? styles.undatedText : undefined}
+            collapsed={isCollapsed(group.year)}
+            onToggle={() => toggle(group.year)}
+            backgroundColor={group.backgroundColor}
+            count={eventCountLabel(section, group.data, language)}
+          />
         )}
-        renderSectionFooter={() => <View style={styles.sectionGap} />}
-        renderItem={({ item, section: group }) => (
+        renderSectionFooter={({ section: group }) => (
+          <>
+            {shelves && !isCollapsed(group.year) && (
+              <YearShelf
+                color={sectionColor(section.id)}
+                backgroundColor={group.backgroundColor}
+                chronological={group.kind === 'year'}
+                items={group.data.map(e => ({
+                  key: e.slug, folder: section.collection.folder, slug: e.slug, image: e.poster,
+                  title: e.title, subtitle: eventSubtitle(section, e, language),
+                  date: e.date_attended, dateLabel: formatDisplayDate(e.date_attended, language),
+                  onPress: () => setSelected(e),
+                }))}
+              />
+            )}
+            <View style={styles.sectionGap} />
+          </>
+        )}
+        renderItem={({ item, section: group }) => shelves || isCollapsed(group.year) ? null : (
           <EventRow
             section={section}
             item={item}
@@ -69,6 +93,7 @@ export default function EventsTimelineScreen({ section }: { section: EventSectio
           />
         )}
         ListEmptyComponent={<Text style={styles.empty}>{t(language, `${section.i18n}.empty`)}</Text>}
+        ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
 
