@@ -30,6 +30,8 @@ import RowCover from '../components/RowCover';
 import { booksCollection } from '../services/booksService';
 import ShelfToolbar from '../components/ShelfToolbar';
 import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import YearHeader from '../components/YearHeader';
+import { useCollapsedYears } from '../hooks/useCollapsedYears';
 
 function getMediaCounts(books: BookFormData[]): { paper: number; digital: number; audio: number } {
   const counts = { paper: 0, digital: 0, audio: 0 };
@@ -51,7 +53,6 @@ export default function TimelineScreen() {
   const [githubError, setGithubError] = useState<GitHubError | null>(null);
   const [selected, setSelected] = useState<BookFormData | null>(null);
   const [editing, setEditing] = useState<BookFormData | null>(null);
-  const [abandonedOpen, setAbandonedOpen] = useState(false);
   const { cacheVersion, forceReload } = useCacheContext();
   const isFocused = useRef(false);
 
@@ -122,12 +123,9 @@ export default function TimelineScreen() {
   }, [cacheVersion]);
 
   const allSections = useMemo(() => buildSections(books), [books]);
-  const abandonedCount = allSections.find(s => s.kind === 'abandoned')?.data.length ?? 0;
-  // Секция «Брошенные» свёрнута по умолчанию: заголовок виден, книги — нет
-  const sections = useMemo(
-    () => allSections.map(s => (s.kind === 'abandoned' && !abandonedOpen ? { ...s, data: [] } : s)),
-    [allSections, abandonedOpen],
-  );
+  const sections = allSections;
+  // Год сворачивается в полоску нажатием на заголовок; «Брошенные» свёрнуты, пока их не откроют
+  const { isCollapsed, toggle } = useCollapsedYears('books', COLLAPSED_BY_DEFAULT);
 
   if (loading) {
     return (
@@ -161,82 +159,51 @@ export default function TimelineScreen() {
         renderSectionHeader={({ section }) => {
           const counts = getMediaCounts(section.data);
           const countLabel = t(language, 'timeline.booksCount').replace('{count}', section.data.length.toString());
-
-          if (section.kind === 'reading') {
-            return (
-              <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-                <View style={styles.yearLeft}>
-                  <Text style={[styles.yearText, styles.readingText]}>{t(language, 'timeline.reading')}</Text>
-                  <Text style={styles.yearCount}>{countLabel}</Text>
-                </View>
-              </View>
-            );
-          }
-
-          if (section.kind === 'abandoned') {
-            const abandonedLabel = t(language, 'timeline.booksCount').replace('{count}', abandonedCount.toString());
-            return (
-              <Pressable
-                style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}
-                onPress={() => setAbandonedOpen(open => !open)}
-                accessibilityRole="button"
-                accessibilityState={{ expanded: abandonedOpen }}
-              >
-                <View style={styles.yearLeft}>
-                  <Text style={[styles.yearText, styles.undatedText]}>
-                    {abandonedOpen ? '▾' : '▸'} {t(language, 'timeline.abandoned')}
-                  </Text>
-                  <Text style={styles.yearCount}>{abandonedLabel}</Text>
-                </View>
-              </Pressable>
-            );
-          }
-
-          if (section.kind === 'undated') {
-            return (
-              <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-                <View style={styles.yearLeft}>
-                  <Text style={[styles.yearText, styles.undatedText]}>{t(language, 'timeline.undated')}</Text>
-                  <Text style={styles.yearCount}>{countLabel}</Text>
-                </View>
-              </View>
-            );
-          }
-
+          const title = section.kind === 'reading' ? t(language, 'timeline.reading')
+            : section.kind === 'abandoned' ? t(language, 'timeline.abandoned')
+            : section.kind === 'undated' ? t(language, 'timeline.undated')
+            : section.year;
           return (
-            <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-              <View style={styles.yearLeft}>
-                <Text style={styles.yearText}>{section.year}</Text>
+            <YearHeader
+              title={title}
+              titleStyle={section.kind === 'reading' ? styles.readingText
+                : section.kind === 'year' ? undefined : styles.undatedText}
+              collapsed={isCollapsed(section.year)}
+              onToggle={() => toggle(section.year)}
+              backgroundColor={section.backgroundColor}
+              stats={
                 <View style={styles.yearStats}>
                   <Text style={styles.yearCount}>{countLabel}</Text>
-                  <View style={styles.mediaCounts}>
-                    {counts.audio > 0 && (
-                      <View style={styles.mediaCount}>
-                        <MediaIcon media="аудио" size="sm" color="#555" />
-                        <Text style={styles.mediaCountText}>{counts.audio}</Text>
-                      </View>
-                    )}
-                    {counts.paper > 0 && (
-                      <View style={styles.mediaCount}>
-                        <MediaIcon media="бумажная" size="sm" color="#555" />
-                        <Text style={styles.mediaCountText}>{counts.paper}</Text>
-                      </View>
-                    )}
-                    {counts.digital > 0 && (
-                      <View style={styles.mediaCount}>
-                        <MediaIcon media="электронная" size="sm" color="#555" />
-                        <Text style={styles.mediaCountText}>{counts.digital}</Text>
-                      </View>
-                    )}
-                  </View>
+                  {section.kind === 'year' && (
+                    <View style={styles.mediaCounts}>
+                      {counts.audio > 0 && (
+                        <View style={styles.mediaCount}>
+                          <MediaIcon media="аудио" size="sm" color="#555" />
+                          <Text style={styles.mediaCountText}>{counts.audio}</Text>
+                        </View>
+                      )}
+                      {counts.paper > 0 && (
+                        <View style={styles.mediaCount}>
+                          <MediaIcon media="бумажная" size="sm" color="#555" />
+                          <Text style={styles.mediaCountText}>{counts.paper}</Text>
+                        </View>
+                      )}
+                      {counts.digital > 0 && (
+                        <View style={styles.mediaCount}>
+                          <MediaIcon media="электронная" size="sm" color="#555" />
+                          <Text style={styles.mediaCountText}>{counts.digital}</Text>
+                        </View>
+                      )}
+                    </View>
+                  )}
                 </View>
-              </View>
-            </View>
+              }
+            />
           );
         }}
         renderSectionFooter={({ section }) => (
           <>
-            {shelves && (
+            {shelves && !isCollapsed(section.year) && (
               <YearShelf
                 color={sectionColor('books')}
                 backgroundColor={section.backgroundColor}
@@ -254,7 +221,7 @@ export default function TimelineScreen() {
           </>
         )}
         renderItem={({ item, section }) => {
-          if (shelves) return null;
+          if (shelves || isCollapsed(section.year)) return null;
           const dateStr = bookDate(item, section.kind, language);
           const authorLine = bookAuthorLine(item, section.kind);
           return (
@@ -311,6 +278,8 @@ export default function TimelineScreen() {
     </SafeAreaView>
   );
 }
+
+const COLLAPSED_BY_DEFAULT = ['abandoned'];
 
 // Дата в строке и на полке: окончания, начала (читаю сейчас) или когда брошена
 function bookDate(book: BookFormData, kind: SectionKind, language: Language): string {

@@ -15,6 +15,8 @@ import { MovieSection, buildMovieSections } from '../utils/groupMovies';
 import { colors } from '../utils/theme';
 import ShelfToolbar from '../components/ShelfToolbar';
 import YearShelf, { useShelvesOn } from '../components/YearShelf';
+import YearHeader from '../components/YearHeader';
+import { useCollapsedYears } from '../hooks/useCollapsedYears';
 import { sectionColor } from '../utils/sections';
 import { moviesCollection } from '../services/moviesService';
 import { movieSubtitle } from '../utils/groupMovies';
@@ -22,6 +24,7 @@ import { movieSubtitle } from '../utils/groupMovies';
 export default function MoviesTimelineScreen() {
   const { language } = useLanguage();
   const shelves = useShelvesOn();
+  const { isCollapsed, toggle } = useCollapsedYears('films');
   const { movies, loading, refreshing, progress, githubError, refresh, forceReload, replaceMovie } = useMovies();
   const [selected, setSelected] = useState<MovieFormData | null>(null);
   const [editing, setEditing] = useState<MovieFormData | null>(null);
@@ -53,19 +56,19 @@ export default function MoviesTimelineScreen() {
         keyExtractor={item => item.slug}
         stickySectionHeadersEnabled
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
-        renderSectionHeader={({ section }) => (
-          <View style={[styles.yearHeader, { backgroundColor: section.backgroundColor }]}>
-            <Text style={[styles.yearText, section.kind === 'undated' && styles.undatedText]}>
-              {section.kind === 'undated' ? t(language, 'movie.undated') : section.year}
-            </Text>
-            <Text style={styles.yearCount}>
-              {t(language, 'movie.count').replace('{count}', section.data.length.toString())}
-            </Text>
-          </View>
+        renderSectionHeader={({ section: section }) => (
+          <YearHeader
+            title={section.kind === 'undated' ? t(language, 'movie.undated') : section.year}
+            titleStyle={section.kind === 'undated' ? styles.undatedText : undefined}
+            collapsed={isCollapsed(section.year)}
+            onToggle={() => toggle(section.year)}
+            backgroundColor={section.backgroundColor}
+            stats={<Text style={styles.yearCount}>{t(language, 'movie.count').replace('{count}', section.data.length.toString())}</Text>}
+          />
         )}
         renderSectionFooter={({ section }) => (
           <>
-            {shelves && (
+            {shelves && !isCollapsed(section.year) && (
               <YearShelf
                 color={sectionColor('films')}
                 backgroundColor={section.backgroundColor}
@@ -81,7 +84,7 @@ export default function MoviesTimelineScreen() {
             <View style={styles.sectionGap} />
           </>
         )}
-        renderItem={({ item, section }) => shelves ? null : (
+        renderItem={({ item, section }) => shelves || isCollapsed(section.year) ? null : (
           <MovieRow
             movie={item}
             date={formatDisplayDate(item.date_watched, language)}
