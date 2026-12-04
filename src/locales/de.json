@@ -354,7 +354,7 @@
     "title": "Kartenaustausch",
     "export": "Karten exportieren",
     "import": "Karten importieren",
-    "exportHint": "Die Datei enthält die Kartenangaben und die Zusammenfassung. Bewertungen, Rezensionen und persönliche Daten (wann gelesen oder gesehen, wo, in welchem Format) bleiben bei dir.",
+    "exportHint": "Das Archiv enthält die Kartenangaben, die Zusammenfassung und Cover oder Plakate. Bewertungen, Rezensionen, eigene Fotos und persönliche Daten (wann gelesen oder gesehen, wo, in welchem Format) bleiben bei dir.",
     "allSections": "Alle Bereiche",
     "allYears": "Alle Jahre",
     "undated": "Ohne Datum",
@@ -364,7 +364,7 @@
     "download": "Datei herunterladen ({count})",
     "share": "Teilen ({count})",
     "empty": "Keine Karten",
-    "importHint": "Wähle die Datei, die du bekommen hast. Bevor etwas ins Repository geschrieben wird, siehst du, was hinzukommt und was mit deinen Karten übereinstimmt.",
+    "importHint": "Wähle das Archiv (.zip) oder die ältere Datei (.json), die du bekommen hast. Bevor etwas ins Repository geschrieben wird, siehst du, was hinzukommt und was mit deinen Karten übereinstimmt.",
     "chooseFile": "Datei wählen",
     "pastePlaceholder": "…oder den Dateiinhalt hier einfügen",
     "read": "Lesen",
@@ -378,17 +378,20 @@
     "add": "Hinzufügen",
     "fill": "Ergänzen",
     "replace": "Ersetzen",
-    "resolutionHint": "„Ergänzen“ füllt nur leere Felder und fügt Tags hinzu, „Ersetzen“ übernimmt Angaben und Zusammenfassung aus der Datei. Bewertung, Rezension und Daten bleiben immer deine.",
+    "resolutionHint": "„Ergänzen“ füllt nur leere Felder, fügt Tags hinzu und setzt Cover oder Plakat, wenn du keins hast. „Ersetzen“ übernimmt Angaben, Zusammenfassung und Bild aus der Datei. Bewertung, Rezension und Daten bleiben immer deine.",
     "importButton": "Importieren ({count})",
     "done": "Fertig: {count} Karten geschrieben.",
     "nothingToDo": "Nichts zu ändern: alles ist schon im Tagebuch.",
     "another": "Andere Datei importieren",
     "error": {
-      "invalid_json": "Das ist keine JSON-Datei.",
+      "invalid_json": "Die Datei ist weder ZIP noch JSON.",
       "wrong_format": "Das ist keine Exportdatei des Kulturtagebuchs.",
       "newer_version": "Die Datei stammt von einer neueren App-Version. Aktualisiere die App und versuche es erneut.",
       "empty": "Die Datei enthält keine Karten."
-    }
+    },
+    "imagesMissing": "{count} Bilder konnten nicht geladen werden. Die Karten wurden ohne sie exportiert.",
+    "withCover": "mit Cover",
+    "withPoster": "mit Plakat"
   },
   "images": {
     "label": "Poster und Bilder",

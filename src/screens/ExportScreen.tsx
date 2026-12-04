@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import Checkbox from '../components/Checkbox';
 import { useLanguage } from '../context/LanguageContext';
-import { ExchangeSection, ExportedCard, buildExportFile, exchangeSections, exportCard, exportFileName, loadSection } from '../services/exchange';
+import {
+  ExchangeSection, ExportEntry, buildExportArchive, buildExportFile, exchangeSections, exportCard, exportFileName, loadSection,
+} from '../services/exchange';
 import { t } from '../services/i18n';
 import { parseCard } from '../services/markdown';
 import { getSettings } from '../services/storage';
@@ -12,27 +14,23 @@ import { colors } from '../utils/theme';
 interface Row {
   key: string;            // «папка/slug»
   section: ExchangeSection;
-  card: ExportedCard;
+  entry: ExportEntry;
   title: string;
   date: string;
 }
 
 const yearOf = (date: string) => date.slice(0, 4);
 
-// Скачивание файла в браузере; на телефоне — системное «Поделиться» с содержимым файла
-async function deliver(json: string, fileName: string) {
-  if (Platform.OS === 'web') {
-    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } else {
-    await Share.share({ message: json, title: fileName });
-  }
+// Скачивание ZIP в браузере; на телефоне — системное «Поделиться» с JSON текстом (пока без картинок)
+async function download(data: Uint8Array, fileName: string) {
+  const url = URL.createObjectURL(new Blob([data as BlobPart], { type: 'application/zip' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export default function ExportScreen() {
@@ -43,6 +41,8 @@ export default function ExportScreen() {
   const [yearFilter, setYearFilter] = useState<string>('all');
   const [tagFilter, setTagFilter] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState(false);
+  const [missing, setMissing] = useState(0);
 
   useEffect(() => {
     (async () => {
@@ -52,11 +52,12 @@ export default function ExportScreen() {
         const all: Row[] = [];
         for (const section of exchangeSections) {
           for (const item of await loadSection(section, settings)) {
-            const card = exportCard(section, item);
+            const entry = exportCard(section, item);
+            const card = entry.card;
             // Дата для фильтра — из своей карточки целиком: в сам экспорт личные даты не попадают
             const date = section.date(parseCard(section.collection.serialize(item)).fm);
             const title = section.title(card.fields) || item.slug;
-            all.push({ key: `${section.folder}/${item.slug}`, section, card, title, date });
+            all.push({ key: `${section.folder}/${item.slug}`, section, entry, title, date });
           }
         }
         all.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'ru'));
@@ -82,14 +83,14 @@ export default function ExportScreen() {
   const tags = useMemo(() => {
     const counts = new Map<string, number>();
     for (const r of inYear) {
-      for (const tag of (r.card.fields.tags ?? '').split(',').map(s => s.trim()).filter(Boolean)) {
+      for (const tag of (r.entry.card.fields.tags ?? '').split(',').map(s => s.trim()).filter(Boolean)) {
         counts.set(tag, (counts.get(tag) ?? 0) + 1);
       }
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24).map(([tag]) => tag);
   }, [inYear]);
   const shown = useMemo(
-    () => inYear.filter(r => !tagFilter || (r.card.fields.tags ?? '').split(',').map(s => s.trim()).includes(tagFilter)),
+    () => inYear.filter(r => !tagFilter || (r.entry.card.fields.tags ?? '').split(',').map(s => s.trim()).includes(tagFilter)),
     [inYear, tagFilter],
   );
 
@@ -101,12 +102,29 @@ export default function ExportScreen() {
     });
 
   const doExport = async () => {
-    const cards = (rows ?? []).filter(r => selected.has(r.key)).map(r => r.card);
-    if (cards.length === 0) return;
-    await deliver(JSON.stringify(buildExportFile(cards), null, 2), exportFileName());
+    const entries = (rows ?? []).filter(r => selected.has(r.key)).map(r => r.entry);
+    if (entries.length === 0) return;
+    if (Platform.OS !== 'web') {
+      const json = JSON.stringify(buildExportFile(entries.map(e => e.card)), null, 2);
+      await Share.share({ message: json, title: exportFileName('json') });
+      return;
+    }
+    const settings = await getSettings();
+    if (!settings) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const { zip, missing } = await buildExportArchive(entries, settings);
+      setMissing(missing);
+      download(zip, exportFileName('zip'));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
   };
 
-  if (error) return <Text style={styles.error}>{error}</Text>;
+  if (error && !rows) return <Text style={styles.error}>{error}</Text>;
   if (!rows) return <ActivityIndicator style={{ marginTop: 40 }} color={colors.textMuted} />;
 
   const chip = (label: string, active: boolean, onPress: () => void, key: string) => (
@@ -158,10 +176,14 @@ export default function ExportScreen() {
       </ScrollView>
 
       <View style={styles.footer}>
-        <Pressable style={[styles.button, count === 0 && styles.buttonDisabled]} disabled={count === 0} onPress={doExport}>
-          <Text style={styles.buttonText}>
-            {t(language, Platform.OS === 'web' ? 'exchange.download' : 'exchange.share').replace('{count}', String(count))}
-          </Text>
+        {missing > 0 && <Text style={styles.muted}>{t(language, 'exchange.imagesMissing').replace('{count}', String(missing))}</Text>}
+        {error && <Text style={styles.footerError}>{error}</Text>}
+        <Pressable style={[styles.button, (count === 0 || busy) && styles.buttonDisabled]} disabled={count === 0 || busy} onPress={doExport}>
+          {busy
+            ? <ActivityIndicator color="#fff" />
+            : <Text style={styles.buttonText}>
+                {t(language, Platform.OS === 'web' ? 'exchange.download' : 'exchange.share').replace('{count}', String(count))}
+              </Text>}
         </Pressable>
       </View>
     </View>
@@ -186,7 +208,8 @@ const styles = StyleSheet.create({
   link: { fontSize: 13, color: colors.reset },
   row: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.borderFaint, gap: 2 },
   rowMeta: { fontSize: 12, color: colors.textFaint, marginLeft: 28 },
-  footer: { padding: 16, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.bg },
+  footerError: { color: '#b00020', fontSize: 14 },
+  footer: { padding: 16, gap: 8, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.bg },
   button: { backgroundColor: colors.accent, borderRadius: 10, paddingVertical: 12, alignItems: 'center' },
   buttonDisabled: { opacity: 0.4 },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },

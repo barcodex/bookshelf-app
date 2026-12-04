@@ -354,7 +354,7 @@
     "title": "Échange de fiches",
     "export": "Exporter des fiches",
     "import": "Importer des fiches",
-    "exportHint": "Le fichier contient les informations des fiches et le Résumé. Notes, avis et dates personnelles (quand vous avez lu ou vu, où, sur quel support) restent chez vous.",
+    "exportHint": "L'archive contient les informations des fiches, le Résumé et les couvertures ou affiches. Notes, avis, vos photos et dates personnelles (quand vous avez lu ou vu, où, sur quel support) restent chez vous.",
     "allSections": "Toutes les sections",
     "allYears": "Toutes les années",
     "undated": "Sans date",
@@ -364,7 +364,7 @@
     "download": "Télécharger le fichier ({count})",
     "share": "Partager ({count})",
     "empty": "Aucune fiche",
-    "importHint": "Choisissez le fichier reçu. Avant toute écriture dans votre dépôt, vous verrez ce qui sera ajouté et ce qui correspond à vos fiches.",
+    "importHint": "Choisissez l'archive (.zip) ou l'ancien fichier (.json) reçu. Avant toute écriture dans votre dépôt, vous verrez ce qui sera ajouté et ce qui correspond à vos fiches.",
     "chooseFile": "Choisir un fichier",
     "pastePlaceholder": "…ou collez ici le contenu du fichier",
     "read": "Lire",
@@ -378,17 +378,20 @@
     "add": "Ajouter",
     "fill": "Compléter",
     "replace": "Remplacer",
-    "resolutionHint": "« Compléter » remplit seulement les champs vides et ajoute les tags, « Remplacer » reprend les informations et le Résumé du fichier. Votre note, votre avis et vos dates ne changent jamais.",
+    "resolutionHint": "« Compléter » remplit seulement les champs vides, ajoute les tags et met la couverture ou l'affiche si vous n'en avez pas. « Remplacer » reprend les informations, le Résumé et l'image du fichier. Votre note, votre avis et vos dates ne changent jamais.",
     "importButton": "Importer ({count})",
     "done": "Terminé : {count} fiches écrites.",
     "nothingToDo": "Rien à changer : tout est déjà dans votre journal.",
     "another": "Importer un autre fichier",
     "error": {
-      "invalid_json": "Ce n'est pas un fichier JSON.",
+      "invalid_json": "Impossible de lire le fichier : ce n'est ni un ZIP ni un JSON.",
       "wrong_format": "Ce n'est pas un export du journal culturel.",
       "newer_version": "Le fichier vient d'une version plus récente de l'application. Mettez-la à jour et réessayez.",
       "empty": "Le fichier ne contient aucune fiche."
-    }
+    },
+    "imagesMissing": "Impossible de télécharger {count} images. Les fiches ont été exportées sans elles.",
+    "withCover": "avec couverture",
+    "withPoster": "avec affiche"
   },
   "images": {
     "label": "Affiche et images",
