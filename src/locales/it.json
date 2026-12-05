@@ -625,5 +625,25 @@
     "ledge": "Scaffale",
     "ledgeWood": "In legno",
     "ledgeLine": "Linea"
+  },
+  "starter": {
+    "title": "Che cosa è già stato letto o visto?",
+    "subtitle": "I titoli selezionati entrano subito nel diario: senza data, con un breve riassunto e la copertina. Date e voti si possono aggiungere dopo. L’elenco si può riaprire sempre da «Altro».",
+    "books": "Libri",
+    "films": "Film",
+    "series": "Miniserie",
+    "add": "Aggiungi ({count})",
+    "skip": "Salta",
+    "later": "Non ora",
+    "adding": "Aggiunta in corso…",
+    "done": {
+      "one": "Aggiunta {n} scheda",
+      "other": "Aggiunte {n} schede"
+    },
+    "continue": "Continua",
+    "loadError": "Impossibile caricare l’elenco. Controlla la connessione a internet.",
+    "saveError": "Impossibile salvare le schede nel repository. Riprova.",
+    "settingsRow": "Libri e film popolari",
+    "retry": "Riprova"
   }
 }

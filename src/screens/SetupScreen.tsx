@@ -16,7 +16,8 @@ import { GitHubError, ensureBooksFolder, validateAccess } from '../services/gith
 import { Settings } from '../services/storage';
 
 interface Props {
-  onComplete: (settings: Settings) => void | Promise<void>;
+  // fresh — папки books не было: репозиторий новый, можно предложить стартовый набор
+  onComplete: (settings: Settings, fresh: boolean) => void | Promise<void>;
 }
 
 function normalizeRepo(input: string): string {
@@ -62,8 +63,8 @@ export default function SetupScreen({ onComplete }: Props) {
         return;
       }
       step = 'write';
-      await ensureBooksFolder(settings);
-      await onComplete(settings);
+      const fresh = await ensureBooksFolder(settings);
+      await onComplete(settings, fresh);
     } catch (e) {
       console.log('[SetupScreen] Connection error:', e);
       setError(t(language, setupErrorKey(e, step)));

@@ -211,14 +211,16 @@ export async function validateAccess(settings: Settings): Promise<RepoInfo> {
   return request<RepoInfo>(settings, 'GET', `/repos/${settings.repo}`);
 }
 
-export async function ensureBooksFolder(settings: Settings): Promise<void> {
+// Создаёт папку books, если её нет; true — папки не было (новый или пустой репозиторий)
+export async function ensureBooksFolder(settings: Settings): Promise<boolean> {
   try {
     await listDirectory(settings, 'books');
+    return false;
   } catch (e) {
     if (e instanceof GitHubError && e.type === 'not_found') {
       await saveFile(settings, 'books/.gitkeep', '', undefined, 'Initialize books folder');
-    } else {
-      throw e;
+      return true;
     }
+    throw e;
   }
 }

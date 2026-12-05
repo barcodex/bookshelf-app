@@ -626,5 +626,25 @@
     "ledge": "Estante",
     "ledgeWood": "De madera",
     "ledgeLine": "Línea"
+  },
+  "starter": {
+    "title": "¿Cuáles de estos ya se han leído o visto?",
+    "subtitle": "Lo marcado pasa directamente al diario: sin fecha, con un breve resumen y portada. Las fechas y valoraciones se pueden añadir después. Esta lista siempre se puede volver a abrir en «Más».",
+    "books": "Libros",
+    "films": "Películas",
+    "series": "Miniseries",
+    "add": "Añadir ({count})",
+    "skip": "Omitir",
+    "later": "Ahora no",
+    "adding": "Añadiendo…",
+    "done": {
+      "one": "Se añadió {n} tarjeta",
+      "other": "Se añadieron {n} tarjetas"
+    },
+    "continue": "Continuar",
+    "loadError": "No se pudo cargar la lista. Comprueba la conexión a internet.",
+    "saveError": "No se pudieron guardar las tarjetas en el repositorio. Inténtalo de nuevo.",
+    "settingsRow": "Libros y películas populares",
+    "retry": "Reintentar"
   }
 }

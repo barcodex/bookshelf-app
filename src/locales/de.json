@@ -625,5 +625,25 @@
     "ledge": "Regalbrett",
     "ledgeWood": "Holz",
     "ledgeLine": "Linie"
+  },
+  "starter": {
+    "title": "Was davon wurde schon gelesen oder gesehen?",
+    "subtitle": "Markierte Titel kommen direkt ins Tagebuch: ohne Datum, mit kurzer Zusammenfassung und Cover. Daten und Bewertungen lassen sich später ergänzen. Die Liste ist jederzeit unter „Mehr“ wieder erreichbar.",
+    "books": "Bücher",
+    "films": "Filme",
+    "series": "Miniserien",
+    "add": "Hinzufügen ({count})",
+    "skip": "Überspringen",
+    "later": "Nicht jetzt",
+    "adding": "Wird hinzugefügt…",
+    "done": {
+      "one": "{n} Karte hinzugefügt",
+      "other": "{n} Karten hinzugefügt"
+    },
+    "continue": "Weiter",
+    "loadError": "Die Liste konnte nicht geladen werden. Bitte Internetverbindung prüfen.",
+    "saveError": "Die Karten konnten nicht im Repository gespeichert werden. Bitte erneut versuchen.",
+    "settingsRow": "Beliebte Bücher und Filme",
+    "retry": "Erneut versuchen"
   }
 }

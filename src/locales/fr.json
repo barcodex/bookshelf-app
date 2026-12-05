@@ -626,5 +626,25 @@
     "ledge": "Étagère",
     "ledgeWood": "En bois",
     "ledgeLine": "Ligne"
+  },
+  "starter": {
+    "title": "Qu’est-ce qui a déjà été lu ou vu ?",
+    "subtitle": "Les titres cochés rejoignent directement le journal : sans date, avec un court résumé et une couverture. Les dates et les notes peuvent être ajoutées plus tard. Cette liste reste accessible dans « Plus ».",
+    "books": "Livres",
+    "films": "Films",
+    "series": "Mini-séries",
+    "add": "Ajouter ({count})",
+    "skip": "Passer",
+    "later": "Plus tard",
+    "adding": "Ajout en cours…",
+    "done": {
+      "one": "{n} fiche ajoutée",
+      "other": "{n} fiches ajoutées"
+    },
+    "continue": "Continuer",
+    "loadError": "Impossible de charger la liste. Vérifiez la connexion internet.",
+    "saveError": "Impossible d’enregistrer les fiches dans le référentiel. Réessayez.",
+    "settingsRow": "Livres et films populaires",
+    "retry": "Réessayer"
   }
 }
