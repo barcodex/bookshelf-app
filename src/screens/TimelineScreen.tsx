@@ -222,6 +222,7 @@ export default function TimelineScreen() {
             </Pressable>
           );
         }}
+        ListEmptyComponent={<Text style={styles.empty}>{t(language, 'timeline.empty')}</Text>}
         ListHeaderComponent={<ShelfToolbar />}
         contentContainerStyle={styles.listContent}
       />
@@ -298,6 +299,7 @@ const MEDIA_ICON = 38;
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, backgroundColor: colors.bg },
+  empty: { textAlign: 'center', marginTop: 40, marginHorizontal: 24, color: colors.textFaint, fontSize: 15 },
   progressText: { fontSize: 14, color: colors.textFaint },
   listContent: { paddingBottom: 32 },
   yearHeader: {

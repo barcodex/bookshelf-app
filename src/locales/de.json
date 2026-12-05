@@ -53,7 +53,11 @@
     "connecting": "Verbinde...",
     "fillBoth": "Bitte füllen Sie beide Felder aus",
     "connectionError": "Verbindung konnte nicht hergestellt werden. Überprüfen Sie Repository-Adresse und Token.",
-    "error": "Verbindung fehlgeschlagen. Überprüfen Sie Ihr Token und versuchen Sie es erneut."
+    "error": "Verbindung fehlgeschlagen. Überprüfen Sie Ihr Token und versuchen Sie es erneut.",
+    "errorToken": "GitHub hat den Token nicht akzeptiert. Prüfen Sie, ob er vollständig kopiert und nicht abgelaufen ist.",
+    "errorRepo": "Repository nicht gefunden. Prüfen Sie die Adresse. Bei einem privaten Repository muss der Token Zugriff darauf gewähren.",
+    "errorWrite": "Der Token erlaubt nur Lesezugriff. Für einen Classic-Token den Bereich „repo“ aktivieren, für einen Fine-grained-Token Contents: Read and write vergeben.",
+    "errorNetwork": "GitHub ist nicht erreichbar. Prüfen Sie die Internetverbindung."
   },
   "timeline": {
     "title": "Zeitstrahl",
@@ -621,5 +625,25 @@
     "ledge": "Regalbrett",
     "ledgeWood": "Holz",
     "ledgeLine": "Linie"
+  },
+  "starter": {
+    "title": "Was davon wurde schon gelesen oder gesehen?",
+    "subtitle": "Markierte Titel kommen direkt ins Tagebuch: ohne Datum, mit kurzer Zusammenfassung und Cover. Daten und Bewertungen lassen sich später ergänzen. Die Liste ist jederzeit unter „Mehr“ wieder erreichbar.",
+    "books": "Bücher",
+    "films": "Filme",
+    "series": "Miniserien",
+    "add": "Hinzufügen ({count})",
+    "skip": "Überspringen",
+    "later": "Nicht jetzt",
+    "adding": "Wird hinzugefügt…",
+    "done": {
+      "one": "{n} Karte hinzugefügt",
+      "other": "{n} Karten hinzugefügt"
+    },
+    "continue": "Weiter",
+    "loadError": "Die Liste konnte nicht geladen werden. Bitte Internetverbindung prüfen.",
+    "saveError": "Die Karten konnten nicht im Repository gespeichert werden. Bitte erneut versuchen.",
+    "settingsRow": "Beliebte Bücher und Filme",
+    "retry": "Erneut versuchen"
   }
 }

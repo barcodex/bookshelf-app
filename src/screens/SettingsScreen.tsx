@@ -8,6 +8,9 @@ import LegalScreen from './LegalScreen';
 import LanguageSelectScreen from './LanguageSelectScreen';
 import ExportScreen from './ExportScreen';
 import ImportScreen from './ImportScreen';
+import StarterPackScreen from './StarterPackScreen';
+import { starterPackLanguage } from '../services/starterPack';
+import { useCacheContext } from '../context/CacheContext';
 import SegmentedControl from '../components/SegmentedControl';
 import { setShelfPref, useShelfPrefs } from '../hooks/useShelfPrefs';
 import { imagesSupported } from '../services/images';
@@ -18,6 +21,19 @@ export default function SettingsScreen() {
   const [showLanguage, setShowLanguage] = useState(false);
   const [exchange, setExchange] = useState<'export' | 'import' | null>(null);
   const shelf = useShelfPrefs();
+  const [showStarter, setShowStarter] = useState(false);
+  const { bumpVersion } = useCacheContext();
+
+  if (showStarter) {
+    return (
+      <StarterPackScreen
+        onDone={added => {
+          if (added > 0) bumpVersion();
+          setShowStarter(false);
+        }}
+      />
+    );
+  }
 
   if (exchange) {
     return (
@@ -71,6 +87,12 @@ export default function SettingsScreen() {
             <Text style={styles.rowText}>{t(language, 'exchange.import')}</Text>
             <Text style={styles.rowArrow}>›</Text>
           </Pressable>
+          {starterPackLanguage(language) && (
+            <Pressable style={styles.row} onPress={() => setShowStarter(true)}>
+              <Text style={styles.rowText}>{t(language, 'starter.settingsRow')}</Text>
+              <Text style={styles.rowArrow}>›</Text>
+            </Pressable>
+          )}
         </View>
 
         {imagesSupported && (

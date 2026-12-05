@@ -31,6 +31,8 @@ import AddConcertScreen from './src/screens/AddConcertScreen';
 import ConcertsSearchScreen from './src/screens/ConcertsSearchScreen';
 import { exhibitionsScreens, lecturesScreens, theatreScreens } from './src/screens/eventScreens';
 import SettingsScreen from './src/screens/SettingsScreen';
+import StarterPackScreen from './src/screens/StarterPackScreen';
+import { starterPackLanguage } from './src/services/starterPack';
 import LanguageSelectScreen from './src/screens/LanguageSelectScreen';
 import OnboardingRepositoryScreen from './src/screens/OnboardingRepositoryScreen';
 import OnboardingSetupScreen from './src/screens/OnboardingSetupScreen';
@@ -67,6 +69,8 @@ function AppContent() {
   const [onboardingStep, setOnboardingStep] = useState<'repository' | 'setup' | null>(null);
   const [isInitialized, setIsInitialized] = useState(false);
   const [section, setSection] = useState<SectionId>('books');
+  // Стартовый набор сразу после подключения пустого репозитория
+  const [showStarter, setShowStarter] = useState(false);
   const screens = sectionScreens[section] ?? sectionScreens.books;
 
   useEffect(() => {
@@ -163,9 +167,22 @@ function AppContent() {
   if (!settings) {
     return (
       <SetupScreen
-        onComplete={async (s) => {
+        onComplete={async (s, fresh) => {
           await saveSettings(s);
+          setShowStarter(fresh && starterPackLanguage(language) !== null);
           setSettings(s);
+        }}
+      />
+    );
+  }
+
+  if (showStarter) {
+    return (
+      <StarterPackScreen
+        firstRun
+        onDone={() => {
+          cache.bumpVersion();
+          setShowStarter(false);
         }}
       />
     );

@@ -53,7 +53,11 @@
     "connecting": "Connexion...",
     "fillBoth": "Veuillez remplir les deux champs",
     "connectionError": "Impossible de se connecter. Vérifiez l'adresse du référentiel et le jeton.",
-    "error": "Échec de la connexion. Vérifiez votre jeton et réessayez."
+    "error": "Échec de la connexion. Vérifiez votre jeton et réessayez.",
+    "errorToken": "GitHub n'a pas accepté le jeton. Vérifiez qu'il a été copié en entier et qu'il n'a pas expiré.",
+    "errorRepo": "Référentiel introuvable. Vérifiez l'adresse. Si le référentiel est privé, le jeton doit y donner accès.",
+    "errorWrite": "Le jeton permet seulement de lire le référentiel. Pour un jeton classic, cochez la portée repo ; pour un jeton fine-grained, accordez Contents: Read and write.",
+    "errorNetwork": "Impossible de joindre GitHub. Vérifiez la connexion internet."
   },
   "timeline": {
     "title": "Chronologie",
@@ -622,5 +626,25 @@
     "ledge": "Étagère",
     "ledgeWood": "En bois",
     "ledgeLine": "Ligne"
+  },
+  "starter": {
+    "title": "Qu’est-ce qui a déjà été lu ou vu ?",
+    "subtitle": "Les titres cochés rejoignent directement le journal : sans date, avec un court résumé et une couverture. Les dates et les notes peuvent être ajoutées plus tard. Cette liste reste accessible dans « Plus ».",
+    "books": "Livres",
+    "films": "Films",
+    "series": "Mini-séries",
+    "add": "Ajouter ({count})",
+    "skip": "Passer",
+    "later": "Plus tard",
+    "adding": "Ajout en cours…",
+    "done": {
+      "one": "{n} fiche ajoutée",
+      "other": "{n} fiches ajoutées"
+    },
+    "continue": "Continuer",
+    "loadError": "Impossible de charger la liste. Vérifiez la connexion internet.",
+    "saveError": "Impossible d’enregistrer les fiches dans le référentiel. Réessayez.",
+    "settingsRow": "Livres et films populaires",
+    "retry": "Réessayer"
   }
 }
