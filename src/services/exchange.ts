@@ -23,6 +23,7 @@ export interface ExportedCard {
   slug: string;                    // имя файла без .md
   fields: Record<string, string>;  // фронтматтер без личных полей, значения как в .md
   summary: string;                 // текст раздела «Резюме» (markdown)
+  setlist?: string;                // раздел «Сет-лист» у концертов (markdown); у остальных нет
   image?: string;                  // путь обложки или афиши внутри ZIP: images/<папка>/<slug>/<имя>
 }
 
@@ -147,12 +148,13 @@ export interface ExportEntry {
 const archiveImagePath = (folder: string, slug: string, name: string) => `images/${folder}/${slug}/${name}`;
 
 export function exportCard(section: ExchangeSection, item: AnyCard): ExportEntry {
-  const { fm, summary } = parseCard(section.collection.serialize(item));
+  const { fm, summary, setlist } = parseCard(section.collection.serialize(item));
   const fields: Record<string, string> = {};
   for (const [k, v] of Object.entries(fm)) {
     if (v && !section.personal.includes(k)) fields[k] = v;
   }
   const card: ExportedCard = { section: section.folder, slug: item.slug, fields, summary };
+  if (setlist) card.setlist = setlist;
   const name = fm[section.imageField];
   if (!name || !imagesSupported) return { card };
   card.image = archiveImagePath(section.folder, item.slug, name);
@@ -252,6 +254,7 @@ export function parseExportFile(text: string, archive: Record<string, Uint8Array
       fields,
       summary: typeof raw.summary === 'string' ? raw.summary.trim() : '',
     };
+    if (typeof raw.setlist === 'string' && raw.setlist.trim()) card.setlist = raw.setlist.trim();
     // Картинка берётся, только если она действительно лежит в архиве
     const imagePathInZip = typeof raw.image === 'string' ? raw.image : '';
     const imageName = imagePathInZip.split('/').pop() ?? '';
@@ -278,8 +281,8 @@ export interface ImportItem {
   duplicate: boolean;         // такая же карточка уже встречалась в этом файле
 }
 
-const buildRaw = (fm: Record<string, string>, summary: string, review: string) =>
-  `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${v}`).join('\n')}\n---\n\n${cardBody(summary, review)}`;
+const buildRaw = (fm: Record<string, string>, summary: string, review: string, setlist = '') =>
+  `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${v}`).join('\n')}\n---\n\n${cardBody(summary, review, setlist)}`;
 
 // Импортируемые поля без личных: даже если их кто-то дописал в файл руками, свои даты и оценку они не перетрут
 function sharedFields(section: ExchangeSection, card: ImportedCard): Record<string, string> {
@@ -347,7 +350,7 @@ export function resolveItem(item: ImportItem, resolution: Resolution): ImportWri
 
   if (!existing) {
     if (image) incoming[field] = image.name;
-    return { card: section.collection.parse(buildRaw(incoming, card.summary, ''), item.targetSlug), image };
+    return { card: section.collection.parse(buildRaw(incoming, card.summary, '', card.setlist), item.targetSlug), image };
   }
 
   const before = section.collection.serialize(existing);
@@ -362,8 +365,9 @@ export function resolveItem(item: ImportItem, resolution: Resolution): ImportWri
   const takeImage = image && image.name !== own && (resolution === 'replace' || !own);
   if (takeImage) fm[field] = image.name;
   const summary = card.summary && (resolution === 'replace' || !cur.summary) ? card.summary : cur.summary;
+  const setlist = card.setlist && (resolution === 'replace' || !cur.setlist) ? card.setlist : cur.setlist;
   // Отзыв и личные поля остаются своими в любом случае
-  const merged = section.collection.parse(buildRaw(fm, summary, cur.review), existing.slug);
+  const merged = section.collection.parse(buildRaw(fm, summary, cur.review, setlist), existing.slug);
   if (section.collection.serialize(merged) === before) return null;
   return takeImage ? { card: merged, image, removeImage: own || undefined } : { card: merged };
 }

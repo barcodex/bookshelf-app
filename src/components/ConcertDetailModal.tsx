@@ -1,8 +1,9 @@
 import { useNavigation } from '@react-navigation/native';
+import { useState } from 'react';
 import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
-import { Language, t, toIntlLocale } from '../services/i18n';
+import { Language, pluralCount, t, toIntlLocale } from '../services/i18n';
 import { ConcertFormData } from '../types/concert';
 import { isYearOnly } from '../utils/groupBooks';
 import MarkdownText from './MarkdownText';
@@ -29,6 +30,31 @@ function Row({ label, value }: { label: string; value: string }) {
     <View style={styles.row}>
       <Text style={styles.rowLabel}>{label}</Text>
       <Text style={styles.rowValue}>{value}</Text>
+    </View>
+  );
+}
+
+// Песни в сет-листе: пункты нумерованного списка (джемы и бис тоже считаются, как на setlist.fm)
+const countSongs = (setlist: string) => setlist.split('\n').filter(l => /^\s*\d+\.\s/.test(l)).length;
+
+function SetlistSection({ setlist, language }: { setlist: string; language: Language }) {
+  const [open, setOpen] = useState(false);
+  const count = countSongs(setlist);
+  return (
+    <View style={styles.section}>
+      <Pressable
+        style={styles.setlistToggle}
+        onPress={() => setOpen(o => !o)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+      >
+        <Text style={styles.sectionLabel}>{t(language, 'concert.setlist')}</Text>
+        {count > 0 && (
+          <Text style={styles.setlistCount}>{pluralCount(language, 'concert.setlistCount', count)}</Text>
+        )}
+        <Text style={styles.setlistChevron}>{open ? '▾' : '▸'}</Text>
+      </Pressable>
+      {open && <MarkdownText text={setlist} />}
     </View>
   );
 }
@@ -113,6 +139,8 @@ export default function ConcertDetailModal({ concert, onClose, onEdit }: Props) 
             </View>
           ) : null}
 
+          {concert.setlist ? <SetlistSection setlist={concert.setlist} language={language} /> : null}
+
           {concert.review ? (
             <View style={styles.section}>
               <Text style={styles.sectionLabel}>{t(language, 'concert.review')}</Text>
@@ -169,6 +197,9 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
+  setlistToggle: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', paddingVertical: 2 },
+  setlistCount: { fontSize: 13, color: '#888' },
+  setlistChevron: { fontSize: 13, color: '#555' },
   tagsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   tag: {
     backgroundColor: '#f0f0f0',

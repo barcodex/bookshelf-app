@@ -190,6 +190,12 @@
     "rating": "Note",
     "tags": "Tags",
     "summary": "Résumé",
+    "setlist": "Setlist",
+    "setlistPlaceholder": "Morceaux dans l'ordre, un par ligne ; «### Rappel» avant le rappel",
+    "setlistCount": {
+      "one": "{count} morceau",
+      "other": "{count} morceaux"
+    },
     "review": "Critique",
     "fileName": "Nom du fichier",
     "openSpotify": "Ouvrir dans Spotify",
@@ -201,7 +207,7 @@
     },
     "undated": "Sans date",
     "empty": "Aucun concert pour l'instant. Ajoutez le premier !",
-    "searchHint": "Artiste, première partie, salle, critique…",
+    "searchHint": "Artiste, première partie, salle, morceau, critique…",
     "kind": "Type",
     "kindConcert": "Concert",
     "kindStandup": "Stand-up",
