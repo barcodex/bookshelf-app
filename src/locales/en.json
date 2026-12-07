@@ -150,6 +150,12 @@
     "rating": "Rating",
     "tags": "Tags",
     "summary": "Summary",
+    "setlist": "Setlist",
+    "setlistPlaceholder": "Songs in order, one per line; «### Encore» before the encore",
+    "setlistCount": {
+      "one": "{count} song",
+      "other": "{count} songs"
+    },
     "review": "Review",
     "fileName": "File name",
     "openSpotify": "Open on Spotify",
@@ -161,7 +167,7 @@
     },
     "undated": "Undated",
     "empty": "No concerts yet. Add the first one!",
-    "searchHint": "Artist, support, venue, review text…",
+    "searchHint": "Artist, support, venue, song, review text…",
     "kind": "Type",
     "kindConcert": "Concert",
     "kindStandup": "Stand-up",

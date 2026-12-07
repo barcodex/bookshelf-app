@@ -28,11 +28,11 @@ export function serializeConcert(data: ConcertFormData): string {
     '---',
   ].filter(Boolean).join('\n');
 
-  return `${fm}\n\n${cardBody(data.summary, data.review)}`;
+  return `${fm}\n\n${cardBody(data.summary, data.review, data.setlist)}`;
 }
 
 export function parseConcert(raw: string, slug: string): ConcertFormData {
-  const { fm, summary, review } = parseCard(raw);
+  const { fm, summary, review, setlist } = parseCard(raw);
   return {
     slug,
     kind: fm.kind === 'standup' ? 'standup' : 'concert',
@@ -45,6 +45,7 @@ export function parseConcert(raw: string, slug: string): ConcertFormData {
     date_attended: fm.date_attended ?? '',
     poster: fm.poster ?? '',
     summary,
+    setlist,
     review,
   };
 }

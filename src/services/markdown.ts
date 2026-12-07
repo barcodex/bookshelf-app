@@ -54,15 +54,17 @@ export function serialize(data: BookFormData): string {
   return `${fm}\n\n${cardBody(data.summary, data.review)}`;
 }
 
-// Тело карточки любого раздела: ровно два раздела, «Резюме» и «Отзыв»
-export function cardBody(summary: string, review: string): string {
-  return `## Резюме\n\n${summary}\n\n## Отзыв\n\n${review}\n`;
+// Тело карточки любого раздела: «Резюме» и «Отзыв»; у концертов между ними может быть «Сет-лист»
+export function cardBody(summary: string, review: string, setlist = ''): string {
+  const set = setlist.trim() ? `## Сет-лист\n\n${setlist.trim()}\n\n` : '';
+  return `## Резюме\n\n${summary}\n\n${set}## Отзыв\n\n${review}\n`;
 }
 
 export interface ParsedCard {
   fm: Record<string, string>;
   summary: string;
   review: string;
+  setlist: string;   // раздел «Сет-лист» (концерты), внутри может быть «### Бис»
 }
 
 export function parseCard(raw: string): ParsedCard {
@@ -80,11 +82,13 @@ export function parseCard(raw: string): ParsedCard {
   const body = parts.slice(2).join('---');
   const summaryMatch = body.match(/##[ \t]+Резюме[ \t]*\n([\s\S]*?)(?=\n##(?!#)|$)/);
   const reviewMatch = body.match(/##[ \t]+Отзыв[ \t]*\n([\s\S]*?)(?=\n##(?!#)|$)/);
+  const setlistMatch = body.match(/##[ \t]+Сет-лист[ \t]*\n([\s\S]*?)(?=\n##(?!#)|$)/);
 
   return {
     fm,
     summary: summaryMatch ? summaryMatch[1].trim() : '',
     review: reviewMatch ? reviewMatch[1].trim() : '',
+    setlist: setlistMatch ? setlistMatch[1].trim() : '',
   };
 }
 

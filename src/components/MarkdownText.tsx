@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../utils/theme';
 
 interface Props {
@@ -8,11 +8,14 @@ interface Props {
 
 type Block =
   | { type: 'heading'; level: 2 | 3; content: string }
-  | { type: 'list'; items: string[] }
+  | { type: 'list'; items: ListItem[] }
   | { type: 'paragraph'; content: string }
   | { type: 'table'; header: string[]; align: Align[]; rows: string[][] };
 
 type Align = 'left' | 'center' | 'right';
+
+// marker: «•» у маркированного списка, «12.» у нумерованного (номер из текста, как в сет-листе)
+type ListItem = { marker: string; content: string };
 
 const TABLE_SEPARATOR = /^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?$/;
 
@@ -49,7 +52,7 @@ function parseAlign(cell: string): Align {
 function parseBlocks(text: string): Block[] {
   const blocks: Block[] = [];
   let paragraphLines: string[] = [];
-  let listItems: string[] = [];
+  let listItems: ListItem[] = [];
 
   const flushParagraph = () => {
     if (paragraphLines.length) {
@@ -75,7 +78,7 @@ function parseBlocks(text: string): Block[] {
 
     const heading3 = line.match(/^###\s+(.+)/);
     const heading2 = !heading3 && line.match(/^##\s+(.+)/);
-    const listItem = line.match(/^(?:[-*]|\d+\.)\s+(.+)/);
+    const listItem = line.match(/^([-*]|\d+\.)\s+(.+)/);
 
     const next = lines[index + 1]?.trim() ?? '';
     if (line.includes('|') && TABLE_SEPARATOR.test(next) && next.includes('-')) {
@@ -107,7 +110,7 @@ function parseBlocks(text: string): Block[] {
       blocks.push({ type: 'heading', level: 2, content: heading2[1] });
     } else if (listItem) {
       flushParagraph();
-      listItems.push(listItem[1]);
+      listItems.push({ marker: /\d/.test(listItem[1]) ? listItem[1] : '•', content: listItem[2] });
     } else {
       flushList();
       paragraphLines.push(line);
@@ -119,9 +122,24 @@ function parseBlocks(text: string): Block[] {
   return blocks;
 }
 
+const LINK = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/;
+
 function renderInline(line: string, keyPrefix: string) {
-  const parts = line.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+  const parts = line.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g).filter(Boolean);
   return parts.map((part, i) => {
+    const link = part.match(LINK);
+    if (link) {
+      return (
+        <Text
+          key={`${keyPrefix}-${i}`}
+          style={styles.link}
+          accessibilityRole="link"
+          onPress={() => Linking.openURL(link[2])}
+        >
+          {link[1]}
+        </Text>
+      );
+    }
     const bold = part.startsWith('**') && part.endsWith('**');
     return (
       <Text key={`${keyPrefix}-${i}`} style={bold ? styles.bold : undefined}>
@@ -230,8 +248,8 @@ export default function MarkdownText({ text }: Props) {
             <View key={i} style={styles.list}>
               {block.items.map((item, j) => (
                 <View key={j} style={styles.listItem}>
-                  <Text style={styles.bullet}>•</Text>
-                  <Text style={styles.paragraph}>{renderInline(item, `li-${i}-${j}`)}</Text>
+                  <Text style={[styles.bullet, item.marker !== '•' && styles.number]}>{item.marker}</Text>
+                  <Text style={[styles.paragraph, styles.listText]}>{renderInline(item.content, `li-${i}-${j}`)}</Text>
                 </View>
               ))}
             </View>
@@ -258,6 +276,9 @@ const styles = StyleSheet.create({
   heading2: { fontSize: 18, fontWeight: '700', color: '#111', marginTop: 4 },
   heading3: { fontSize: 16, fontWeight: '700', color: '#111', marginTop: 4 },
   bold: { fontWeight: '700' },
+  link: { color: colors.accent, textDecorationLine: 'underline' },
+  number: { minWidth: 24, textAlign: 'right', color: colors.textMuted, fontVariant: ['tabular-nums'] },
+  listText: { flex: 1 },
   list: { gap: 4 },
   listItem: { flexDirection: 'row', gap: 8 },
   bullet: { fontSize: 15, color: '#222', lineHeight: 22 },
