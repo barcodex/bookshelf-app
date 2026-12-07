@@ -12,11 +12,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
 import { t } from '../services/i18n';
-import { ensureBooksFolder, validateAccess } from '../services/github';
+import { GitHubError, ensureBooksFolder, validateAccess } from '../services/github';
 import { Settings } from '../services/storage';
 
 interface Props {
-  onComplete: (settings: Settings) => void | Promise<void>;
+  // fresh — папки books не было: репозиторий новый, можно предложить стартовый набор
+  onComplete: (settings: Settings, fresh: boolean) => void | Promise<void>;
 }
 
 function normalizeRepo(input: string): string {
@@ -24,6 +25,15 @@ function normalizeRepo(input: string): string {
   if (match) return match[1].replace(/\.git$/, '');
   if (/^[^/\s]+\/[^/\s]+$/.test(input)) return input;
   return input.trim();
+}
+
+function setupErrorKey(e: unknown, step: 'read' | 'write'): string {
+  if (!(e instanceof GitHubError)) return 'setup.connectionError';
+  if (e.type === 'network') return 'setup.errorNetwork';
+  if (step === 'write' && (e.type === 'auth' || e.type === 'not_found')) return 'setup.errorWrite';
+  if (e.status === 401) return 'setup.errorToken';
+  if (e.type === 'not_found') return 'setup.errorRepo';
+  return 'setup.connectionError';
 }
 
 export default function SetupScreen({ onComplete }: Props) {
@@ -41,14 +51,23 @@ export default function SetupScreen({ onComplete }: Props) {
       return;
     }
     setLoading(true);
+    // Какая ошибка показывается, зависит от шага: при чтении репозитория 401/404 — это
+    // токен или адрес, а отказ при первой записи значит, что у токена нет прав на запись
+    let step: 'read' | 'write' = 'read';
     try {
-      const settings: Settings = { repo: normalized, token: token.trim() };
-      await validateAccess(settings);
-      await ensureBooksFolder(settings);
-      await onComplete(settings);
+      const base: Settings = { repo: normalized, token: token.trim() };
+      const info = await validateAccess(base);
+      const settings: Settings = { ...base, branch: info.default_branch || 'main' };
+      if (info.permissions?.push === false) {
+        setError(t(language, 'setup.errorWrite'));
+        return;
+      }
+      step = 'write';
+      const fresh = await ensureBooksFolder(settings);
+      await onComplete(settings, fresh);
     } catch (e) {
       console.log('[SetupScreen] Connection error:', e);
-      setError(t(language, 'setup.connectionError'));
+      setError(t(language, setupErrorKey(e, step)));
     } finally {
       setLoading(false);
     }

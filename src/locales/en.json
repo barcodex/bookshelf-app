@@ -53,7 +53,11 @@
     "connecting": "Connecting...",
     "fillBoth": "Please fill in both fields",
     "connectionError": "Could not connect. Check repository address and token.",
-    "error": "Connection failed. Check your token and try again."
+    "error": "Connection failed. Check your token and try again.",
+    "errorToken": "GitHub did not accept the token. Check that it was copied in full and has not expired.",
+    "errorRepo": "Repository not found. Check the address. If the repository is private, the token must give access to it.",
+    "errorWrite": "The token can only read the repository. For a classic token, tick the repo scope; for a fine-grained token, grant Contents: Read and write.",
+    "errorNetwork": "Cannot reach GitHub. Check the internet connection."
   },
   "book": {
     "title": "Title",
@@ -626,5 +630,25 @@
     "ledge": "Shelf",
     "ledgeWood": "Wooden",
     "ledgeLine": "Line"
+  },
+  "starter": {
+    "title": "Which of these have you already read or watched?",
+    "subtitle": "Ticked titles go straight into the diary: undated, with a short summary and a cover. Dates and ratings can be added later. This list can always be reopened under “More”.",
+    "books": "Books",
+    "films": "Films",
+    "series": "Miniseries",
+    "add": "Add ({count})",
+    "skip": "Skip",
+    "later": "Not now",
+    "adding": "Adding…",
+    "done": {
+      "one": "Added {n} card",
+      "other": "Added {n} cards"
+    },
+    "continue": "Continue",
+    "loadError": "Could not load the list. Check the internet connection.",
+    "saveError": "Could not save the cards to the repository. Please try again.",
+    "settingsRow": "Popular books and films",
+    "retry": "Try again"
   }
 }
