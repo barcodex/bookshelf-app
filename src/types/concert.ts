@@ -12,6 +12,7 @@ export interface ConcertFormData {
   date_attended: string;  // ISO YYYY-MM-DD, YYYY или ''
   poster: string;         // имя файла афиши в concerts/images/<slug>/ или ''
   summary: string;
+  setlist: string;        // раздел «## Сет-лист» (markdown: нумерованный список, «### Бис», ссылка на источник) или ''
   review: string;
 }
 
@@ -27,5 +28,6 @@ export const emptyConcert: ConcertFormData = {
   date_attended: '',
   poster: '',
   summary: '',
+  setlist: '',
   review: '',
 };

@@ -193,6 +193,12 @@
     "rating": "Valutazione",
     "tags": "Tag",
     "summary": "Riassunto",
+    "setlist": "Scaletta",
+    "setlistPlaceholder": "Brani in ordine, uno per riga; «### Bis» prima del bis",
+    "setlistCount": {
+      "one": "{count} brano",
+      "other": "{count} brani"
+    },
     "review": "Recensione",
     "fileName": "Nome file",
     "openSpotify": "Apri su Spotify",
@@ -204,7 +210,7 @@
     },
     "undated": "Senza data",
     "empty": "Ancora nessun concerto. Aggiungi il primo!",
-    "searchHint": "Artista, gruppo spalla, location, recensione…",
+    "searchHint": "Artista, gruppo spalla, location, brano, recensione…",
     "kind": "Tipo",
     "kindConcert": "Concerto",
     "kindStandup": "Stand-up",

@@ -139,6 +139,20 @@ export default function ConcertForm({ value, onChange, showSlug = false }: Props
         />
       </Field>
 
+      {(value.kind !== 'standup' || !!value.setlist) && (
+        <Field label={t(language, 'concert.setlist')}>
+          <TextInput
+            style={[styles.input, styles.multiline]}
+            value={value.setlist}
+            onChangeText={set('setlist')}
+            placeholder={t(language, 'concert.setlistPlaceholder')}
+            multiline
+            textAlignVertical="top"
+            placeholderTextColor="#aaa"
+          />
+        </Field>
+      )}
+
       <Field label={t(language, 'concert.review')}>
         <TextInput
           style={[styles.input, styles.multiline]}

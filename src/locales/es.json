@@ -194,6 +194,12 @@
     "rating": "Valoración",
     "tags": "Etiquetas",
     "summary": "Resumen",
+    "setlist": "Setlist",
+    "setlistPlaceholder": "Canciones en orden, una por línea; «### Bis» antes del bis",
+    "setlistCount": {
+      "one": "{count} canción",
+      "other": "{count} canciones"
+    },
     "review": "Reseña",
     "fileName": "Nombre de archivo",
     "openSpotify": "Abrir en Spotify",
@@ -205,7 +211,7 @@
     },
     "undated": "Sin fecha",
     "empty": "Aún no hay conciertos. ¡Añade el primero!",
-    "searchHint": "Artista, teloneros, recinto, reseña…",
+    "searchHint": "Artista, teloneros, recinto, canción, reseña…",
     "kind": "Tipo",
     "kindConcert": "Concierto",
     "kindStandup": "Stand-up",

@@ -203,6 +203,14 @@
     "rating": "Рейтинг",
     "tags": "Теги",
     "summary": "Резюме",
+    "setlist": "Сет-лист",
+    "setlistPlaceholder": "Песни по порядку, по одной в строке; «### Бис» перед бисом",
+    "setlistCount": {
+      "one": "{count} песня",
+      "few": "{count} песни",
+      "many": "{count} песен",
+      "other": "{count} песни"
+    },
     "review": "Отзыв",
     "fileName": "Имя файла",
     "openSpotify": "Открыть в Spotify",
@@ -211,7 +219,7 @@
     "count": "Концертов: {count}",
     "undated": "Без даты",
     "empty": "Концертов ещё нет. Добавьте первый!",
-    "searchHint": "Артист, разогрев, площадка, текст отзыва…",
+    "searchHint": "Артист, разогрев, площадка, песня, текст отзыва…",
     "kind": "Тип",
     "kindConcert": "Концерт",
     "kindStandup": "Стендап",

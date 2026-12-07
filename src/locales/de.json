@@ -193,6 +193,12 @@
     "rating": "Bewertung",
     "tags": "Tags",
     "summary": "Zusammenfassung",
+    "setlist": "Setlist",
+    "setlistPlaceholder": "Songs der Reihe nach, einer pro Zeile; «### Zugabe» vor der Zugabe",
+    "setlistCount": {
+      "one": "{count} Song",
+      "other": "{count} Songs"
+    },
     "review": "Rezension",
     "fileName": "Dateiname",
     "openSpotify": "Bei Spotify öffnen",
@@ -204,7 +210,7 @@
     },
     "undated": "Ohne Datum",
     "empty": "Noch keine Konzerte. Füge das erste hinzu!",
-    "searchHint": "Künstler, Vorband, Location, Rezension…",
+    "searchHint": "Künstler, Vorband, Location, Song, Rezension…",
     "kind": "Art",
     "kindConcert": "Konzert",
     "kindStandup": "Stand-up",

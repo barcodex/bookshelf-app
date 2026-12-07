@@ -54,7 +54,7 @@ export default function ConcertsSearchScreen() {
       const terms = q.split(/\s+/);
       result = result.filter(c => {
         const haystack = [
-          c.artist, c.kind === 'standup' ? t(language, 'concert.kindStandup') : '', ...c.support, c.venue, c.date_attended, c.summary, c.review, ...c.tags,
+          c.artist, c.kind === 'standup' ? t(language, 'concert.kindStandup') : '', ...c.support, c.venue, c.date_attended, c.summary, c.setlist ?? '', c.review, ...c.tags,
         ].join(' ').toLowerCase();
         return terms.every(w => haystack.includes(w));
       });
