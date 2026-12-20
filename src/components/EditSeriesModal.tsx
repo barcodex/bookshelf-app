@@ -35,7 +35,7 @@ export default function EditSeriesModal({ item, onClose, onSaved }: Props) {
   const handleSave = async () => {
     const settings = await getSettings();
     if (!settings) return;
-    const invalid = validateSeries(data);
+    const invalid = validateSeries(data, !!item.date_finished);
     if (invalid) {
       setError(t(language, invalid));
       return;

@@ -23,7 +23,7 @@ export function serializeSeries(data: SeriesFormData): string {
     data.rating         ? `rating: ${data.rating}`          : null,
     data.abandoned      ? 'abandoned: true'                 : null,
     data.date_started   ? `date_started: ${data.date_started}` : null,
-    `date_finished: ${data.date_finished}`,
+    data.date_finished  ? `date_finished: ${data.date_finished}` : null,
     data.where_watched.trim() ? `where_watched: ${data.where_watched.trim()}` : null,
     data.poster ? `poster: ${data.poster}` : null,
     '---',
