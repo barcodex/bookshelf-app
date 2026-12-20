@@ -48,9 +48,10 @@ export function seriesSubtitle(item: SeriesFormData, language: Language): string
   return [seasonLabel(item, language), who].filter(Boolean).join(' · ');
 }
 
-// Ключ перевода ошибки или null: обязательны название, сезон и дата, когда досмотрели
-export function validateSeries(item: SeriesFormData): string | null {
+// Ключ перевода ошибки или null: обязательны название, сезон и дата, когда досмотрели.
+// requireDate = false для старых сезонов «Без даты»: их можно править, не придумывая дату.
+export function validateSeries(item: SeriesFormData, requireDate = true): string | null {
   if (!item.title.trim() || !item.season.trim()) return 'series.validationError';
-  if (!item.date_finished) return 'series.validationDate';
+  if (requireDate && !item.date_finished) return 'series.validationDate';
   return null;
 }
