@@ -42,10 +42,10 @@ export default function EditConcertModal({ concert, onClose, onSaved }: Props) {
     setError('');
     try {
       const updated = { ...data, spotify: normalizeSpotify(data.spotify) };
-      await saveCardWithFiles(concertsCollection, settings, updated,
-        await imageCommitFiles(concertsCollection.folder, updated, concert));
+      const saved = await saveCardWithFiles(concertsCollection, settings, updated,
+        await imageCommitFiles(concertsCollection.folder, updated, concert), concert);
       await commitPending(concertsCollection.folder, updated);
-      onSaved(updated);
+      onSaved(saved.item);
     } catch (e) {
       setError(e instanceof Error ? e.message : t(language, 'common.error'));
     } finally {

@@ -42,10 +42,10 @@ export default function EditMovieModal({ movie, onClose, onSaved }: Props) {
     setError('');
     try {
       const updated = { ...data, imdb: normalizeImdb(data.imdb) };
-      await saveCardWithFiles(moviesCollection, settings, updated,
-        await imageCommitFiles(moviesCollection.folder, updated, movie));
+      const saved = await saveCardWithFiles(moviesCollection, settings, updated,
+        await imageCommitFiles(moviesCollection.folder, updated, movie), movie);
       await commitPending(moviesCollection.folder, updated);
-      onSaved(updated);
+      onSaved(saved.item);
     } catch (e) {
       setError(e instanceof Error ? e.message : t(language, 'common.error'));
     } finally {
