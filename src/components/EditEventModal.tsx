@@ -43,10 +43,10 @@ export default function EditEventModal({ section, item, onClose, onSaved }: Prop
     setError('');
     try {
       const updated = { ...data, link: normalizeLink(data.link) };
-      await saveCardWithFiles(section.collection, settings, updated,
-        await imageCommitFiles(section.collection.folder, updated, item));
+      const saved = await saveCardWithFiles(section.collection, settings, updated,
+        await imageCommitFiles(section.collection.folder, updated, item), item);
       await commitPending(section.collection.folder, updated);
-      onSaved(updated);
+      onSaved(saved.item);
     } catch (e) {
       setError(e instanceof Error ? e.message : t(language, 'common.error'));
     } finally {

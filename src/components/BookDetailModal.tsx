@@ -54,9 +54,9 @@ export default function BookDetailModal({ book, onClose, onEdit, onBookUpdated }
     setBusy(true);
     setError('');
     try {
-      await saveBook(settings, updated);
+      const saved = await saveBook(settings, updated, book);
       setAbandonOpen(false);
-      onBookUpdated(updated);
+      onBookUpdated(saved);
     } catch (e) {
       setError(e instanceof Error ? e.message : t(language, 'common.error'));
     } finally {

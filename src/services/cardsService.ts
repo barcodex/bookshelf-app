@@ -147,12 +147,47 @@ async function advanceCache<T extends { slug: string }>(
   }
 }
 
-// Создаёт или перезаписывает карточку и обновляет кэш; возвращает SHA коммита
+// Сохранённая карточка: SHA коммита и то, что записано в файл
+export interface SavedCard<T> {
+  sha: string;
+  item: T;
+}
+
+const sameValue = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+// Правка из формы поверх файла, который сейчас лежит на GitHub. base — карточка, с которой
+// форму открыли (из кэша приложения). Поле, которое в форме не меняли, берётся из файла, а не
+// из base: кэш может отставать (карточку дописали в другом месте, пока форма была открыта,
+// или кэш собран раньше, чем в карточке появилось поле), и запись из него стёрла бы поле в файле.
+// Так 25.12 при сохранении отзыва пропала строка cover: обложку стёрло пустое значение из формы.
+export function mergeEdits<T extends { slug: string }>(
+  collection: Collection<T>,
+  item: T,
+  base: T | undefined,
+  original: string | undefined,
+): T {
+  if (!base || original === undefined) return item;
+  let fresh: T;
+  try {
+    fresh = collection.parse(original, item.slug);
+  } catch {
+    return item;
+  }
+  const merged = { ...fresh } as T;
+  for (const key of Object.keys(item) as (keyof T)[]) {
+    if (!sameValue(item[key], base[key]) || !(key in (fresh as object))) merged[key] = item[key];
+  }
+  merged.slug = item.slug;
+  return merged;
+}
+
+// Создаёт или перезаписывает карточку и обновляет кэш. base — карточка до правки (см. mergeEdits)
 export async function saveCard<T extends { slug: string }>(
   collection: Collection<T>,
   settings: Settings,
   item: T,
-): Promise<string> {
+  base?: T,
+): Promise<SavedCard<T>> {
   const path = cardPath(collection, item.slug);
   let existing: { content: string; sha: string } | undefined;
   try {
@@ -160,11 +195,12 @@ export async function saveCard<T extends { slug: string }>(
   } catch (e) {
     if (!(e instanceof GitHubError && e.type === 'not_found')) throw e;
   }
-  const commitSha = await saveFile(settings, path, cardContent(collection, item, existing?.content), existing?.sha);
+  const saved = mergeEdits(collection, item, base, existing?.content);
+  const commitSha = await saveFile(settings, path, cardContent(collection, saved, existing?.content), existing?.sha);
   // Кэш, который ещё ни разу не загружался, не трогаем — иначе в нём окажется одна эта карточка
   const cachedSha = await collection.cache.getCommitSha();
-  if (cachedSha !== null) await advanceCache(collection, settings, cachedSha, commitSha, [item]);
-  return commitSha;
+  if (cachedSha !== null) await advanceCache(collection, settings, cachedSha, commitSha, [saved]);
+  return { sha: commitSha, item: saved };
 }
 
 // Как saveCard, но вместе с карточкой одним коммитом пишет и удаляет другие файлы (картинки)
@@ -173,8 +209,9 @@ export async function saveCardWithFiles<T extends { slug: string }>(
   settings: Settings,
   item: T,
   extra: CommitFile[],
-): Promise<string> {
-  if (extra.length === 0) return saveCard(collection, settings, item);
+  base?: T,
+): Promise<SavedCard<T>> {
+  if (extra.length === 0) return saveCard(collection, settings, item, base);
   const path = cardPath(collection, item.slug);
   for (let attempt = 0; ; attempt++) {
     const headSha = await getLatestCommitSha(settings);
@@ -184,16 +221,17 @@ export async function saveCardWithFiles<T extends { slug: string }>(
     } catch (e) {
       if (!(e instanceof GitHubError && e.type === 'not_found')) throw e;
     }
+    const saved = mergeEdits(collection, item, base, original);
     try {
       const cachedSha = await collection.cache.getCommitSha();
       const commitSha = await commitFiles(
         settings,
         headSha,
-        [{ path, content: cardContent(collection, item, original) }, ...extra],
+        [{ path, content: cardContent(collection, saved, original) }, ...extra],
         `${original === undefined ? 'Add' : 'Update'} ${path}`,
       );
-      if (cachedSha !== null) await advanceCache(collection, settings, cachedSha, commitSha, [item]);
-      return commitSha;
+      if (cachedSha !== null) await advanceCache(collection, settings, cachedSha, commitSha, [saved]);
+      return { sha: commitSha, item: saved };
     } catch (e) {
       if (attempt < 2 && e instanceof GitHubError && e.status === 422) continue;
       throw e;

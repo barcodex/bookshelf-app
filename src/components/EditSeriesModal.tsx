@@ -44,10 +44,10 @@ export default function EditSeriesModal({ item, onClose, onSaved }: Props) {
     setError('');
     try {
       const updated = { ...data, imdb: normalizeImdb(data.imdb) };
-      await saveCardWithFiles(seriesCollection, settings, updated,
-        await imageCommitFiles(seriesCollection.folder, updated, item));
+      const saved = await saveCardWithFiles(seriesCollection, settings, updated,
+        await imageCommitFiles(seriesCollection.folder, updated, item), item);
       await commitPending(seriesCollection.folder, updated);
-      onSaved(updated);
+      onSaved(saved.item);
     } catch (e) {
       setError(e instanceof Error ? e.message : t(language, 'common.error'));
     } finally {

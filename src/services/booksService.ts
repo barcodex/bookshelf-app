@@ -22,7 +22,8 @@ export function applyIncrementalUpdate(settings: Settings, oldSha: string, newSh
   return applyUpdate(booksCollection, settings, oldSha, newSha);
 }
 
-// Сохраняет существующую карточку и обновляет кэш; возвращает SHA коммита
-export function saveBook(settings: Settings, book: BookFormData): Promise<string> {
-  return saveCard(booksCollection, settings, book);
+// Сохраняет существующую карточку и обновляет кэш. base — карточка до правки: поля, которые
+// не меняли, берутся из файла на GitHub. Возвращает то, что записано
+export async function saveBook(settings: Settings, book: BookFormData, base?: BookFormData): Promise<BookFormData> {
+  return (await saveCard(booksCollection, settings, book, base)).item;
 }

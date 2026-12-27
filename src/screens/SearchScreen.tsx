@@ -19,7 +19,7 @@ import EditBookModal from '../components/EditBookModal';
 import MediaIcon from '../components/MediaIcon';
 import StarRating from '../components/StarRating';
 import { useCacheContext } from '../context/CacheContext';
-import { getCachedBooks, getCachedCommitSha, upsertCachedBook, updateCachedCommitSha } from '../services/booksCache';
+import { getCachedBooks, getCachedCommitSha } from '../services/booksCache';
 import { GitHubError, getLatestCommitSha } from '../services/github';
 import { LoadProgress, loadAllBooks, applyIncrementalUpdate } from '../services/booksService';
 import { getSettings } from '../services/storage';
@@ -406,11 +406,9 @@ export default function SearchScreen() {
         <EditBookModal
           book={editing}
           onClose={() => setEditing(null)}
-          onSaved={(updated, sha) => {
+          onSaved={updated => {
             setEditing(null);
             setAllBooks(prev => prev.map(b => b.slug === updated.slug ? updated : b));
-            upsertCachedBook(updated);
-            updateCachedCommitSha(sha);
           }}
         />
       )}

@@ -20,7 +20,7 @@ import { BookFormData } from '../types/book';
 interface Props {
   book: BookFormData;
   onClose: () => void;
-  onSaved: (updated: BookFormData, commitSha: string) => void;
+  onSaved: (updated: BookFormData) => void;
 }
 
 export default function EditBookModal({ book, onClose, onSaved }: Props) {
@@ -40,11 +40,12 @@ export default function EditBookModal({ book, onClose, onSaved }: Props) {
     setSaving(true);
     setError('');
     try {
-      // saveCardWithFiles сохраняет и поля frontmatter, которых форма не знает
-      const commitSha = await saveCardWithFiles(booksCollection, settings, data,
-        await imageCommitFiles(booksCollection.folder, data, book));
+      // saveCardWithFiles сохраняет и поля frontmatter, которых форма не знает, а поля,
+      // которые в форме не меняли, берёт из файла на GitHub (кэш мог отстать)
+      const saved = await saveCardWithFiles(booksCollection, settings, data,
+        await imageCommitFiles(booksCollection.folder, data, book), book);
       await commitPending(booksCollection.folder, data);
-      onSaved(data, commitSha);
+      onSaved(saved.item);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Ошибка сохранения');
     } finally {
