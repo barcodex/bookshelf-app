@@ -541,7 +541,7 @@
     "top": {
       "kicker": "Il meglio dell'anno",
       "textSweep": "{creator}, {rating}. I primi tre posti allo stesso autore.",
-      "bottom": "In fondo alla scala: {title}, {rating}"
+      "bottom": "Il meno apprezzato: {title}, {rating}"
     },
     "creator": {
       "kicker": "Più spesso",

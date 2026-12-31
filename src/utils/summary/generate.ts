@@ -87,6 +87,13 @@ const surname = (name: string) => name.split(',')[0].trim().split(/\s+/).pop() ?
 
 const ORDER: SectionId[] = sections.map(s => s.id);
 
+// Картинки записей (обложки, постеры, афиши) для слайдов, где без них пусто; самые свежие первыми
+const imagesOf = (list: Entry[], max = 8): ImageRef[] | undefined => {
+  const refs = list.slice().sort((a, b) => b.date.localeCompare(a.date))
+    .map(e => e.image).filter((i): i is ImageRef => !!i).slice(0, max);
+  return refs.length ? refs : undefined;
+};
+
 export function generateYearSummary(all: Entry[], year: number, lang: Language, today: string): Summary {
   const inYear = (y: number) => all.filter(e => e.date.startsWith(String(y)));
   const cur = inYear(year);
@@ -193,6 +200,7 @@ export function generateYearSummary(all: Entry[], year: number, lang: Language, 
       push({
         id: `${s}.creator`, type: 'bars', section: s, kicker: tx(lang, s === 'series' ? 'creator.kickerSeries' : 'creator.kicker'),
         title: `${who}: ${counted(lang, unit, n)}`, rows, text,
+        images: imagesOf(list.filter(e => e.creator === who)),
       }, PRIORITY.creator * weight * (n >= 3 ? 1 : 0.8));
     }
 
@@ -203,6 +211,7 @@ export function generateYearSummary(all: Entry[], year: number, lang: Language, 
         push({
           id: `${s}.where`, type: 'bars', section: s, kicker: tx(lang, 'where.kicker'),
           title: `${places[0][0]}: ${places[0][1]}`,
+          images: imagesOf(list.filter(e => e.place === places[0][0])),
           rows: places.slice(0, 5).map(([label, value]) => ({ label, value })),
         }, PRIORITY.where * weight);
       }
@@ -263,6 +272,7 @@ export function generateYearSummary(all: Entry[], year: number, lang: Language, 
       id: 'cross.venue', type: 'chips', section: mainSection, kicker: tx(lang, 'venue.kicker'),
       title: `${venue.split(',')[0]}: ${counted(lang, 'times', n)}`,
       chips: there.map(e => e.title),
+      images: imagesOf(there),
     }, PRIORITY.venue);
   }
 
@@ -281,6 +291,7 @@ export function generateYearSummary(all: Entry[], year: number, lang: Language, 
       id: 'cross.others', type: 'chips', section: minor[0], kicker: tx(lang, major.length ? 'others.kicker' : 'others.kickerOnly'),
       title: capitalize(joinList(lang, minor.map(s => unitCount(s, by(cur, s).length)))),
       chips: others.map(e => e.title).slice(0, 16),
+      images: imagesOf(others),
     }, PRIORITY.others);
   }
 

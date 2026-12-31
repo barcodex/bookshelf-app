@@ -542,7 +542,7 @@
     "top": {
       "kicker": "Lo mejor del año",
       "textSweep": "{creator}, {rating}. Los tres primeros puestos, del mismo autor.",
-      "bottom": "Al final de la escalera: {title}, {rating}"
+      "bottom": "Lo que menos gustó: {title}, {rating}"
     },
     "creator": {
       "kicker": "Con más frecuencia",

@@ -540,7 +540,7 @@
     "top": {
       "kicker": "Best of the year",
       "textSweep": "{creator}, {rating}. One author takes the top three.",
-      "bottom": "Bottom of the ladder: {title}, {rating}"
+      "bottom": "Liked least: {title}, {rating}"
     },
     "creator": {
       "kicker": "Most often",

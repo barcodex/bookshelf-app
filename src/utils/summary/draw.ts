@@ -264,7 +264,7 @@ function barRows(p: Painter, rows: NonNullable<Slide['rows']>, top: number, bott
   p.d += rows.length * 0.5 + 1;
 }
 
-function chips(p: Painter, list: string[], top: number, bottom: number) {
+function chips(p: Painter, list: string[], top: number, bottom: number): number {
   const { ctx } = p;
   let size = 40;
   let layout: { x: number; y: number; w: number; s: string }[] = [];
@@ -297,14 +297,15 @@ function chips(p: Painter, list: string[], top: number, bottom: number) {
     }, p.d + i * 0.15);
   });
   p.d += layout.length * 0.15 + 1;
+  return layout.length ? layout[layout.length - 1].y + h : top;
 }
 
-function covers(p: Painter, refs: NonNullable<Slide['images']>, top: number, bottom: number) {
+function covers(p: Painter, refs: NonNullable<Slide['images']>, top: number, bottom: number, align: 'top' | 'bottom' = 'bottom') {
   const { ctx } = p;
   const avail = refs.map(r => p.images.get(imageKey(r))).filter(Boolean) as NonNullable<ReturnType<ImageMap['get']>>[];
   const shown = avail.length ? avail : [];
   const n = shown.length;
-  if (n === 0) return;
+  if (n === 0 || bottom - top < 160) return;
   const cols = n <= 4 ? n : n <= 8 ? 4 : 4;
   const rows = Math.ceil(Math.min(n, 12) / cols);
   const gap = 18;
@@ -314,8 +315,8 @@ function covers(p: Painter, refs: NonNullable<Slide['images']>, top: number, bot
     ch = (bottom - top - (rows - 1) * gap) / rows;
     cw = ch / 1.5;
   }
-  const x0 = PAD;
-  const y0 = bottom - (rows * ch + (rows - 1) * gap);
+  const x0 = (W - (cols * cw + (cols - 1) * gap)) / 2;
+  const y0 = align === 'top' ? top : bottom - (rows * ch + (rows - 1) * gap);
   shown.slice(0, cols * rows).forEach((img, i) => {
     const x = x0 + (i % cols) * (cw + gap);
     const y = y0 + Math.floor(i / cols) * (ch + gap);
@@ -382,7 +383,9 @@ export function drawSlide(ctx: CanvasRenderingContext2D, slide: Slide, t: number
         barRows(p, slide.rows, p.y + 20, p.y + 20 + h, slide.section);
         p.y += h + 60;
       }
-      if (slide.text) { p.y = Math.max(p.y, BOTTOM - 240); para(p, slide.text); }
+      const textTop = slide.text ? BOTTOM - 240 : BOTTOM;
+      if (slide.images?.length) covers(p, slide.images, p.y, textTop - 30, 'top');
+      if (slide.text) { p.y = Math.max(p.y, textTop); para(p, slide.text); }
       footnote(p, slide.footnote);
       break;
     }
@@ -410,7 +413,13 @@ export function drawSlide(ctx: CanvasRenderingContext2D, slide: Slide, t: number
       kicker(p, slide.kicker);
       title(p, slide.title);
       para(p, slide.text);
-      if (slide.chips?.length) chips(p, slide.chips, p.y + 20, slide.footnote ? BOTTOM - 110 : BOTTOM);
+      {
+        const bottom = slide.footnote ? BOTTOM - 110 : BOTTOM;
+        // С картинками плашкам отводим верх, а картинки занимают остаток до низа
+        const chipsBottom = slide.images?.length ? p.y + 20 + (bottom - p.y) * 0.4 : bottom;
+        if (slide.chips?.length) p.y = chips(p, slide.chips, p.y + 20, chipsBottom) + 40;
+        if (slide.images?.length) covers(p, slide.images, p.y, bottom, 'top');
+      }
       footnote(p, slide.footnote);
       break;
     }
