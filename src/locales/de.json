@@ -541,7 +541,7 @@
     "top": {
       "kicker": "Das Beste des Jahres",
       "textSweep": "{creator}, {rating}. Die ersten drei Plätze gehen an eine Person.",
-      "bottom": "Ganz unten: {title}, {rating}"
+      "bottom": "Am wenigsten gefallen: {title}, {rating}"
     },
     "creator": {
       "kicker": "Am häufigsten",

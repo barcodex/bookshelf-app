@@ -572,7 +572,7 @@
     "top": {
       "kicker": "Лучшее за год",
       "textSweep": "{creator}, {rating}. Три первых места у одного автора.",
-      "bottom": "Внизу лестницы: {title}, {rating}"
+      "bottom": "Меньше всего понравилось: {title}, {rating}"
     },
     "creator": {
       "kicker": "Чаще всех",
